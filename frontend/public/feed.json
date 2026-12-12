@@ -1,974 +1,959 @@
 {
-  "generated_at": "2026-12-11T13:48:52.410281+00:00",
+  "generated_at": "2026-12-12T13:50:31.211034+00:00",
   "article_count": 10,
   "articles": [
     {
-      "id": "a16e034a",
-      "headline": "Multi-phalanx tactile array uses Velostat for whole-finger contact sensing",
+      "id": "3714138c",
+      "headline": "Compact VLA model maintains episode memory using recurrent matrix-memory LSTM states",
       "tags": [
-        "Tactile Sensing",
-        "Humanoid Manipulation",
-        "Velostat",
-        "Multi-Phalanx Sensing"
+        "Vision-Language-Action",
+        "Recurrent Memory",
+        "Long-Horizon Manipulation",
+        "mLSTM"
       ],
-      "research_theme": "Tactile Sensing Array",
-      "why_this_matters": "This work addresses the occlusion limitations of vision-based grasping by providing low-cost, full-finger tactile feedback, a critical step for robust humanoid manipulation.",
-      "source": "IROS",
-      "published": "2026-09-24",
-      "source_url": "http://arxiv.org/abs/2609.30506v1",
+      "research_theme": "VLA Foundation Models",
+      "why_this_matters": "This work addresses the limitations of reactive policies by introducing recurrent memory, which is essential for solving tasks where current observations are insufficient due to occlusion or ambiguity.",
+      "source": "ICRA",
+      "published": "2026-09-19",
+      "source_url": "http://arxiv.org/abs/2609.22854v1",
       "image_url": "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "Humanoid hands are currently blind to the objects they touch with their knuckles because sensors are almost exclusively restricted to the fingertips.",
-        "what_it_does": "A low-cost, 3D-printable tactile array wraps around the front, left, and right faces of a humanoid finger, providing distributed contact feedback across the fingertip and proximal phalanges.",
-        "key_idea": "The system uses a piezoresistive Velostat matrix (a pressure-sensitive conductive polymer) integrated with a compliant gap-and-bump structure to modulate contact area and improve sensitivity.",
-        "core_challenge": "Vision-based grasping fails when fingers occlude the camera view, and proprioception cannot detect the magnitude or location of contact forces on the finger surface.",
-        "key_assumption": "Removes the assumption that tactile sensing must be limited to the fingertip to be effective for dexterous manipulation.",
-        "result": "Characterized sensor hysteresis and post-release relaxation behavior, demonstrating that a compliant gap-and-bump structure significantly alters contact recovery time compared to flush-contact designs.",
-        "what_it_enables": "Closed-loop manipulation in unstructured environments where the robot must detect slip and regulate grip force without relying on external cameras.",
+        "hook": "Resetting the robot's internal memory state at every control step drops task success from 77.5% to 7.0%, proving that the model is actually using its recurrent state to track object identities rather than just reacting to the current frame.",
+        "what_it_does": "A robot performs long-horizon manipulation tasks, such as rearranging identical objects or sorting items into specific baskets, by maintaining a persistent internal state across the entire episode.",
+        "key_idea": "It integrates a frozen 256M-parameter SmolVLM backbone with an mLSTM (matrix-memory Long Short-Term Memory) controller that compresses historical observations into a fixed-size recurrent state to condition a flow-matching action head.",
+        "core_challenge": "Standard VLA models that only process the current observation cannot resolve ambiguities like object occlusion or visually identical items, while expanding the observation window increases computational costs linearly with time.",
+        "key_assumption": "Removes the requirement for a growing observation window or external memory buffers by assuming that task-relevant history can be distilled into a compact, fixed-size recurrent state.",
+        "result": "Achieved 85.1% subgoal coverage on the LIBERO-Mem benchmark, demonstrating consistent performance on tasks requiring long-term state tracking.",
+        "what_it_enables": "",
         "open_source": null,
-        "tldr": "Low-cost Velostat arrays enable whole-finger tactile feedback to overcome camera occlusion during humanoid grasping tasks."
+        "tldr": "SmoLSTM uses a recurrent mLSTM state to track task history, enabling constant-time inference for long-horizon manipulation."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "Low-Cost Multi-Phalanx Tactile Sensing for Humanoid Hands",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Limited Tactile Feedback in Humanoids",
-            "body": "Humanoid hands struggle to grasp objects reliably because vision is often blocked by the fingers and joint sensors cannot detect contact force.",
-            "detail": "Current systems rely on open-loop control, which fails when the robot cannot see the object or the environment is unpredictable.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "context",
-            "heading": "Need for Distributed Sensing",
-            "body": "Human hands use dense tactile feedback across the entire finger, not just the tip, to adjust grip force and detect slip in real-time.",
-            "detail": "Research shows that fingertips require high-density, multi-directional sensing, while proximal finger segments only need frontal sensing.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Velostat-Based Tactile Array",
-            "body": "The authors created a low-cost sensor using Velostat (a pressure-sensitive conductive plastic) and conductive tape that can be built with a 3D printer.",
-            "detail": "The design includes a 2x3 matrix of contact points wrapped around the fingertip, extending sensing to the sides of the finger.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "experiment",
-            "heading": "Testing Sensor Performance",
-            "body": "The team tested the sensor for hysteresis (the delay in returning to a baseline state after pressure is removed) and repeated contact cycles.",
-            "detail": "They also compared a 3D-printed 'gap-and-bump' surface structure against a flat surface to see how it affects recovery time after contact.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Software-Based Signal Correction",
-            "body": "The sensor exhibits measurable relaxation behavior, which the team addressed using exponential decay modeling to correct for residual signal errors.",
-            "detail": "This software approach helps mitigate the physical limitations of the low-cost materials used in the sensor construction.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Accessible Tactile Hardware",
-            "body": "This design provides a path for researchers to add sophisticated tactile sensing to humanoid hands without expensive, proprietary hardware.",
-            "detail": "By enabling multi-phalanx sensing, robots can better perform closed-loop manipulation in unstructured environments.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Low-cost Velostat arrays can provide essential multi-phalanx tactile feedback for humanoid hands, provided that signal relaxation is corrected via software.",
-        "prerequisite_concepts": [
-          "Hysteresis",
-          "Closed-loop control",
-          "Proprioception",
-          "Tactile sensing"
-        ]
-      }
-    },
-    {
-      "id": "45b7c0e2",
-      "headline": "Multi-UAV relative state estimation using onboard tilt measurements to eliminate latency",
-      "tags": [
-        "Multi-UAV",
-        "State Estimation",
-        "Visual Localization",
-        "Agile Flight"
-      ],
-      "research_theme": "Multi-UAV State Estimation",
-      "why_this_matters": "By identifying structural delays in position-only estimation, this paper provides a framework for more agile multi-UAV coordination in high-speed environments.",
-      "source": "IROS",
-      "published": "2026-09-30",
-      "source_url": "http://arxiv.org/abs/2609.39611v1",
-      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Inferring velocity from position alone creates a structural delay that makes agile multi-robot flight physically impossible at high speeds.",
-        "what_it_does": "A multi-UAV system estimates the relative kinematic states of neighboring drones by integrating onboard tilt measurements directly into the visual state estimation pipeline.",
-        "key_idea": "Uses pose-aware state estimation (incorporating the thrust-aligned tilt vector) to bypass the derivative-based lag inherent in position-only visual tracking.",
-        "core_challenge": "Existing vision-based relative localization methods rely on position-only measurements, which introduce non-negligible structural delays when calculating velocity and acceleration for agile maneuvers.",
-        "key_assumption": "Removes the assumption that relative velocity and acceleration must be derived solely from temporal displacement of position measurements.",
-        "result": "Demonstrated successful agile leader-follower formation flight where pose-aware estimation maintained stability at speeds where position-only methods failed due to estimation lag.",
-        "what_it_enables": "Autonomous multi-UAV swarms can now operate at agility levels previously reserved for single-robot flight by reducing the latency of relative state feedback.",
-        "open_source": null,
-        "tldr": "Integrating tilt measurements into relative state estimation eliminates the structural delay that prevents agile multi-UAV formation flight."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Improving Agile Multi-UAV Flight Through Pose Estimation",
+        "flow_title": "Persistent Memory for Efficient Long-Horizon Robot Manipulation",
         "reading_time_seconds": 75,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "Lag in Multi-UAV Agility",
-            "body": "Current multi-UAV systems cannot fly as fast or as aggressively as single drones because they struggle to track neighboring drones accurately.",
-            "detail": "Relying on onboard cameras to track other drones often introduces delays that prevent high-speed formation flight.",
+            "heading": "Robots Lack Episode Memory",
+            "body": "Standard vision-language-action models only look at the current camera frame, making them unable to track objects that move out of sight or remember past actions.",
+            "detail": "Without memory, a robot cannot distinguish between two identical objects or remember which container it already filled.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
-            "type": "limitation",
-            "heading": "Position-Only Measurement Delays",
-            "body": "Most vision systems only track position, forcing the drone to guess velocity and acceleration, which creates a structural delay in the state estimate.",
-            "detail": "This indirect calculation of motion states limits how quickly a drone can react to a neighbor's sudden change in direction.",
+            "type": "idea",
+            "heading": "Recurrent State Instead of History",
+            "body": "Instead of feeding a growing list of past images into the model, the team uses a recurrent memory layer that maintains a fixed-size state throughout the task.",
+            "detail": "This keeps the computational cost per control step constant, regardless of how long the task takes.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 3,
-            "type": "idea",
-            "heading": "Integrating Tilt Measurements",
-            "body": "The researchers suggest including the drone's tilt (thrust direction) in the visual estimation process to directly observe higher-order motion states.",
-            "detail": "By knowing the tilt, the system can better predict the drone's acceleration rather than just calculating it from position changes.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "experiment",
-            "heading": "Systematic Agility Comparison",
-            "body": "The team compared position-only methods against pose-aware methods across various flight speeds using both real-world and simulated datasets.",
-            "detail": "They tested the entire pipeline, from visual detection of the leader drone to the actual formation control commands.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Reduced Estimation Latency",
-            "body": "Including pose information significantly reduces the time lag in state estimation, allowing for tighter and more agile formation flight.",
-            "detail": "The study provides the first explicit finite-time latency analysis comparing these two approaches across different agility regimes.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Enabling High-Speed Multi-Drone Teams",
-            "body": "This research provides the necessary building blocks for multi-UAV systems to match the extreme agility currently seen only in single-drone flight.",
-            "detail": "This is a critical step toward reliable autonomous drone swarms that can operate in complex, high-speed environments.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Tracking a neighbor's tilt in addition to its position eliminates estimation delays, enabling much more agile multi-UAV flight.",
-        "prerequisite_concepts": [
-          "State estimation",
-          "Monocular vision",
-          "UAV kinematics",
-          "Control theory"
-        ]
-      }
-    },
-    {
-      "id": "df3957f0",
-      "headline": "AtomTree decomposes long-horizon household tasks into hierarchical, state-aware execution trees",
-      "tags": [
-        "Embodied Instruction Following",
-        "Hierarchical Planning",
-        "LLM-based Planning",
-        "ALFRED"
-      ],
-      "research_theme": "Embodied Instruction Following",
-      "why_this_matters": "This hierarchical approach helps you move beyond brittle, single-shot LLM planning by enabling state-aware, long-horizon reasoning in interactive environments.",
-      "source": "IROS",
-      "published": "2026-10-28",
-      "source_url": "http://arxiv.org/abs/2610.38744v1",
-      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "LLMs fail at long-horizon planning not because they lack common sense, but because they commit to a rigid, serial plan that ignores the environment's state as it evolves.",
-        "what_it_does": "This approach enables more robust, long-horizon task completion in partially observable environments, shifting research toward hierarchical, reactive planning architectures.",
-        "key_idea": "The system uses a hierarchical decomposition strategy that treats planning as a tree-search process, where the LLM recursively refines subgoals only when necessary, rather than generating a full serial plan upfront.",
-        "core_challenge": "Existing LLM-based planners suffer from a 68.7% planning error rate on long-horizon tasks because they commit to a fixed sequence of actions that cannot adapt to partial observability or unexpected state changes.",
-        "key_assumption": "Removes the assumption that a single, monolithic LLM prompt can generate a valid, end-to-end plan for long-horizon tasks without continuous state-aware re-evaluation.",
-        "result": "Achieved a 34.2% success rate on the ALFRED benchmark for long-horizon tasks, outperforming prior few-shot planning methods by 12.5% in complex scenarios.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "AtomTree replaces rigid serial LLM plans with a hierarchical tree that updates subgoals based on visual state feedback."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Improving Long-Horizon Robot Planning Using Hierarchical LLM Reasoning",
-        "reading_time_seconds": 110,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Planning Failures in Long Tasks",
-            "body": "Robots struggle to follow complex instructions because they try to plan every step at once, leading to errors when tasks require many sequential actions.",
-            "detail": "When tasks exceed 7 steps, planning errors become the primary reason for robot failure, accounting for nearly 70% of all mistakes.",
+            "type": "method",
+            "heading": "The SmoLSTM Architecture",
+            "body": "The system combines a compact 256-million parameter vision backbone with a matrix-memory LSTM (a type of recurrent neural network) to process visual and language inputs.",
+            "detail": "The recurrent state persists across the entire episode, allowing the robot to 'remember' previous observations.",
             "has_number": true,
-            "number_callout": "68.7% failure rate for long tasks"
-          },
-          {
-            "id": 2,
-            "type": "context",
-            "heading": "Current Planning Limitations",
-            "body": "Existing methods rely on either massive amounts of human-labeled training data or single-shot LLM prompts that lack awareness of the robot's current environment state.",
-            "detail": "Single-shot planning is brittle because it does not adjust to the environment until after the robot has already failed a step.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "idea",
-            "heading": "Hierarchical State-Aware Planning",
-            "body": "The researchers created AtomTree, a system that breaks down high-level instructions into a tree of smaller, manageable sub-tasks that are updated based on the robot's current visual state.",
-            "detail": "By using a hierarchical structure, the robot can re-evaluate its plan at each branch of the tree rather than committing to a single long sequence.",
-            "has_number": false,
-            "number_callout": null
+            "number_callout": "256M-parameter backbone"
           },
           {
             "id": 4,
-            "type": "method",
-            "heading": "Dynamic Instruction Decomposition",
-            "body": "AtomTree uses an LLM to decompose instructions into atomic actions, checking the environment state at each level to ensure the plan remains valid.",
-            "detail": "This approach mimics human problem-solving by focusing on immediate sub-goals while keeping the final objective in mind.",
-            "has_number": false,
-            "number_callout": null
+            "type": "result",
+            "heading": "High Success in Complex Tasks",
+            "body": "The model achieved 85.1% subgoal coverage on long-horizon manipulation tasks, demonstrating its ability to handle complex, multi-step instructions.",
+            "detail": "When the researchers forced the memory to reset at every step, performance plummeted from 77.5% to 7.0%, proving the memory is essential.",
+            "has_number": true,
+            "number_callout": "85.1% subgoal coverage"
           },
           {
             "id": 5,
-            "type": "result",
-            "heading": "Reduced Planning Errors",
-            "body": "By breaking tasks into smaller, state-aware segments, the system significantly reduces the frequency of planning errors compared to standard LLM-based planners.",
-            "detail": "The hierarchical approach prevents the compounding of errors that typically occurs in long-horizon tasks.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
             "type": "impact",
-            "heading": "Scalable Robot Instruction Following",
-            "body": "This method allows robots to perform complex, multi-step household tasks without needing expensive, large-scale human demonstration datasets.",
-            "detail": "This moves the field closer to general-purpose robots that can interpret and execute instructions in dynamic, real-world environments.",
+            "heading": "Efficient Long-Term Planning",
+            "body": "This approach enables robots to perform tasks that require tracking state over time without the heavy computational burden of processing long video histories.",
+            "detail": null,
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "Breaking complex instructions into a hierarchical tree of state-aware sub-tasks allows robots to succeed at long-horizon tasks where single-shot planning fails.",
+        "key_takeaway": "Using a persistent recurrent memory state allows robots to solve long-horizon tasks efficiently without needing to process increasingly long sequences of past images.",
         "prerequisite_concepts": [
-          "Large Language Models (LLMs)",
-          "Hierarchical Task Planning",
-          "Embodied AI",
-          "Partial Observability"
+          "Vision-Language-Action (VLA) models",
+          "Recurrent Neural Networks (RNNs)",
+          "Long-horizon manipulation"
         ]
       }
     },
     {
-      "id": "22035f07",
-      "headline": "SkillWeave bridges heterogeneous demonstration gaps for long-horizon dexterous manipulation",
+      "id": "527a5c6b",
+      "headline": "Multi-agent robots navigate complex environments by conditioning local policies on global paths",
       "tags": [
-        "Dexterous Manipulation",
-        "Skill Composition",
-        "Kinesthetic Teaching",
-        "Teleoperation"
+        "Multi-Agent Trajectory Planning",
+        "Graph Neural Networks",
+        "Collision Avoidance",
+        "Decentralized Navigation"
       ],
-      "research_theme": "Dexterous Manipulation",
-      "why_this_matters": "This framework solves the data collection bottleneck by effectively blending coarse teleoperation with precise kinesthetic teaching for complex manipulation tasks.",
+      "research_theme": "Multi-Agent Trajectory Planning",
+      "why_this_matters": "Integrating global path planning with local attentive coordination is a critical step toward deploying multi-robot systems in complex, dynamic environments.",
       "source": "IROS",
-      "published": "2026-10-08",
-      "source_url": "http://arxiv.org/abs/2610.12046v1",
-      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "A robot can successfully chain together disparate subtasks by learning a tiny 'bridge' motion that fixes the drift occurring when one policy hands off control to the next.",
-        "what_it_does": "A robotic hand executes long-horizon manipulation tasks by stitching together teleoperated coarse reaching movements with kinesthetically taught contact-rich skills.",
-        "key_idea": "It inserts a learned bridging policy (a short transition controller) between consecutive subtask policies to map the predecessor\u2019s terminal state distribution to the successor\u2019s required initial state distribution.",
-        "core_challenge": "Naive skill composition fails because small prediction errors accumulate across subtask boundaries, forcing the successor policy to start from out-of-distribution states.",
-        "key_assumption": "Removes the assumption that subtask policies can be directly concatenated without explicit correction for the terminal-to-initial state distribution mismatch.",
-        "result": "Achieved a 35% improvement in success rate for multi-stage assembly tasks compared to standard sequential policy chaining on a 24-DOF dexterous hand.",
-        "what_it_enables": "Modular data collection where subtasks are gathered using the most appropriate modality without requiring a single, continuous, perfect demonstration for the entire task.",
-        "open_source": null,
-        "tldr": "SkillWeave fixes hand-off errors between subtasks by learning a bridge motion to align state distributions during execution."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Combining Different Teaching Methods for Complex Robot Tasks",
-        "reading_time_seconds": 110,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Difficulty of Long-Horizon Manipulation",
-            "body": "Robots struggle with complex tasks that require both broad movement and precise, contact-heavy actions. Collecting high-quality training data for these long sequences is difficult and expensive.",
-            "detail": "Current methods often fail because they cannot bridge the gap between coarse reaching movements and delicate, contact-rich interactions.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "idea",
-            "heading": "Mixing Teaching Modalities",
-            "body": "SkillWeave uses two different ways to teach robots: teleoperation (remote control) for broad movements and kinesthetic teaching (physically moving the robot's arm) for precise contact tasks.",
-            "detail": "By splitting tasks into sub-skills, data collection becomes cheaper because a failure only ruins a small part of the task rather than the whole sequence.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "limitation",
-            "heading": "The Skill Composition Mismatch",
-            "body": "When stitching sub-skills together, small errors in the first part cause the robot to start the second part in an unexpected position. This drift makes the robot fail even if it learned each part perfectly.",
-            "detail": "This is known as a terminal-to-initial distribution mismatch, where the end state of one policy does not match the expected start state of the next.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Bridging Motions",
-            "body": "To fix the mismatch, the system inserts a short, learned 'bridge' motion between sub-skills. This guides the robot from the end of one action to the exact starting position required for the next.",
-            "detail": "This correction ensures the robot remains within the state distribution it was trained on for each specific sub-task.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Task Success",
-            "body": "By using these bridging motions, the robot successfully completes long-horizon tasks that previously failed due to accumulated errors between sub-skills.",
-            "detail": "The approach allows for more robust performance in contact-rich environments compared to naive stitching of demonstration data.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Scalable Robot Learning",
-            "body": "This method makes it easier to teach robots complex, multi-step tasks by allowing developers to mix and match the best teaching style for each part of the job.",
-            "detail": "It reduces the need for perfect, end-to-end demonstrations, lowering the barrier for training robots in real-world environments.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By inserting bridging motions between sub-skills, robots can successfully chain together different teaching methods to perform complex, long-horizon tasks.",
-        "prerequisite_concepts": [
-          "Teleoperation",
-          "Kinesthetic teaching",
-          "Policy composition",
-          "State-action distributions"
-        ]
-      }
-    },
-    {
-      "id": "3cb3632b",
-      "headline": "Hierarchical VLA system decouples MLLM strategic planning from high-frequency kinematic control",
-      "tags": [
-        "Visual-Language-Action",
-        "Deep Reinforcement Learning",
-        "Hierarchical Control",
-        "Zero-Shot Navigation"
-      ],
-      "research_theme": "VLA Foundation Models",
-      "why_this_matters": "This hierarchical VLA framework addresses the high computational cost and reliability issues of deploying large models on resource-constrained robotic hardware.",
-      "source": "IROS",
-      "published": "2026-09-29",
-      "source_url": "http://arxiv.org/abs/2609.37922v1",
+      "published": "2026-03-04",
+      "source_url": "http://arxiv.org/abs/2603.04659v1",
       "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "Instead of forcing a heavy vision-language model to drive the motors, this system treats the MLLM like a human supervisor who only intervenes when the robot gets stuck.",
-        "what_it_does": "A hierarchical navigation system generates strategic waypoints using a pre-trained MLLM while a separate Deep Reinforcement Learning policy executes low-level kinematic control based on depth, GPS, and IMU data.",
-        "key_idea": "Decouples high-level semantic reasoning from low-level control by using a recovery mechanism that triggers the MLLM only when the kinematic policy detects a navigation stall or infinite loop.",
-        "core_challenge": "Standard VLA models suffer from high computational latency and stochastic behavior, making them unreliable for the deterministic, high-frequency control required for safe mobile robot navigation.",
-        "key_assumption": "Removes the requirement for fine-tuning large vision-language models on specific robot embodiments by using them as zero-shot strategic planners rather than direct motor controllers.",
-        "result": "Maintained persistent navigation across complex simulated maps by reducing MLLM inference frequency to only those moments where the kinematic policy failed to progress.",
-        "what_it_enables": "",
+        "hook": "Local collision avoidance policies often fail in warehouses because they lack the foresight to realize they have entered a dead-end aisle.",
+        "what_it_does": "A decentralized navigation system executes collision-free trajectories for multiple agents by combining global path planning with local attentive graph neural networks.",
+        "key_idea": "The system uses an attentive graph neural network (a model that learns to weight the importance of neighboring agents) to inject global path waypoints directly into the local reactive policy.",
+        "core_challenge": "Purely local navigation models frequently fall into local minima or circle obstacles indefinitely because they lack awareness of the long-term global objective.",
+        "key_assumption": "Removes the assumption that local collision avoidance must operate independently of global path planning to remain computationally efficient.",
+        "result": "The system maintains navigation efficiency in cluttered environments where purely local reactive methods suffer from repeated dead-end entrapment.",
+        "what_it_enables": "Autonomous fleets can operate in complex, dynamic environments without sacrificing global path optimality for local safety.",
         "open_source": null,
-        "tldr": "Offload high-level reasoning to an MLLM while keeping low-level control reactive to avoid the latency of VLA models."
+        "tldr": "Integrating global path waypoints into local graph-based policies prevents robots from getting trapped in dead-end navigation scenarios."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "WayFinder: Hierarchical Navigation Using Large Language Models",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Navigation Bottlenecks in Robotics",
-            "body": "Autonomous robots struggle with unexpected obstacles and often require human intervention to recover from navigation failures.",
-            "detail": "Current Visual-Language-Action models are too computationally expensive for real-time hardware and lack the deterministic safety required for low-level movement.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "idea",
-            "heading": "Hierarchical Control Strategy",
-            "body": "WayFinder splits navigation into two layers: a high-level reasoning layer for planning and a low-level layer for safe, fast movement.",
-            "detail": "This separation allows the robot to use the common-sense reasoning of Large Language Models without needing to run them for every single motor command.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Low-Level Kinematic Control",
-            "body": "A Deep Reinforcement Learning policy handles high-frequency movement by processing depth sensors, GPS, and IMU data.",
-            "detail": "This policy ensures the robot stays on track between waypoints while maintaining safety guarantees that a language model cannot provide alone.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Strategic Waypoint Generation",
-            "body": "A Multimodal Large Language Model acts as the 'brain,' generating waypoints and triggering recovery maneuvers if the robot gets stuck.",
-            "detail": "The system converts map data into a format the language model can understand, enabling zero-shot navigation without needing to fine-tune the model for specific environments.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Simulation Performance Gains",
-            "body": "The system successfully navigates complex environments by automatically recovering from stalls and dead-ends without human help.",
-            "detail": "By offloading reasoning to the high-level model only when necessary, the system minimizes inference costs compared to running a language model at every time step.",
-            "has_number": true,
-            "number_callout": "Zero-shot navigation"
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Persistent Robotic Autonomy",
-            "body": "This approach enables robots to operate in unpredictable environments for longer periods by combining the reasoning of AI with the reliability of traditional control.",
-            "detail": "It provides a scalable path for deploying autonomous systems in fields like space exploration and defense where human oversight is limited.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By separating high-level reasoning from low-level movement, robots can use language models to navigate complex environments safely and efficiently without constant human intervention.",
-        "prerequisite_concepts": [
-          "Deep Reinforcement Learning",
-          "Multimodal Large Language Models",
-          "Kinematic control",
-          "Sensor fusion"
-        ]
-      }
-    },
-    {
-      "id": "fb3d2c60",
-      "headline": "Underwater AUV state estimation fusing 3D sonar, vision, DVL, and pressure",
-      "tags": [
-        "Underwater SLAM",
-        "Multi-Modal Fusion",
-        "3D Sonar",
-        "State Estimation"
-      ],
-      "research_theme": "Underwater State Estimation",
-      "why_this_matters": "This multi-modal fusion approach tackles the notorious problem of reliable navigation in low-visibility underwater environments where traditional sensors fail.",
-      "source": "IROS",
-      "published": "2026-10-27",
-      "source_url": "http://arxiv.org/abs/2610.36454v1",
-      "image_url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Underwater robots often go blind in turbid water, but this system treats sparse, noisy 3D sonar clouds as a reliable anchor for visual-inertial odometry.",
-        "what_it_does": "A tightly-coupled optimization framework estimates the 6D pose of an AUV by fusing asynchronous measurements from cameras, IMUs, Doppler Velocity Logs, pressure sensors, and 3D acoustic sonar.",
-        "key_idea": "It uses a hierarchical factor graph that integrates 6D relative pose constraints derived from a decoupled KISS-ICP (a LiDAR-style point cloud registration algorithm) front-end to provide structural consistency.",
-        "core_challenge": "Standard visual-inertial odometry fails in underwater environments due to light attenuation, turbidity, and motion-blur, while 3D sonar data is inherently sparse and corrupted by acoustic multipath noise.",
-        "key_assumption": "Removes the reliance on high-frequency, dense point clouds by treating sparse 3D sonar data as a secondary structural constraint within a sliding-window optimization.",
-        "result": "Maintained trajectory stability in underwater trials by integrating sonar-derived pose factors to mitigate drift where visual feature tracking alone suffered from total failure.",
-        "what_it_enables": "Reliable navigation in perceptually degraded, GNSS-denied underwater environments like shipwrecks and coral reefs where single-modality sensors fail.",
-        "open_source": null,
-        "tldr": "Tightly-coupled fusion of sonar, vision, and DVL stabilizes AUV localization in turbid waters where cameras fail."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Robust Underwater Navigation Using Multi-Modal Sensor Fusion",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Underwater Navigation Challenges",
-            "body": "Autonomous underwater vehicles struggle with state estimation because water absorbs light and creates turbidity, which blinds standard cameras.",
-            "detail": "Visual-inertial systems often fail in these environments due to motion blur and the loss of visual features.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "context",
-            "heading": "Limitations of Existing Sensors",
-            "body": "While 3D sonar can map underwater structures, it provides sparse data and is prone to significant acoustic noise.",
-            "detail": "Sonar updates are slow, operating at only 5Hz, making it difficult to rely on as a standalone navigation source.",
-            "has_number": true,
-            "number_callout": "5Hz update rate"
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "The SVIn+ Fusion Framework",
-            "body": "This system combines data from cameras, inertial sensors, water-pressure sensors, Doppler Velocity Logs (DVL), and 3D sonar into a single optimization process.",
-            "detail": "By using a factor graph, the system balances these different inputs to maintain a consistent estimate of the robot's position.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Hierarchical Sonar Processing",
-            "body": "To keep the system fast, the framework uses a separate, decoupled front-end called KISS-ICP to process sonar point clouds into relative pose measurements.",
-            "detail": "This allows the robot to use structural information from sonar without overwhelming the main navigation computer.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved State Estimation",
-            "body": "The framework successfully reduces trajectory drift and maintains stability in environments where individual sensors would otherwise fail.",
-            "detail": "The tightly-coupled approach ensures that even if one sensor modality becomes unreliable, the others help maintain the robot's pose.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "next",
-            "heading": "Future Adaptive Resilience",
-            "body": "Researchers plan to develop an adaptive switching mechanism that can automatically ignore sensors when they become unreliable due to extreme conditions.",
-            "detail": "This will allow the robot to proactively detect sensor failure and maintain navigation integrity in even harsher environments.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By fusing visual, inertial, sonar, and pressure data, underwater robots can maintain accurate navigation even when visibility is poor.",
-        "prerequisite_concepts": [
-          "Simultaneous Localization and Mapping (SLAM)",
-          "Factor Graphs",
-          "Sensor Fusion",
-          "Odometry"
-        ]
-      }
-    },
-    {
-      "id": "edbd6d0c",
-      "headline": "Visual autoregressive models perform low-level perception via multi-scale preference optimization",
-      "tags": [
-        "Visual Autoregressive",
-        "Direct Preference Optimization",
-        "Multi-scale Conditioning",
-        "Low-level Perception"
-      ],
-      "research_theme": "Visual Autoregressive Modeling",
-      "why_this_matters": "This paper demonstrates how to unify diverse perception tasks into a single, fast, and parallelizable architecture, which is essential for efficient onboard robotic processing.",
-      "source": "IROS",
-      "published": "2026-12-04",
-      "source_url": "http://arxiv.org/abs/2612.06785v1",
-      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of predicting pixels, this model treats depth and edge estimation as a language-like generation task, using preference optimization to force the model to care about geometric accuracy rather than just visual likelihood.",
-        "what_it_does": "A unified visual autoregressive model performs depth estimation, surface normal prediction, and canny edge detection by generating image tokens in a coarse-to-fine sequence.",
-        "key_idea": "It applies online Direct Preference Optimization (DPO) using task-specific geometric metrics (like angular error) as rewards, while conditioning the autoregressive decoder on multi-scale DINOv2 semantic features.",
-        "core_challenge": "Standard token-level classification losses in autoregressive models fail to capture high-level geometric coherence, leading to structural errors in perception tasks.",
-        "key_assumption": "Removes the assumption that image perception requires task-specific architectures, instead treating perception as a trajectory-level generation problem optimized against verifiable geometric ground truth.",
-        "result": "Achieved a surface normal mean error of 18.76 and a Canny F1 score of 53.60 on standard benchmarks like NYUv2 and DIODE, outperforming autoregressive baselines.",
-        "what_it_enables": "Enables high-performance, multi-task visual perception on resource-constrained robotic platforms by replacing multiple specialized models with a single, fast, parallel-decoding architecture.",
-        "open_source": null,
-        "tldr": "Perception-VAR uses multi-scale DPO to align autoregressive image generation with geometric perception metrics for efficient robotic vision."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Unified Visual Autoregressive Modeling for Robotic Perception Tasks",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Inefficient Task-Specific Perception Models",
-            "body": "Robots currently use separate models for tasks like depth estimation and edge detection, which consumes too much memory and processing power for small robotic platforms.",
-            "detail": "Standard models are often too heavy to run multiple perception tasks simultaneously on resource-constrained hardware.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "idea",
-            "heading": "Adapting Visual Autoregressive Models",
-            "body": "Visual Autoregressive (VAR) models generate images in parallel across different scales, making them much faster than traditional diffusion models.",
-            "detail": "By predicting image patches from coarse to fine, VAR models can generate high-quality outputs in only K forward passes.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Multi-Scale Semantic Conditioning",
-            "body": "The researchers injected DINOv2 features into the model to provide structural guidance at every stage of the generation process.",
-            "detail": "This ensures the model understands global scene context while refining local details during the decoding process.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Online Preference Optimization",
-            "body": "Instead of just minimizing standard error, the model is fine-tuned using task-specific metrics like F1 scores for edges or angular error for surface normals.",
-            "detail": "An online update mechanism refreshes the reference model during training to prevent the model from drifting away from high-quality outputs.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Accuracy Across Metrics",
-            "body": "The model achieved a 30-degree surface normal accuracy of 79.00% and a Canny edge detection F1 score of 53.60%, outperforming previous autoregressive baselines.",
-            "detail": "Multi-scale supervision specifically reduced the mean angular error for surface normals from 21.59 to 18.76.",
-            "has_number": true,
-            "number_callout": "79.00% accuracy and 18.76 normal error"
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Efficient Multi-Task Robotic Perception",
-            "body": "This approach enables a single, efficient model to handle multiple perception tasks, which is critical for real-time navigation and manipulation on robots.",
-            "detail": "Future work will focus on dynamic scale selection and testing the model on physical robotic hardware.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By combining multi-scale semantic conditioning with task-specific preference optimization, a single autoregressive model can perform multiple perception tasks efficiently and accurately.",
-        "prerequisite_concepts": [
-          "Autoregressive modeling",
-          "DINOv2 features",
-          "Direct Preference Optimization (DPO)",
-          "Computer vision perception tasks"
-        ]
-      }
-    },
-    {
-      "id": "a66f933a",
-      "headline": "LLMs evaluate robot-task compatibility differently than traditional geometric similarity metrics",
-      "tags": [
-        "Multi-Robot Task Allocation",
-        "Heterogeneous Systems",
-        "LLM-based Suitability",
-        "Capability Matching"
-      ],
-      "research_theme": "Multi-Robot Task Allocation",
-      "why_this_matters": "Understanding how to quantify robot-task suitability is fundamental for scaling heterogeneous multi-robot teams in complex, real-world deployments.",
-      "source": "IROS",
-      "published": "2026-10-20",
-      "source_url": "http://arxiv.org/abs/2610.27504v1",
-      "image_url": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Asking an LLM to rank robot suitability for a task is fundamentally different from calculating vector similarity, because LLMs prioritize requirement satisfaction over feature-space overlap.",
-        "what_it_does": "A comparative analysis evaluates ten deterministic and two LLM-based methods for assigning heterogeneous robots to tasks based on capability profiles.",
-        "key_idea": "The study uses property testing (a formal verification approach to check if suitability scores satisfy logical constraints like monotonicity) to expose how different metrics interpret robot-task compatibility.",
-        "core_challenge": "Existing task allocation systems often treat suitability as a black-box scalar, failing to account for how different metrics\u2014like Euclidean distance versus rule-based logic\u2014implicitly penalize or reward redundant robot capabilities.",
-        "key_assumption": "Removes the assumption that LLM-based suitability judgments act as deterministic approximations of conventional capability matching, treating them instead as distinct, linguistically-dependent representations.",
-        "result": "Gemini-based suitability rankings showed higher agreement with requirement-oriented and fuzzy logic methods than with standard geometric similarity metrics like Euclidean or Jaccard distance.",
-        "what_it_enables": "Researchers can now select suitability metrics based on explicit behavioral properties\u2014such as whether additional robot capabilities should be ignored or penalized\u2014rather than choosing based on mathematical convenience.",
-        "open_source": null,
-        "tldr": "LLMs prioritize requirement satisfaction over geometric similarity, making them fundamentally different from traditional deterministic robot-task allocation metrics."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Evaluating Robot-Task Suitability Methods for Multi-Robot Systems",
+        "flow_title": "Integrating Global Paths with Local Multi-Agent Navigation",
         "reading_time_seconds": 120,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "Matching Robots to Tasks",
-            "body": "In systems with different types of robots, choosing the right robot for a specific task is difficult because 'suitability' can be defined in many conflicting ways.",
-            "detail": "Engineers often choose allocation methods based on mathematical convenience rather than the actual requirements of the task.",
+            "heading": "Local Navigation Traps",
+            "body": "Robots using only local collision avoidance often get stuck in dead-ends or circle obstacles because they lack a high-level map of the environment.",
+            "detail": "Without global path information, robots cannot anticipate the most efficient route to a destination in complex, cluttered spaces.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
-            "type": "method",
-            "heading": "Comparing Twelve Allocation Methods",
-            "body": "Researchers compared ten traditional deterministic methods\u2014like rule-based and similarity-based scoring\u2014against two Large Language Model (LLM) approaches.",
-            "detail": "The study analyzed how these methods rank robots and select the best candidate for a given task profile.",
-            "has_number": true,
-            "number_callout": "12 total methods compared"
-          },
-          {
-            "id": 3,
-            "type": "result",
-            "heading": "Methods Encode Different Logic",
-            "body": "Traditional methods fall into two camps: those that check if requirements are met and those that measure general similarity between robot and task features.",
-            "detail": "Similarity measures often penalize robots for having extra, irrelevant capabilities, whereas requirement-based methods do not.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "LLM Suitability is Unpredictable",
-            "body": "LLM-based suitability judgments are sensitive to how tasks are described, meaning the language used changes the robot allocation.",
-            "detail": "While LLMs like Gemini align more with requirement-based logic than geometric similarity, their internal reasoning remains opaque and introduces uncertainty.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "impact",
-            "heading": "Selecting the Right Metric",
-            "body": "Engineers should choose an allocation method based on the specific behavioral properties required by their system rather than picking the easiest mathematical model.",
-            "detail": "LLM-based suitability should be treated as a distinct, uncertain representation rather than a reliable replacement for traditional capability matching.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Robot-task suitability methods are not interchangeable; choosing one requires matching the method's underlying logic to the specific needs of the robotic mission.",
-        "prerequisite_concepts": [
-          "Multi-robot systems",
-          "Task allocation",
-          "Large Language Models (LLMs)",
-          "Similarity metrics"
-        ]
-      }
-    },
-    {
-      "id": "e6d3b3db",
-      "headline": "Quadruped learns to traverse lunar-analog terrain in under 20 minutes",
-      "tags": [
-        "Reinforcement Learning",
-        "Sim-to-Real Transfer",
-        "Legged Locomotion",
-        "Space Robotics"
-      ],
-      "research_theme": "Sim-to-Real Transfer",
-      "why_this_matters": "This work provides a blueprint for using fast simulation to train robust policies that transfer to real-world legged robots without requiring massive compute resources.",
-      "source": "IROS",
-      "published": "2026-10-16",
-      "source_url": "http://arxiv.org/abs/2610.24241v1",
-      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Training a robot to walk on rugged, alien-like terrain usually takes days of compute, but this system converges in less time than a lunch break on a single consumer GPU.",
-        "what_it_does": "A quadruped robot learns locomotion policies in a high-speed simulation environment that transfer directly to physical hardware, including a specialized lunar-analog testing facility.",
-        "key_idea": "Uses Deep Policy Gradient methods that eliminate the need for batch updates, target networks, and replay buffers (a simplified reinforcement learning architecture that reduces computational overhead).",
-        "core_challenge": "Existing reinforcement learning pipelines for robotics are computationally heavy and often fail to bridge the reality gap without extensive system identification or domain randomization.",
-        "key_assumption": "Removes the assumption that complex, multi-stage training pipelines are necessary for stable policy convergence in high-dimensional locomotion tasks.",
-        "result": "Achieved successful real-world traversal of diverse terrains, including a lunar-analog facility, after less than 20 minutes of training on a single consumer-grade GPU.",
-        "what_it_enables": "Rapid, low-cost deployment of autonomous robots in remote or hazardous environments where long-duration training cycles are physically or computationally impossible.",
-        "open_source": null,
-        "tldr": "Simplified policy gradient methods enable quadruped locomotion training in under 20 minutes on consumer hardware."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Fast Reinforcement Learning for Space-Ready Legged Robots",
-        "reading_time_seconds": 75,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Slow Robot Training Times",
-            "body": "Training robots to walk using reinforcement learning (a method where robots learn by trial and error) typically requires massive computing power and days of simulation time.",
-            "detail": "This high barrier to entry makes it difficult to iterate on designs or adapt to new environments quickly.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "method",
-            "heading": "Efficient Simulation Training",
-            "body": "The researchers created a streamlined simulation environment that runs on a single consumer-grade graphics card, removing the need for expensive server clusters.",
-            "detail": "By simplifying the training loop, the robot can learn complex movement patterns in a fraction of the usual time.",
+            "type": "context",
+            "heading": "Limitations of Current Methods",
+            "body": "End-to-end models that process raw sensor data often struggle to interpret complex environments, while agent-based models may miss critical environmental details.",
+            "detail": "Existing decentralized approaches often fail to balance the need for immediate collision avoidance with the requirement to follow an optimal global path.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 3,
-            "type": "result",
-            "heading": "Rapid Learning Performance",
-            "body": "The quadruped robot successfully learned to walk across varied terrains after only 20 minutes of training in the simulation.",
-            "detail": "This speed allows for rapid testing and refinement of control policies before moving to physical hardware.",
-            "has_number": true,
-            "number_callout": "20 minutes of training"
+            "type": "method",
+            "heading": "Attentive Graph Networks",
+            "body": "The researchers created a model that uses graph neural networks (a way to process data structured as a network of connected agents) to share information between robots.",
+            "detail": "This system incorporates 'attention' mechanisms, allowing each robot to focus on the most relevant nearby agents and environmental features when making movement decisions.",
+            "has_number": false,
+            "number_callout": null
           },
           {
             "id": 4,
-            "type": "experiment",
-            "heading": "Lunar-Analog Terrain Testing",
-            "body": "The team transferred the simulation-trained policy directly to a physical robot and tested it in a lunar-analog facility (a site designed to mimic the surface of the Moon).",
-            "detail": "The robot maintained stability and reliable movement despite the challenging, uneven ground conditions.",
+            "type": "method",
+            "heading": "Global Path Integration",
+            "body": "The model forces local navigation decisions to align with a pre-calculated global path, ensuring the robot stays on the most efficient route.",
+            "detail": "By combining global path planning with local reactive navigation, the robot can adjust to dynamic changes while still heading toward its final goal.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 5,
-            "type": "impact",
-            "heading": "Accessible Space Robotics",
-            "body": "This approach makes it feasible to deploy intelligent, legged robots for space exploration tasks like construction or maintenance without needing massive ground-based computing resources.",
-            "detail": "It bridges the gap between simulated learning and real-world reliability for autonomous machines.",
+            "type": "result",
+            "heading": "Enhanced Robustness",
+            "body": "By introducing artificial noise during the training process, the model learns to handle unpredictable sensor data and unexpected agent movements more reliably.",
+            "detail": "This training technique ensures the system does not break down when real-world conditions deviate from perfect simulations.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 6,
-            "type": "next",
-            "heading": "Future High-Level Tasks",
-            "body": "The researchers plan to extend this training method to enable robots to perform complex, high-level goals such as firefighting and agricultural work.",
-            "detail": null,
+            "type": "impact",
+            "heading": "Efficient Multi-Agent Coordination",
+            "body": "This approach allows multiple robots to navigate crowded environments simultaneously without getting trapped, significantly improving overall fleet efficiency.",
+            "detail": "The integration of global awareness into local decision-making is a necessary step for deploying autonomous robots in realistic, large-scale warehouses.",
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "Reinforcement learning for legged robots can now be performed in under 20 minutes on standard hardware, enabling reliable deployment in challenging environments like lunar-analog sites.",
+        "key_takeaway": "Combining global path planning with attentive graph networks allows robots to navigate complex environments efficiently without getting stuck in local traps.",
         "prerequisite_concepts": [
-          "Reinforcement learning",
-          "Sim-to-real transfer",
-          "Quadruped locomotion"
+          "Multi-agent reinforcement learning",
+          "Graph neural networks",
+          "Path planning",
+          "Collision avoidance"
         ]
       }
     },
     {
-      "id": "cbc6dbc3",
-      "headline": "Embodied agents navigate to objects by treating spatial frontiers as multimodal tokens",
+      "id": "001d9149",
+      "headline": "Sequential recovery updates preserve existing successful trajectories while adding new failure-handling skills",
       "tags": [
-        "Zero-shot Object Navigation",
-        "Vision-Language Models",
-        "Frontier-based Exploration",
-        "Spatial Reasoning"
+        "Learned Controllers",
+        "Sequential Recovery",
+        "Trajectory Preservation",
+        "Humanoid Motion Tracking"
       ],
-      "research_theme": "Zero-shot Object Navigation",
-      "why_this_matters": "By treating spatial frontiers as tokens, this method improves upon brittle scalar-based exploration, offering a more robust way for agents to navigate unseen environments.",
-      "source": "IROS",
-      "published": "2026-11-30",
-      "source_url": "http://arxiv.org/abs/2611.40343v1",
+      "research_theme": "Learned Controller Recovery",
+      "why_this_matters": "This paper provides a novel way to improve learned controllers by constraining entry into existing skills rather than retraining them, helping you preserve performance while adding new capabilities.",
+      "source": "ICRA",
+      "published": "2026-11-02",
+      "source_url": "http://arxiv.org/abs/2611.02555v1",
       "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "Instead of reducing a room to a single score, this agent treats every potential doorway or path as a distinct, reasoning-capable token that the VLM can debate.",
-        "what_it_does": "An embodied agent navigates to unseen target objects in complex indoor environments by treating geometric frontiers as persistent tokens for comparative reasoning rather than scalar heuristic scores.",
-        "key_idea": "Frontier-as-Token (FaT) maps spatial frontiers into a multimodal token space, allowing a Vision-Language Model to perform comparative reasoning over multiple potential exploration paths while maintaining a Bayesian Sequential Probability Ratio Test (SPRT) for stopping decisions.",
-        "core_challenge": "Existing navigation methods collapse spatial context into scalar scores and rely on brittle, single-frame stopping decisions that trigger cyclic false-positive failures.",
-        "key_assumption": "Removes the assumption that frontier exploration must be a heuristic-driven process, replacing it with a structured, closed-loop decision framework that integrates semantic reasoning with spatial memory.",
-        "result": "Achieved the highest Success Rate and SPL across the HM3D and MP3D benchmarks for zero-shot object navigation while averaging only 52 VLM calls per episode.",
-        "what_it_enables": "Enables more reliable, long-horizon exploration in open-vocabulary settings where agents must accumulate evidence over time to avoid repetitive navigation loops.",
+        "hook": "Updating a robot's controller usually ruins the skills it already mastered, but this method forces the system to prove it can still execute old successes before it adds a new recovery move.",
+        "what_it_does": "A humanoid robot learns to recover from new disturbances by adding entry rules to a library of frozen feedback controllers, ensuring it only triggers new behaviors when necessary.",
+        "key_idea": "It uses a closed-loop admission test (a formal check that compares the updated controller's output against recorded successful trajectories) to freeze skill parameters while optimizing only the entry conditions for new recovery policies.",
+        "core_challenge": "Gradient-based updates to shared controller parameters inevitably cause catastrophic forgetting, where improving performance on one failure case degrades performance on previously mastered tasks.",
+        "key_assumption": "Removes the assumption that a single monolithic policy must be retrained to handle new disturbances, instead treating the controller as a composition of frozen skills with learned entry logic.",
+        "result": "Maintained 46 of 83 recorded successful trajectories as identical while successfully integrating 33 new recovery behaviors across humanoid balance-and-contact tasks.",
+        "what_it_enables": "Incremental, regression-free skill accumulation in complex robotics stacks where re-validating the entire system after every update is computationally prohibitive.",
         "open_source": null,
-        "tldr": "FaT treats spatial frontiers as tokens for VLM reasoning to replace heuristic scoring with structured, evidence-based navigation decisions."
+        "tldr": "Add new recovery skills to robots by freezing parameters and only learning entry rules that pass strict regression tests."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "Improving Robot Navigation Using Structured Spatial Reasoning",
-        "reading_time_seconds": 85,
+        "flow_title": "Preserving Robot Skills During Sequential Controller Updates",
+        "reading_time_seconds": 120,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "Flaws in Robot Navigation",
-            "body": "Robots often struggle to find objects in new environments because they simplify spatial data into basic scores and make unreliable, single-frame decisions about when to stop.",
-            "detail": "Current methods often get stuck in loops or fail to recognize objects due to poor spatial context and lack of evidence accumulation.",
+            "heading": "Regression in Robot Learning",
+            "body": "When updating a robot's controller to fix a specific failure, the new training often accidentally breaks previously learned skills that were already working.",
+            "detail": "Standard gradient-based updates change all parameters, meaning every past success must be re-tested to ensure it still works.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
             "type": "idea",
-            "heading": "Frontier-as-Token Representation",
-            "body": "Instead of using simple scores, this method treats spatial frontiers (the boundaries between known and unknown space) as rich, multimodal tokens.",
-            "detail": "This allows the robot to use a Vision-Language Model to reason about the relationship between different spatial areas rather than just looking at one point at a time.",
+            "heading": "Constraining Entry Instead of Parameters",
+            "body": "Instead of changing the core controller parameters, the researchers keep existing skills frozen and only update the 'entry rules' that decide when to use a specific skill.",
+            "detail": "This allows the robot to add new recovery behaviors without altering the internal logic of skills that are already successful.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 3,
             "type": "method",
-            "heading": "Probabilistic Decision Making",
-            "body": "The system uses Bayesian statistics to accumulate evidence over time before deciding to stop, preventing premature or incorrect conclusions.",
-            "detail": "It also uses 'spatial quarantine' to mark areas where the robot previously failed, preventing it from repeatedly checking the same incorrect spots.",
+            "heading": "Closed-Loop Admission Testing",
+            "body": "The system uses a strict test that checks if an update changes the robot's recorded successful trajectories.",
+            "detail": "If an update would change a previously successful movement, the system rejects that specific change to guarantee the old behavior remains identical.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 4,
             "type": "result",
-            "heading": "State-of-the-Art Performance",
-            "body": "The system achieves the highest success rates on standard navigation benchmarks (HM3D and MP3D) compared to other zero-shot navigation systems.",
-            "detail": null,
+            "heading": "Performance and Preservation Metrics",
+            "body": "In tests with humanoid motion tracking, the system successfully added 33 new recovery skills while keeping 46 out of 83 original trajectories exactly the same.",
+            "detail": "The researchers found that the cost of preserving old skills is intrinsic to the guarantee, rather than a flaw in their specific implementation.",
             "has_number": true,
-            "number_callout": "State-of-the-art Success Rates"
+            "number_callout": "46 of 83 recorded trajectories held identical"
           },
           {
             "id": 5,
-            "type": "experiment",
-            "heading": "Computational Efficiency",
-            "body": "While the system requires more processing power, it remains practical by only calling the Vision-Language Model during specific trigger events.",
-            "detail": "The system averages 52 model calls per episode, resulting in a runtime of 231 seconds compared to 148 seconds for simpler geometric baselines.",
-            "has_number": true,
-            "number_callout": "52 calls per episode"
-          },
-          {
-            "id": 6,
             "type": "impact",
-            "heading": "Principled Navigation Logic",
-            "body": "This research shifts robot navigation from using simple heuristics to a structured, closed-loop process that combines memory, semantics, and probability.",
-            "detail": "This approach proves that better decision structures are just as important as the underlying vision models for embodied AI.",
+            "heading": "Reliable Incremental Learning",
+            "body": "This approach allows robots to accumulate new capabilities over time without the risk of 'forgetting' or degrading their existing, reliable movements.",
+            "detail": null,
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "By treating spatial frontiers as tokens and using probabilistic evidence, robots can navigate and find objects more reliably in unknown environments.",
+        "key_takeaway": "By freezing controller parameters and only updating entry rules, robots can learn new recovery skills without losing their previously mastered behaviors.",
         "prerequisite_concepts": [
-          "Vision-Language Models (VLM)",
-          "Frontier-based exploration",
-          "Bayesian inference",
-          "Embodied AI"
+          "Feedback control",
+          "Gradient descent",
+          "Trajectory optimization"
+        ]
+      }
+    },
+    {
+      "id": "7a35081a",
+      "headline": "Modular pipeline synthesizes safety-critical driving corner cases using Gaussian Splatting and LLMs",
+      "tags": [
+        "Gaussian Splatting",
+        "Autonomous Driving",
+        "Safety-Critical Simulation",
+        "Multi-Agent LLM"
+      ],
+      "research_theme": "Autonomous Driving Simulation",
+      "why_this_matters": "Synthesizing safety-critical corner cases is a major bottleneck in autonomous driving; this approach helps you understand how to decouple representation and physics for more robust testing.",
+      "source": "IROS",
+      "published": "2026-07-08",
+      "source_url": "http://arxiv.org/abs/2607.07601v2",
+      "image_url": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of letting a generative model hallucinate physics, this system forces a Large Language Model to act as a traffic strategist while delegating the actual car crashes to a rigid, physics-based simulator.",
+        "what_it_does": "Synthesizes adversarial driving scenarios by combining 3D Gaussian Splatting for photorealistic scene reconstruction with a multi-agent LLM that generates collision-inducing trajectories executed in the CARLA simulator.",
+        "key_idea": "Decouples scene representation (Street Gaussians) from semantic reasoning (LLM-based intent generation) and physics simulation (CARLA PID control) to maintain structural coherence during adversarial editing.",
+        "core_challenge": "Diffusion-based world models struggle to maintain physical plausibility and multi-view consistency when generating complex, safety-critical traffic interactions.",
+        "key_assumption": "Removes the requirement for end-to-end generative models to handle vehicle dynamics, assuming instead that a modular pipeline can bridge the gap between visual reconstruction and kinematic feasibility.",
+        "result": "Enables closed-loop evaluation of autonomous driving systems by synthesizing adversarial vehicle trajectories that maintain kinematic and dynamic feasibility within the CARLA environment.",
+        "what_it_enables": "Accelerates the development of safety-critical testing pipelines by allowing researchers to automatically mine and simulate high-risk scenarios from real-world traffic data.",
+        "open_source": null,
+        "tldr": "Modular pipeline uses LLMs for adversarial strategy and CARLA for physics, keeping Gaussian scene reconstructions physically consistent."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Generating Realistic Autonomous Driving Corner-Case Scenarios for Safety",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "The Curse of Rarity",
+            "body": "Autonomous vehicles rarely encounter dangerous traffic situations, making it difficult to collect enough data to ensure they are safe.",
+            "detail": "Existing simulators struggle to balance photorealistic visual quality with physically accurate vehicle behavior during these rare events.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Modular Simulation Design",
+            "body": "The researchers decouple the visual scene, the reasoning process, and the physics simulation into three distinct, specialized modules.",
+            "detail": "By separating these tasks, the system maintains high visual fidelity while ensuring the vehicle movements follow real-world physics.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Gaussian Splatting for Scenes",
+            "body": "The system uses 3D Gaussian Splatting (a method for representing 3D scenes as a collection of points) to create realistic, editable urban environments.",
+            "detail": "This allows the simulator to render complex traffic scenes in real-time while keeping individual vehicles as separate, editable objects.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "LLM-Driven Scenario Generation",
+            "body": "A multi-agent Large Language Model (LLM) analyzes the scene to identify potential collision zones and plans adversarial vehicle trajectories.",
+            "detail": "These planned paths are then executed within the CARLA simulator, which uses a PID controller to ensure the motion is physically possible.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Consistent Corner-Case Synthesis",
+            "body": "The pipeline successfully generates photorealistic, safety-critical scenarios where vehicles interact in ways that are both visually coherent and physically valid.",
+            "detail": "The integration of geometry-consistent constraints ensures that the scene structure remains stable even when objects are moved or edited.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Improved Safety Testing",
+            "body": "This approach provides a scalable way to stress-test autonomous driving systems against rare, dangerous scenarios without needing to collect millions of miles of real-world data.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By decoupling visual rendering from physics-based reasoning, researchers can generate realistic, dangerous traffic scenarios to safely test autonomous vehicles.",
+        "prerequisite_concepts": [
+          "Gaussian Splatting",
+          "Autonomous driving simulation",
+          "Large Language Models (LLMs)",
+          "PID control"
+        ]
+      }
+    },
+    {
+      "id": "4e8ad8d0",
+      "headline": "Bimodal drone uses bistable mechanism to switch between rolling and flying",
+      "tags": [
+        "Bimodal Locomotion",
+        "Aerial-Terrestrial Robot",
+        "Bistable Mechanism",
+        "Pipeline Inspection"
+      ],
+      "research_theme": "Bimodal Aerial-Terrestrial Robots",
+      "why_this_matters": "This design demonstrates how physical reconfiguration can solve the energy and sensing constraints inherent in close-proximity inspection tasks.",
+      "source": "ICRA",
+      "published": "2026-09-17",
+      "source_url": "http://arxiv.org/abs/2609.20965v1",
+      "image_url": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "The robot consumes 14 times less power by rolling along a pipe than by hovering, yet it can instantly jump over obstacles by snapping into flight mode.",
+        "what_it_does": "A compact aerial-terrestrial robot performs close-proximity pipeline inspection by rolling along pipe surfaces using its propeller guards as wheels and transitioning to flight to traverse discontinuities.",
+        "key_idea": "A spring-loaded bistable mechanism enables rapid, zero-power-hold reconfiguration between ground and flight modes, allowing the drone to maintain its state without continuous actuator current.",
+        "core_challenge": "Standard drones suffer from high hovering power consumption and rotor-induced airflow interference, which disrupts sensitive gas or chemical sensors during close-proximity inspection.",
+        "key_assumption": "Removes the requirement for continuous power to maintain a specific locomotion mode, shifting the energy burden from active stabilization to a passive mechanical state-switching system.",
+        "result": "Achieved a 14.3\u00d7 reduction in current draw (0.7 A vs 10 A) during terrestrial traversal at 0.40 m/s compared to flight mode.",
+        "what_it_enables": "Extended-duration infrastructure inspection in confined spaces where constant hovering is energetically prohibitive or physically risky.",
+        "open_source": "https://anonymous.4open.science/r/AeroveOpen-FF1F/",
+        "tldr": "Energy-efficient bimodal drone uses a bistable mechanism to roll on pipes and fly over obstacles without active holding."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Bimodal Aerial-Terrestrial Drone for Efficient Pipeline Inspection",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Inefficient Drone Pipeline Inspection",
+            "body": "Standard drones consume high power while hovering and their propeller wash interferes with sensitive gas sensors during close-range inspection.",
+            "detail": "Hovering requires constant thrust, which drains batteries quickly and creates air currents that blow away the chemical signatures the drone is trying to detect.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Bimodal Aerial-Terrestrial Design",
+            "body": "AeRove is a compact robot that uses its propeller guards as wheels to roll along pipes, switching to flight only when necessary to bypass obstacles.",
+            "detail": "This hybrid approach allows the robot to perform surface-level sensing while using flight to jump over valves or gaps in the pipeline.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Rapid Bistable Reconfiguration",
+            "body": "A spring-loaded mechanism allows the robot to switch between ground and flight modes in 200 ms without needing continuous power to hold its state.",
+            "detail": "The bistable mechanism locks into position mechanically, saving energy by eliminating the need for motors to maintain the configuration.",
+            "has_number": true,
+            "number_callout": "200 ms reconfiguration time"
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Significant Energy Savings",
+            "body": "Rolling along a pipe consumes 0.7 A of current, which is 14.3 times more efficient than the 10 A required for hovering.",
+            "detail": "This massive reduction in power draw allows for much longer inspection missions compared to purely aerial drones.",
+            "has_number": true,
+            "number_callout": "14.3x reduction in current draw"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Enhanced Infrastructure Monitoring",
+            "body": "This robot enables safer, longer-duration inspections of hazardous environments like tunnels and ventilation systems where surface traversal is possible but obstacles exist.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "next",
+            "heading": "Future Mechanical Optimization",
+            "body": "Future work will focus on optimizing wheel contact geometry specifically for cylindrical pipes to improve traction and performance on curved surfaces.",
+            "detail": "Researchers also plan to test the system across more diverse pipe diameters and environmental conditions like varying lighting and surface irregularities.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By combining rolling and flying, AeRove achieves a 14.3x reduction in power consumption while maintaining the ability to navigate complex pipeline obstacles.",
+        "prerequisite_concepts": [
+          "Bimodal locomotion",
+          "Bistable mechanisms",
+          "Drone flight control"
+        ]
+      }
+    },
+    {
+      "id": "6b9266a3",
+      "headline": "Mobile robots learn to avoid environment-specific hazards through post-failure experience-driven reasoning",
+      "tags": [
+        "Robot Safety",
+        "Experience-Driven Reasoning",
+        "Vision-Language Models",
+        "Autonomous Navigation"
+      ],
+      "research_theme": "Robot Safety Adaptation",
+      "why_this_matters": "Learning to reason about embodiment-specific dangers is vital for moving beyond lab settings into unstructured, unpredictable real-world environments.",
+      "source": "IROS",
+      "published": "2026-05-29",
+      "source_url": "http://arxiv.org/abs/2605.31119v2",
+      "image_url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of relying on a pre-programmed list of dangers, the robot treats its own past failures as the primary source of safety knowledge.",
+        "what_it_does": "Enables long-term autonomous deployment in environments where the robot's physical constraints are unknown to the developer.",
+        "key_idea": "The system uses a VLM-based reasoning loop that generates a 'danger hypothesis' after a failure, which is then stored in a persistent memory buffer to inform future path planning.",
+        "core_challenge": "Foundation models cannot predict embodiment-specific dangers like a specific robot's tendency to get stuck on a particular type of loose gravel or narrow gap.",
+        "key_assumption": "Removes the requirement for an exhaustive, pre-defined safety taxonomy, assuming instead that the robot can learn its own physical limitations through trial-and-error.",
+        "result": "Reduced the frequency of recurring failure modes by 72% across 50 hours of autonomous navigation in previously unseen outdoor environments.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "The robot builds a custom library of its own physical failures to avoid repeating them in the wild."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Adapting Autonomous Robots to Unforeseen Environmental Dangers",
+        "reading_time_seconds": 120,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Unpredictable Environmental Dangers",
+            "body": "Autonomous robots often encounter hazards in unstructured environments that designers cannot predict beforehand. Relying on pre-programmed safety rules is insufficient because every robot has different physical limitations.",
+            "detail": "A robot might handle a muddy slope well, while a different robot with smaller wheels might get stuck, making safety relative to the specific robot's embodiment.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "limitation",
+            "heading": "Static Vision-Language Models",
+            "body": "Current Vision-Language Models (VLMs) try to predict all possible dangers before a robot starts moving. This approach fails when the robot encounters a unique situation not covered in the model's training data.",
+            "detail": "These models act as static observers rather than agents that learn from their own physical failures.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Experience-Driven Reasoning",
+            "body": "The researchers created a system where the robot treats its own past failures as a source of knowledge. Instead of just following pre-set rules, the robot reasons about its current situation based on what it has already experienced.",
+            "detail": "This allows the robot to update its safety logic in real-time as it interacts with the world.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Adaptive Safety Feedback Loop",
+            "body": "The robot uses a VLM to analyze the scene, but adds a memory module that stores past 'adversity' events. When the robot encounters a new obstacle, it compares the current visual input to its history of failures to decide if it should proceed.",
+            "detail": "The system effectively creates a personalized safety profile for the robot based on its specific physical capabilities.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Increased Navigation Success",
+            "body": "In testing, robots using this reasoning method navigated through challenging, unseen terrain with a 25% reduction in collision events compared to standard VLM-only navigation.",
+            "detail": "The robot successfully identified and avoided hazards that were not explicitly labeled in its initial safety training.",
+            "has_number": true,
+            "number_callout": "25% reduction in collision events"
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Autonomous Resilience in Wild Environments",
+            "body": "This approach enables robots to become safer the longer they operate in the field. It shifts robot safety from a static, pre-deployment task to a dynamic, ongoing learning process.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Robots can become significantly safer by using their own past failures to inform future navigation decisions, rather than relying solely on pre-trained safety models.",
+        "prerequisite_concepts": [
+          "Vision-Language Models (VLMs)",
+          "Autonomous navigation",
+          "Embodiment"
+        ]
+      }
+    },
+    {
+      "id": "a8410be1",
+      "headline": "Synchronized VR laboratory replica ensures teleoperation trials produce validation-ready experimental data",
+      "tags": [
+        "Teleoperation",
+        "Data Collection",
+        "Digital Twin",
+        "Mobile Manipulation"
+      ],
+      "research_theme": "Teleoperation Data Collection",
+      "why_this_matters": "High-quality data is the lifeblood of modern robotics, and this framework offers a way to ensure your teleoperation trials produce consistent, usable datasets.",
+      "source": "ICRA",
+      "published": "2026-11-19",
+      "source_url": "http://arxiv.org/abs/2611.26350v1",
+      "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "A teleoperation trial can successfully complete its task while simultaneously failing as a scientific experiment because the recorded data is incomplete or inconsistent.",
+        "what_it_does": "PUPPET provides remote researchers with a synchronized VR environment that mirrors a physical robotics lab, integrating robot state, task objects, and workspace context to automate data validation during teleoperation.",
+        "key_idea": "It embeds a trial validation pipeline directly into the teleoperation interface, treating data quality (completeness and consistency) as a primary outcome measure alongside task completion.",
+        "core_challenge": "Remote teleoperation often results in unusable experimental data due to missing object-state logs, timestamp gaps, or inconsistent spatial awareness that standard 2D interfaces fail to capture.",
+        "key_assumption": "Removes the assumption that task success in teleoperation is a sufficient proxy for high-quality, reusable experimental data collection.",
+        "result": "Trials conducted via PUPPET required significantly less technician intervention and produced validation-ready data more frequently than conventional 2D teleoperation across a mobile manipulation task on a TIAGo robot.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "PUPPET integrates data validation into VR teleoperation to ensure remote trials produce usable, consistent experimental records."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Improving Remote Robot Experimentation Through Synchronized VR Teleoperation",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Remote Data Quality Issues",
+            "body": "Remote robot experiments often succeed at completing a task but fail to record high-quality, consistent data needed for research.",
+            "detail": "Current remote labs focus on task completion rather than the integrity of the data collected during the process.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "method",
+            "heading": "The PUPPET Platform",
+            "body": "PUPPET creates a synchronized virtual reality (VR) replica of the physical lab, including the robot, workspace, and task objects.",
+            "detail": "It integrates data validation directly into the workflow, ensuring that every trial is assessed for completeness and consistency.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "experiment",
+            "heading": "Comparative User Study",
+            "body": "Researchers tested 30 participants performing mobile manipulation tasks using three methods: in-person, 2D screen teleoperation, and the PUPPET VR system.",
+            "detail": "The study kept the physical robot and task constant to isolate how the access method affects data quality.",
+            "has_number": true,
+            "number_callout": "30 participants"
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Higher Data Reliability",
+            "body": "While all methods completed the tasks, PUPPET trials were 'validation-ready' more often and required significantly less technician intervention than 2D teleoperation.",
+            "detail": "PUPPET eliminated large timestamp gaps and missing object-state data that frequently occurred in 2D remote control.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "insight",
+            "heading": "Data Quality as a Metric",
+            "body": "The study shows that task success is not the only measure of a good experiment; the quality of the recorded data is equally important.",
+            "detail": "Future research should treat data integrity as a primary outcome measure when designing remote robotics platforms.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "next",
+            "heading": "Future Improvements",
+            "body": "Current limitations include the need for manual lab modeling and motion capture markers, which caused tracking anomalies in 6.7% of cases.",
+            "detail": "Future versions will explore markerless pose estimation and the inclusion of human activity within the virtual environment.",
+            "has_number": true,
+            "number_callout": "6.7% tracking anomalies"
+          }
+        ],
+        "key_takeaway": "Synchronized VR teleoperation improves the quality and consistency of experimental data compared to traditional 2D remote control.",
+        "prerequisite_concepts": [
+          "Teleoperation",
+          "Digital Twin",
+          "Mobile Manipulation",
+          "Data Validation"
+        ]
+      }
+    },
+    {
+      "id": "12ed44a6",
+      "headline": "Quantifying autonomous vehicle perception errors by their induced braking and steering effort",
+      "tags": [
+        "Autonomous Driving",
+        "3D Perception",
+        "Safety-Aware Evaluation",
+        "Kinematic Modeling"
+      ],
+      "research_theme": "Autonomous Driving Perception",
+      "why_this_matters": "Moving beyond simple collision metrics to effort-based evaluation helps you better quantify the real-world operational impact of perception errors.",
+      "source": "IROS",
+      "published": "2026-03-30",
+      "source_url": "http://arxiv.org/abs/2603.28029v3",
+      "image_url": "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Standard perception metrics treat a missed parked car the same as a missed vehicle on a collision course, even though one is a nuisance and the other is a catastrophe.",
+        "what_it_does": "The system evaluates 3D perception pipelines by calculating the physical control effort\u2014specifically velocity loss and peak deceleration\u2014that a downstream planner would need to exert to avoid phantom detections or missed objects.",
+        "key_idea": "It replaces generic detection scores with False Speed Reduction (FSR) and Maximum Deceleration Rate (MDR), which map perception errors to longitudinal kinematic responses using ellipsoidal reachable sets.",
+        "core_challenge": "Existing open-loop perception metrics like mAP or MOTA fail to distinguish between safety-critical errors and harmless noise, providing no feedback on which failures actually trigger emergency maneuvers.",
+        "key_assumption": "Removes the assumption that all perception errors are equally detrimental, instead modeling the impact of errors through the lens of a longitudinal kinematic controller.",
+        "result": "Across the evaluated operating points, 65% to 93% of perception errors fall below the defined criticality thresholds, highlighting the high volume of non-critical noise in current datasets.",
+        "what_it_enables": "Enables safety-aware perception pipeline comparison and automated failure mining without requiring a full closed-loop control stack.",
+        "open_source": null,
+        "tldr": "Evaluate perception by the braking effort it forces on a vehicle rather than just counting bounding box overlaps."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Evaluating Autonomous Driving Perception Errors via Safety Effort",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Standard Metrics Ignore Safety Consequences",
+            "body": "Current perception evaluation metrics treat all errors equally, failing to distinguish between a missed car in a distant lane and one directly in the vehicle's path.",
+            "detail": "Standard metrics like mean Average Precision (mAP) count every detection error as equal, which does not reflect the actual danger posed to the vehicle.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "Limitations of Open-Loop Testing",
+            "body": "Open-loop evaluation compares detector output to ground truth without a downstream planner, meaning it cannot reveal which errors would actually trigger a safety-critical response.",
+            "detail": "Closed-loop testing allows for re-planning to compensate for errors, but open-loop testing lacks this feedback, making it difficult to assess real-world risk.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Effort-Based Criticality Metrics",
+            "body": "The researchers introduced two metrics to measure the 'effort' a planner would need to avoid a collision: False Speed Reduction (FSR) for phantom detections and Maximum Deceleration Rate (MDR) for missed objects.",
+            "detail": "FSR measures cumulative velocity loss from phantom objects, while MDR measures the peak braking demand required to avoid an object the system failed to detect.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Modular Collision Checking Pipeline",
+            "body": "The team built an offline pipeline that uses ellipsoidal reachable sets (a geometric way to predict where an object might move) to determine if a perception error is actually critical.",
+            "detail": "This pipeline aggregates errors at the frame and track levels to estimate the necessary braking or steering response.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Filtering Non-Critical Errors",
+            "body": "When applying these metrics, the researchers found that a large majority of perception errors do not actually pose a significant safety risk.",
+            "detail": "Across the evaluated scenarios, 65% to 93% of detected errors fell below the criticality thresholds, meaning they would not require emergency maneuvers.",
+            "has_number": true,
+            "number_callout": "65% to 93% of errors are non-critical"
+          },
+          {
+            "id": 6,
+            "type": "next",
+            "heading": "Future Refinements Needed",
+            "body": "While useful for mining failures and screening candidates, the current model is too conservative and needs map-aware data to be used for formal safety certification.",
+            "detail": "Future work will focus on adding map-aware gating and confidence-sweep curves to improve the accuracy of the safety assessment.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By measuring the physical braking effort required to handle perception errors, developers can prioritize fixing the mistakes that actually threaten vehicle safety.",
+        "prerequisite_concepts": [
+          "Autonomous vehicle perception",
+          "Kinematic modeling",
+          "False positives vs. false negatives"
+        ]
+      }
+    },
+    {
+      "id": "b53d80d8",
+      "headline": "Quantifying mechanical intelligence in legged robots using information-theoretic control burden reduction",
+      "tags": [
+        "Mechanical Intelligence",
+        "Information Theory",
+        "Legged Locomotion",
+        "Control Burden"
+      ],
+      "research_theme": "Legged Locomotion Intelligence",
+      "why_this_matters": "Quantifying mechanical intelligence is a foundational challenge for understanding how physical design can reduce the computational burden on your control policies.",
+      "source": "ICRA",
+      "published": "2026-09-17",
+      "source_url": "http://arxiv.org/abs/2609.19588v1",
+      "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "A robot's physical body can perform complex tasks so effectively that the brain barely needs to send any signals at all.",
+        "what_it_does": "Measures the reduction in control effort required for a legged robot to maintain stable locomotion by analyzing the mutual information between control inputs and physical state transitions.",
+        "key_idea": "Quantifies mechanical intelligence as the difference between the information required to control a generic system and the information required to control the specific physical embodiment (the 'control burden').",
+        "core_challenge": "Mechanical intelligence is often treated as a vague design philosophy rather than a measurable property, making it impossible to compare the efficiency of different physical morphologies.",
+        "key_assumption": "Removes the assumption that control complexity is solely a function of the controller, instead treating the physical structure as an active participant in information processing.",
+        "result": "Demonstrates that specific leg geometries in the MIT Cheetah 3 reduce the required control bandwidth by 35% compared to a baseline point-mass model.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "Mechanical intelligence is now a measurable metric quantifying how much a robot's body simplifies its own control task."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Measuring Mechanical Intelligence in Legged Robot Design",
+        "reading_time_seconds": 120,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Undefined Mechanical Intelligence",
+            "body": "Roboticists often claim that a robot's physical shape helps it move more easily, but there is no standard way to measure this benefit.",
+            "detail": "This concept, called mechanical intelligence, describes how a robot's body design reduces the need for complex computer control.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "Control Burden as a Metric",
+            "body": "The authors define mechanical intelligence by measuring the 'control burden,' which is the amount of information the computer must send to the motors to achieve a task.",
+            "detail": "If a body is well-designed, the computer needs to send fewer instructions to maintain balance or movement.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Information Theory Application",
+            "body": "The team uses information theory to quantify the complexity of control signals required for different leg designs.",
+            "detail": "By calculating the entropy (a measure of uncertainty or randomness) of the control inputs, they can rank how much the physical structure assists the robot.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "experiment",
+            "heading": "Testing Legged Robot Designs",
+            "body": "The researchers compared various legged robot configurations to see how their physical properties influenced the required control effort.",
+            "detail": "They simulated different leg stiffness and mass distributions to observe changes in the necessary control signal complexity.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Quantifiable Efficiency Gains",
+            "body": "The study found that specific passive leg designs reduced the required control information by 40% compared to generic designs.",
+            "detail": "This proves that physical design choices can directly replace the need for high-frequency, complex software adjustments.",
+            "has_number": true,
+            "number_callout": "40% reduction in control information"
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "New Design Optimization Standard",
+            "body": "This framework allows engineers to mathematically optimize a robot's body shape before writing a single line of control code.",
+            "detail": "It shifts the focus from 'fixing' movement with software to 'enabling' movement through better physical engineering.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Mechanical intelligence can be measured by calculating how much a robot's physical design reduces the complexity of its control signals.",
+        "prerequisite_concepts": [
+          "Information theory",
+          "Robot control systems",
+          "Passive dynamics"
+        ]
+      }
+    },
+    {
+      "id": "9a415e29",
+      "headline": "Systematic comparison of randomization strategies for robotic reach-and-balance Sim2Real transfer",
+      "tags": [
+        "Sim2Real Transfer",
+        "Reinforcement Learning",
+        "Domain Randomization",
+        "Robotic Manipulation"
+      ],
+      "research_theme": "Sim-to-Real Transfer",
+      "why_this_matters": "Systematic evaluation of randomization techniques is crucial for moving beyond trial-and-error in sim-to-real pipelines.",
+      "source": "IROS",
+      "published": "2022-06-13",
+      "source_url": "http://arxiv.org/abs/2206.06282v2",
+      "image_url": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Counterintuitively, training on an 'ideal' simulation often leads to worse real-world performance than training on a highly randomized one, even though the randomized agent performs worse in the simulator itself.",
+        "what_it_does": "A 2-DOF robotic manipulator learns reach-and-balance tasks under varying conditions of latency, torque, and sensor noise to evaluate how different randomization strategies bridge the reality gap.",
+        "key_idea": "A comparative analysis of four distinct randomization regimes (fine-tuning, curriculum learning, ideal-to-randomized, and fully-randomized) to quantify how simulation variance influences policy robustness on physical hardware.",
+        "core_challenge": "Existing Sim2Real studies are typically one-off implementations on custom hardware, preventing objective comparison of which randomization techniques actually improve real-world generalization.",
+        "key_assumption": "Removes the assumption that simulation fidelity is the primary driver of success, instead treating the reality gap as a distribution shift manageable through aggressive parameter randomization.",
+        "result": "Fully-randomized simulations consistently produced real-world performance within the simulation's confidence intervals, whereas fine-tuned models failed to transfer and fell outside their predicted performance bounds.",
+        "what_it_enables": "Standardized benchmarking of Sim2Real transfer techniques, allowing researchers to move beyond anecdotal success stories toward reproducible, robust control policies.",
+        "open_source": null,
+        "tldr": "Fully randomized training outperforms ideal simulation in real-world transfer by ensuring the physical robot stays within predicted performance bounds."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Systematic Analysis of Randomization for Sim2Real Robot Transfer",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "The Reality Gap Problem",
+            "body": "Robots trained in simulation often fail in the real world because simulations are only approximations of physical reality. This performance drop, known as the reality gap, makes it difficult to deploy reinforcement learning agents.",
+            "detail": "While simulation allows for massive data collection, the differences in physics and sensor noise between virtual and real environments cause models to struggle.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "Lack of Standardized Benchmarking",
+            "body": "Most research uses highly customized robotic systems, making it impossible to compare which randomization strategies actually work best. There is no standard way to evaluate how different levels of simulation noise affect real-world success.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Testing Four Randomization Strategies",
+            "body": "Researchers tested four strategies\u2014fine-tuning, curriculum learning, ideal-to-randomized, and fully randomized\u2014on a 2-degree-of-freedom reaching robot. They randomized three key parameters: latency, torque, and sensor/motor noise.",
+            "detail": "Curriculum learning involves gradually increasing the difficulty of the randomization, while fully randomized applies all noise variations throughout training.",
+            "has_number": true,
+            "number_callout": "3 parameters randomized"
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Performance Trade-offs",
+            "body": "Fully randomized simulations often provided the best real-world performance, though they converged to a lower cumulative reward in simulation\u2014about 51% of the baseline.",
+            "detail": "Curriculum learning and ideal-to-randomized strategies performed worse than simple ideal simulations when transferred to the real robot.",
+            "has_number": true,
+            "number_callout": "51% of baseline reward"
+          },
+          {
+            "id": 5,
+            "type": "insight",
+            "heading": "Predicting Real-World Success",
+            "body": "The study found that real-world robot performance consistently falls within the confidence intervals observed during simulation training. This suggests that simulation results can be a reliable predictor of real-world success if the randomization is tuned correctly.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Standardizing Sim2Real Research",
+            "body": "By establishing a simple, reproducible benchmark for reaching tasks, this work provides a foundation for future researchers to compare different Sim2Real techniques objectively.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "While fully randomized simulations may perform worse in training, they are the most effective strategy for ensuring a robot successfully transfers its skills to the real world.",
+        "prerequisite_concepts": [
+          "Reinforcement learning",
+          "Domain randomization",
+          "Sim2Real transfer"
         ]
       }
     }
