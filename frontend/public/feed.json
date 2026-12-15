@@ -1,5 +1,939 @@
 {
-  "generated_at": "2026-12-14T12:29:24.956124+00:00",
-  "article_count": 0,
-  "articles": []
+  "generated_at": "2026-12-15T18:26:05.936137+00:00",
+  "article_count": 10,
+  "articles": [
+    {
+      "id": "aba708f9",
+      "headline": "Equivariant filter maintains AUV navigation consistency by embedding IMU biases into symmetry",
+      "tags": [
+        "State Estimation",
+        "Lie Group",
+        "Equivariant Filter",
+        "Inertial Navigation"
+      ],
+      "research_theme": "State Estimation",
+      "why_this_matters": "Improving navigation consistency for AUVs through Lie group-based filtering is essential for robust localization in GPS-denied environments.",
+      "source": "ICRA",
+      "published": "2026-09-17",
+      "source_url": "http://arxiv.org/abs/2609.19742v1",
+      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Standard navigation filters drift because they treat sensor biases as simple Euclidean offsets, which mathematically destroys the geometric symmetry required for exact error tracking.",
+        "what_it_does": "An Equivariant Filter (EqF) fuses IMU measurements with DVL velocity and pressure-depth data to estimate AUV position, velocity, and attitude in GPS-denied underwater environments.",
+        "key_idea": "The system embeds IMU biases directly into the Lie group symmetry (a mathematical structure that preserves the system's transformation properties), allowing the filter to maintain group-affine error dynamics rather than relying on second-order approximations.",
+        "core_challenge": "Existing Invariant Extended Kalman Filters (IEKF) break the group-affine structure when augmenting the state with Euclidean bias terms, causing the filter's covariance to lose consistency over long-duration underwater missions.",
+        "key_assumption": "Removes the assumption that IMU biases must be treated as external Euclidean additions, instead incorporating them into the manifold's symmetry group to ensure the error dynamics remain linear.",
+        "result": "Achieved a median final position error 4.0 times lower than the next-best filter across four 300-second AUV reef survey windows.",
+        "what_it_enables": "More reliable long-term dead reckoning for autonomous underwater platforms where maintaining accurate uncertainty estimates is critical for mission safety.",
+        "open_source": null,
+        "tldr": "By embedding IMU biases into the Lie group symmetry, this filter prevents the covariance inconsistency typical of standard EKF-based navigation."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Improving Underwater Robot Navigation Using Equivariant Filters",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Inaccurate Underwater Navigation",
+            "body": "Underwater robots lack GPS and rely on inertial sensors that drift over time. Standard filters often struggle to maintain accurate position estimates because they cannot perfectly model sensor biases.",
+            "detail": "Standard filters linearize the robot's motion model, which introduces errors that grow as the robot moves further from its starting point.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Symmetry-Based Filtering",
+            "body": "Researchers used a mathematical framework called an Equivariant Filter (EqF) that respects the natural symmetries of the robot's movement. This approach keeps the error dynamics linear, leading to more stable and consistent estimates.",
+            "detail": "By posing the navigation problem on a Lie group (a mathematical structure for continuous transformations), the filter maintains better consistency than traditional methods.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Integrating Sensor Biases",
+            "body": "The new filter incorporates IMU (Inertial Measurement Unit) biases directly into the symmetry structure. This prevents the bias from breaking the mathematical properties that keep the filter accurate.",
+            "detail": "Previous filters treated biases as simple Euclidean additions, which degraded the accuracy of the error calculations.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Superior Field Performance",
+            "body": "In real-world reef surveys, the new filter achieved a median position error 4.0 times lower than the next-best alternative. It also maintained consistent velocity estimates throughout the entire mission.",
+            "detail": "The performance advantage became clear within just 120 seconds of operation.",
+            "has_number": true,
+            "number_callout": "4.0 times lower position error"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Reliable Long-Term Navigation",
+            "body": "This method allows underwater robots to navigate more accurately during long missions without needing external position updates. It provides a more robust foundation for autonomous exploration in GPS-denied environments.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By using symmetry-aware filters, underwater robots can significantly reduce navigation drift and maintain better consistency during long-duration missions.",
+        "prerequisite_concepts": [
+          "Kalman Filter",
+          "Lie Groups",
+          "Inertial Navigation Systems (INS)",
+          "Sensor Bias"
+        ]
+      }
+    },
+    {
+      "id": "c2add559",
+      "headline": "Quadruped parkour robot navigates noisy depth data without external filters",
+      "tags": [
+        "Legged Locomotion",
+        "World Models",
+        "Depth Denoising",
+        "Sim-to-Real Transfer"
+      ],
+      "research_theme": "Legged Locomotion",
+      "why_this_matters": "Building noise robustness directly into world models addresses the critical gap between simulated training and real-world sensor degradation.",
+      "source": "IROS",
+      "published": "2026-09-24",
+      "source_url": "http://arxiv.org/abs/2609.29092v1",
+      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of cleaning up noisy depth images with filters, this robot learns to see through the noise by forcing its world model to reconstruct clean depth from corrupted inputs.",
+        "what_it_does": "A Unitree Go1 quadruped executes parkour maneuvers like stair climbing and gap crossing in outdoor environments where sunlight causes significant depth sensor corruption.",
+        "key_idea": "The system uses an RSSM (Recurrent State-Space Model) encoder that accepts noisy depth as input but is trained with a reconstruction loss targeting clean depth, effectively forcing the latent space to perform implicit denoising.",
+        "core_challenge": "Existing vision-based locomotion methods rely on hand-tuned post-processing filters that fail when sunlight-induced IR interference or material variations corrupt depth data in the real world.",
+        "key_assumption": "Removes the assumption that depth sensors provide clean data at deployment, eliminating the need for environment-specific filter tuning.",
+        "result": "Achieved an 80% success rate on 18cm stairs in outdoor conditions, outperforming standard world model baselines which dropped to 60-70% success.",
+        "what_it_enables": "Robust vision-based legged locomotion in unpredictable outdoor environments without the computational overhead or fragility of external signal processing pipelines.",
+        "open_source": null,
+        "tldr": "Implicitly denoise depth inputs by training world models to reconstruct clean depth from noisy sensor observations."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Building Noise-Robust Quadruped Parkour Using World Models",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Unreliable Depth Sensor Data",
+            "body": "Robots often struggle with noisy depth data caused by sunlight or surface materials, forcing engineers to use manual, environment-specific filters.",
+            "detail": "These hand-tuned filters are rarely documented, making it difficult for other researchers to reproduce results.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Implicit Denoising via World Models",
+            "body": "Instead of using external filters, the robot learns to clean its own sensor data by training a world model to reconstruct clean depth from noisy inputs.",
+            "detail": "The model is forced to learn an internal representation that ignores noise, effectively denoising the input during the encoding process.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Contrastive Representation Alignment",
+            "body": "The system uses a contrastive loss function to ensure that the robot's internal understanding of the environment remains consistent regardless of whether the input depth is noisy or clean.",
+            "detail": "This approach adds no extra computational cost during real-time inference.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "High Success in Simulation",
+            "body": "In simulated parkour tasks like climbing stairs and jumping gaps, the model achieved a 96.9% average success rate, nearly matching an oracle that always receives perfect data.",
+            "detail": null,
+            "has_number": true,
+            "number_callout": "96.9% success rate"
+          },
+          {
+            "id": 5,
+            "type": "experiment",
+            "heading": "Real-World Outdoor Performance",
+            "body": "When tested on a Unitree Go1 robot outdoors, where sunlight causes significant sensor interference, the model outperformed standard methods on difficult terrain.",
+            "detail": "On 18cm stairs, the model achieved an 80% success rate, compared to 70% and 60% for alternative methods.",
+            "has_number": true,
+            "number_callout": "80% success rate vs 60% baseline"
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Removing Deployment Bottlenecks",
+            "body": "This method eliminates the need for manual sensor tuning, allowing robots to adapt to new environments without human intervention.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By training world models to reconstruct clean data from noisy inputs, robots can navigate complex terrain without needing manual sensor filters.",
+        "prerequisite_concepts": [
+          "World models",
+          "Sim-to-real transfer",
+          "Contrastive learning",
+          "Depth sensing"
+        ]
+      }
+    },
+    {
+      "id": "f6dbdb84",
+      "headline": "Diffusion policy learns complex manipulation by conditioning on compact 3D point clouds",
+      "tags": [
+        "Diffusion Policy",
+        "Imitation Learning",
+        "3D Representation",
+        "Visuomotor Policy"
+      ],
+      "research_theme": "Diffusion Policies",
+      "why_this_matters": "Integrating 3D representations into diffusion policies offers a path toward more sample-efficient and generalizable visuomotor skill learning.",
+      "source": "RSS",
+      "published": "2024-03-06",
+      "source_url": "http://arxiv.org/abs/2403.03954v7",
+      "image_url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "By replacing 2D image features with a simple MLP-encoded point cloud, the robot gains a spatial understanding that makes it far more data-efficient than standard pixel-based diffusion policies.",
+        "what_it_does": "A robot executes dexterous manipulation tasks by denoising random noise into action sequences conditioned on a compact 3D point cloud representation of the scene.",
+        "key_idea": "It uses a lightweight MLP encoder to project sparsely sampled point clouds into a 3D latent space, which then serves as the conditioning signal for a diffusion-based action generative model.",
+        "core_challenge": "Standard 2D-based diffusion policies struggle to generalize across viewpoints and lighting conditions because they lack inherent spatial awareness of the 3D environment.",
+        "key_assumption": "Removes the reliance on complex, heavy-duty 3D backbones like Transformers or 3D CNNs, opting instead for a straightforward MLP to process point clouds.",
+        "result": "Outperforms 2D-based diffusion policies across 72 diverse robotic tasks in simulation and 4 real-world tasks, including manipulation of deformable objects.",
+        "what_it_enables": "High-performance visuomotor policy learning with significantly fewer human demonstrations and training iterations than traditional image-based approaches.",
+        "open_source": "https://github.com/YanjieZe/3D-Diffusion-Policy",
+        "tldr": "Conditioning diffusion policies on compact 3D point clouds instead of 2D images drastically improves generalization and data efficiency."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Improving Robot Learning with 3D Visual Representations",
+        "reading_time_seconds": 110,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Data Inefficiency in Robotics",
+            "body": "Teaching robots complex skills through imitation learning usually requires a massive number of human demonstrations, which is time-consuming and expensive.",
+            "detail": "Existing methods often rely on 2D images, which struggle to capture the spatial depth needed for precise manipulation.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Integrating 3D Point Clouds",
+            "body": "The researchers created 3D Diffusion Policy (DP3), which uses 3D point clouds (a set of data points in 3D space) instead of 2D images to help the robot understand its environment.",
+            "detail": "By using a simple encoder, the system turns 3D spatial data into a compact format that the robot can process easily.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Denoising Actions for Control",
+            "body": "The system uses a diffusion model, which starts with random noise and gradually refines it into a coherent sequence of robot actions based on the 3D visual input.",
+            "detail": "This allows the robot to generate complex, multi-step movements that are conditioned on its current 3D surroundings.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "experiment",
+            "heading": "Extensive Task Benchmarking",
+            "body": "The team tested the system across 72 different robotic tasks in simulation and 4 real-world tasks, including complex manipulation of deformable objects.",
+            "detail": "These tasks were designed to test how well the robot generalizes to new, unseen scenarios.",
+            "has_number": true,
+            "number_callout": "72 diverse robotic tasks"
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Superior Accuracy and Efficiency",
+            "body": "DP3 outperformed 2D-based methods, achieving higher success rates while requiring fewer human demonstrations and shorter training times.",
+            "detail": "The 3D representation allows the robot to better understand spatial relationships, leading to more robust performance.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Scaling Robot Skill Acquisition",
+            "body": "This approach significantly lowers the barrier for training robots, making it easier to deploy them in environments where they must handle varied, 3D objects.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By using 3D point clouds instead of 2D images, robots can learn complex manipulation tasks more accurately and with less training data.",
+        "prerequisite_concepts": [
+          "Imitation learning",
+          "Diffusion models",
+          "Point clouds",
+          "Visuomotor policy"
+        ]
+      }
+    },
+    {
+      "id": "e097d258",
+      "headline": "Multi-UAV slung-load simulation using discrete-link cable dynamics for rigid-body engines",
+      "tags": [
+        "Multi-UAV Systems",
+        "Slung Load",
+        "Articulated Body Algorithm",
+        "Cable Dynamics"
+      ],
+      "research_theme": "Multi-UAV Systems",
+      "why_this_matters": "Moving beyond massless cable assumptions allows for more accurate control and simulation of complex aerial manipulation tasks.",
+      "source": "ICRA",
+      "published": "2026-10-05",
+      "source_url": "http://arxiv.org/abs/2610.07456v1",
+      "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Standard simulators treat cables as massless rigid rods, which completely ignores the violent physics of a cable snapping taut after going slack.",
+        "what_it_does": "A multi-UAV system transports a single payload using flexible cables modeled as chains of rigid links, allowing the system to be simulated within standard rigid-body physics engines.",
+        "key_idea": "The system uses an Euler-Newton derived dynamical model formulated specifically for Featherstone\u2019s Articulated Body Algorithm (a recursive method for calculating joint accelerations in multibody systems).",
+        "core_challenge": "Existing models fail when cables go slack because they rely on massless rod assumptions that cannot capture the discontinuous tension forces during re-engagement.",
+        "key_assumption": "Removes the assumption that slung-load cables remain taut at all times, allowing for realistic simulation of slack-cable transitions.",
+        "result": "Validated the model against real-world flight data across three distinct regimes: gentle, aggressive, and tension-re-engagement maneuvers.",
+        "what_it_enables": "High-fidelity simulation of complex aerial transport tasks within off-the-shelf robotics toolchains without requiring custom numerical solvers.",
+        "open_source": "https://github.com/hmer101/muslscablemodeling/",
+        "tldr": "Simulate flexible slung-load cables by treating them as rigid-link chains compatible with standard physics engines."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Modeling Flexible Cables for Multi-UAV Slung Load Systems",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Inaccurate Cable Modeling",
+            "body": "Most simulations assume cables are massless, rigid rods. This simplification fails when cables go slack or move dynamically, leading to poor predictive accuracy.",
+            "detail": "Standard models struggle to handle the transition between taut and slack states, which is critical for real-world flight stability.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Discrete-Link Cable Representation",
+            "body": "Instead of a single rod, the researchers model the cable as a chain of multiple rigid links connected by joints.",
+            "detail": "This approach allows the system to be treated as a standard articulated body, making it compatible with existing robotics simulation software.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Articulated Body Algorithm Integration",
+            "body": "The model uses Featherstone's Articulated Body Algorithm to calculate system dynamics efficiently, ensuring the simulation runs near real-time.",
+            "detail": "By treating the cable as a series of rigid bodies, the model avoids the computational complexity of traditional finite-element methods.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "experiment",
+            "heading": "Real-World Flight Validation",
+            "body": "The team validated the model by comparing simulation results against real-world flight data across gentle, aggressive, and tension-loss maneuvers.",
+            "detail": "This provides a benchmark for how well the discrete-link model captures actual cable behavior compared to the standard rigid-rod assumption.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Improved Simulation Fidelity",
+            "body": "The discrete-link approach successfully captures complex cable dynamics, including slack transitions, that previous rigid-rod models could not represent.",
+            "detail": "The researchers have released their code and flight data to help others improve simulation accuracy for multi-UAV systems.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Better Tools for UAV Control",
+            "body": "This research enables more reliable simulation of heavy-lift drone systems, allowing engineers to design better controllers for complex aerial transport tasks.",
+            "detail": "Future work will focus on refining tension engagement predictions and handling even more aggressive flight maneuvers.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Modeling cables as a chain of rigid links allows for more accurate and efficient simulation of multi-UAV slung load systems compared to traditional rigid-rod assumptions.",
+        "prerequisite_concepts": [
+          "Rigid body dynamics",
+          "Articulated body algorithm",
+          "Multi-agent systems"
+        ]
+      }
+    },
+    {
+      "id": "8484dfea",
+      "headline": "Vision-based speed and separation monitoring for barrierless industrial robot collaboration",
+      "tags": [
+        "Human-Robot Collaboration",
+        "Speed and Separation Monitoring",
+        "Obstacle Evasion",
+        "Safety Systems"
+      ],
+      "research_theme": "Human-Robot Collaboration",
+      "why_this_matters": "Developing vision-based safety systems is a prerequisite for transitioning industrial robots from caged environments to shared workspaces.",
+      "source": "IROS",
+      "published": "2022-08-03",
+      "source_url": "http://arxiv.org/abs/2208.02010v1",
+      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of locking robots behind cages, this system treats the human operator as a dynamic obstacle that forces the robot to continuously re-plan its trajectory in real-time.",
+        "what_it_does": "A vision-based safety controller monitors human proximity in industrial workspaces to trigger protective stops, dynamic speed scaling, or active trajectory re-planning to avoid contact.",
+        "key_idea": "Integrates a deep learning-based human detection and tracking pipeline with ROS and MoveIt! to map 3D workspace occupancy into dynamic safety zones that dictate robot motion constraints.",
+        "core_challenge": "Existing industrial safety protocols rely on physical barriers, which prevent the efficiency gains of direct human-robot collaboration in shared workspaces.",
+        "key_assumption": "Removes the requirement for physical cages by assuming that real-time vision-based distance monitoring satisfies ISO/TS 15066 safety standards.",
+        "result": "Implemented a three-tier safety response system that successfully maintains separation distances and performs obstacle evasion within a ROS-integrated MoveIt! environment.",
+        "what_it_enables": "Enables the deployment of high-speed industrial manipulators in open, barrierless environments without violating international safety regulations.",
+        "open_source": null,
+        "tldr": "Vision-based safety system replaces physical barriers with real-time trajectory re-planning and speed scaling based on human proximity."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Vision-Based Safety for Barrierless Human-Robot Collaboration",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Risks in Barrierless Collaboration",
+            "body": "Industrial robots are increasingly working alongside humans without physical cages, creating a high risk of accidental collisions.",
+            "detail": "Traditional safety relies on physical barriers, but modern collaborative environments require robots to share space with people safely.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "Speed and Separation Monitoring",
+            "body": "The ISO/TS 15066 standard mandates that robots must maintain a minimum distance from humans or reduce speed to prevent injury.",
+            "detail": "This approach, known as Speed and Separation Monitoring (SSM), requires constant tracking of the human's position relative to the robot.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Vision-Based Safety System",
+            "body": "The system uses deep learning to track humans in real-time and integrates this data into the robot's control software using ROS and MoveIt!.",
+            "detail": "This allows the robot to visualize the workspace in 3D and adjust its behavior based on the human's proximity.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Three Adaptive Operation Modes",
+            "body": "The robot operates in three modes: standard distance-based speed reduction, dynamic safety zones, and active trajectory modification to avoid obstacles.",
+            "detail": "In the obstacle evasion mode, the robot calculates a new path in real-time to move around a person instead of just stopping.",
+            "has_number": true,
+            "number_callout": "3 distinct operation modes"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Enhanced Collaborative Efficiency",
+            "body": "By enabling robots to intelligently avoid humans rather than simply stopping, this system increases productivity while maintaining safety standards.",
+            "detail": "This reduces downtime caused by unnecessary protective stops, allowing for smoother human-robot interaction.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Robots can safely share workspaces with humans by using vision-based tracking to dynamically adjust speed or change paths to avoid collisions.",
+        "prerequisite_concepts": [
+          "Human-Robot Collaboration (HRC)",
+          "Robot Operating System (ROS)",
+          "Computer Vision",
+          "Path Planning"
+        ]
+      }
+    },
+    {
+      "id": "37c295cb",
+      "headline": "Amazon's Robin fleet predicts package pick success using learned quality metrics",
+      "tags": [
+        "Dexterous Manipulation",
+        "Pick-and-Place",
+        "Warehouse Automation",
+        "Learned Metrics"
+      ],
+      "research_theme": "Dexterous Manipulation",
+      "why_this_matters": "Learning success metrics for cluttered picking is a key step toward automating unstructured logistics and warehouse operations.",
+      "source": "RSS",
+      "published": "2023-05-17",
+      "source_url": "http://arxiv.org/abs/2305.10272v2",
+      "image_url": "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "The robot doesn't just try to pick a package; it continuously predicts the probability of success for every potential grasp point, effectively learning to avoid impossible items.",
+        "what_it_does": "A fleet of industrial robot arms sorts millions of packages daily by picking them from conveyor belts and placing them onto mobile drive units for warehouse routing.",
+        "key_idea": "Replaces hand-coded heuristics with a learned pick quality prediction model that evaluates potential grasp candidates based on visual features and physical properties of the items.",
+        "core_challenge": "Existing heuristic methods fail when faced with the extreme diversity of warehouse items, ranging from rigid boxes to deformable polybags and semi-rigid containers.",
+        "key_assumption": "Removes the assumption that a single grasping strategy or geometric heuristic can generalize across the high variance of material types and package shapes found in logistics.",
+        "result": "Validated performance across over 200 million individual picks in live Amazon warehouse operations, outperforming manually engineered heuristic systems.",
+        "what_it_enables": "Automated fleet health monitoring, where the pick success model identifies hardware failures like malfunctioning suction cups by detecting systematic drops in predicted success rates.",
+        "open_source": null,
+        "tldr": "Learned pick quality models replace heuristics to enable robust, large-scale package sorting across millions of daily operations."
+      },
+      "flow": {
+        "article_type": "industry",
+        "flow_title": "Automating Large-Scale Warehouse Package Sorting with Learned Metrics",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Warehouse Sorting Complexity",
+            "body": "Sorting millions of packages daily is difficult because items vary in shape, material, and rigidity, making it hard to pick them reliably from cluttered conveyor belts.",
+            "detail": "Manual sorting is labor-intensive and prone to fluctuations, while traditional heuristic-based robot programming struggles to adapt to the wide variety of incoming package types.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "method",
+            "heading": "Learned Pick Quality System",
+            "body": "Amazon's 'Robin' robot fleet uses a machine learning model to predict the probability of a successful pick before attempting to grab a package.",
+            "detail": "The system analyzes visual data from the conveyor belt to determine the best approach, replacing older, manually written rules that were less flexible.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "result",
+            "heading": "Proven Performance at Scale",
+            "body": "The system was validated through over 200 million individual pick attempts, consistently outperforming previous heuristic-based methods.",
+            "detail": "The model also shows continuous improvement as it is retrained on more recent data, proving that the system scales effectively with larger datasets.",
+            "has_number": true,
+            "number_callout": "200 million picks"
+          },
+          {
+            "id": 4,
+            "type": "next",
+            "heading": "Future Fleet Health Monitoring",
+            "body": "Engineers plan to use the model's error logs to identify hardware issues, such as failing suction cups, in real-time across the entire robot fleet.",
+            "detail": "Future iterations will incorporate vision transformers to create better image representations, further increasing the accuracy of pick success predictions.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Machine learning models can replace rigid, manual programming to enable robust, large-scale robotic package handling in unpredictable warehouse environments.",
+        "prerequisite_concepts": [
+          "Computer vision",
+          "Pick-and-place robotics",
+          "Machine learning inference"
+        ]
+      }
+    },
+    {
+      "id": "c9c28030",
+      "headline": "World modeling occurs directly within VLM token space, bypassing pixel generation",
+      "tags": [
+        "Vision-Language-Action",
+        "World Models",
+        "Latent Dynamics",
+        "Robot Manipulation"
+      ],
+      "research_theme": "VLA Foundation Models",
+      "why_this_matters": "Modeling dynamics directly in VLM token space simplifies the interface between world models and policy execution, potentially reducing simulation-to-real gaps.",
+      "source": "ICRA",
+      "published": "2026-09-30",
+      "source_url": "http://arxiv.org/abs/2610.00575v2",
+      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Predicting future pixels is a waste of compute when the robot only needs to know what the VLM sees to make its next move.",
+        "what_it_does": "A world model predicts future action-conditioned states by operating exclusively on compressed visual tokens from a Vision-Language Model, avoiding the need to reconstruct RGB images.",
+        "key_idea": "Uses a specialized S-VAE (a Variational Autoencoder trained to compress VLM features) to map high-dimensional visual tokens into a compact, dynamics-friendly latent space suitable for autoregressive prediction.",
+        "core_challenge": "Predicting future states using raw VLM tokens is computationally prohibitive due to high dimensionality, while generating intermediate RGB images introduces compounding errors and unnecessary latency.",
+        "key_assumption": "Removes the assumption that world models must generate visual observations to be useful for policy planning, treating the VLM's internal token representation as the ground truth for dynamics.",
+        "result": "Achieved a feature cosine similarity of 0.8306 in a 16-dimensional latent space, outperforming raw VLM token prediction and SDXL-VAE-based approaches in closed-loop manipulation rollouts.",
+        "what_it_enables": "High-fidelity, low-latency long-horizon planning for VLA policies without the overhead of pixel-space simulation.",
+        "open_source": null,
+        "tldr": "Predicting future VLM tokens directly instead of pixels enables faster and more stable robot policy rollouts."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Predicting Robot Actions Using Compact Visual Token Models",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Inefficient Robot World Modeling",
+            "body": "Most robot world models predict future images pixel-by-pixel, which is slow and creates a disconnect between the simulated image and the robot's decision-making policy.",
+            "detail": "Predicting raw RGB pixels requires massive computation and often results in blurry or inaccurate visual representations for the robot to process.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Modeling in Token Space",
+            "body": "Instead of predicting images, this method predicts the internal 'visual tokens' (compact numerical representations) used by Vision-Language Models.",
+            "detail": "By staying within the token space, the model avoids the need to generate full images, keeping the data format consistent with what the robot policy already understands.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Compact State Compression",
+            "body": "The researchers compressed high-dimensional visual tokens into a smaller, dynamics-friendly state representation to make future predictions more stable.",
+            "detail": "They found that a dimensionality of 16 provided the best balance between prediction accuracy and computational efficiency.",
+            "has_number": true,
+            "number_callout": "16-dimensional state"
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Improved Prediction Accuracy",
+            "body": "The model achieved a 0.9641 action cosine similarity, meaning its predicted future actions closely match the actions a real robot would take.",
+            "detail": "This outperformed other methods that rely on raw VLM tokens or standard image-based autoencoders.",
+            "has_number": true,
+            "number_callout": "0.9641 action cosine similarity"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Faster, More Stable Simulation",
+            "body": "This approach allows robots to simulate future outcomes faster and with higher fidelity, leading to more reliable decision-making in complex manipulation tasks.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "next",
+            "heading": "Future Generalization",
+            "body": "Future work will focus on testing this model across different robot policy backbones and diverse interaction datasets to ensure it works in more environments.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Predicting future robot actions is more efficient and accurate when performed in the compact token space of a Vision-Language Model rather than generating raw images.",
+        "prerequisite_concepts": [
+          "Vision-Language Models",
+          "Autoregressive models",
+          "Latent space",
+          "Robot manipulation"
+        ]
+      }
+    },
+    {
+      "id": "daf79944",
+      "headline": "Flow-matching VLA models predict action uncertainty by analyzing vector field divergence",
+      "tags": [
+        "Vision-Language-Action",
+        "Flow Matching",
+        "Uncertainty Estimation",
+        "Adaptive Action Chunking"
+      ],
+      "research_theme": "VLA Foundation Models",
+      "why_this_matters": "Adaptive action selection based on uncertainty helps mitigate the reliability issues inherent in open-loop VLA policy execution.",
+      "source": "IROS",
+      "published": "2026-11-18",
+      "source_url": "http://arxiv.org/abs/2611.24178v1",
+      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of sampling multiple action trajectories to guess uncertainty, this method extracts it directly from the internal geometry of the model's own flow field.",
+        "what_it_does": "A post-hoc module calculates action-wise uncertainty for flow-matching VLA models by measuring the divergence of the learned vector field at intermediate steps of the generation process.",
+        "key_idea": "It applies a closed-form expression relating the conditional posterior covariance of a flow-matching model to the divergence of its vector field (a measure of how much nearby trajectories in the latent space spread apart).",
+        "core_challenge": "Existing methods for adaptive action chunking require sampling multiple candidate trajectories, which significantly increases inference latency and memory consumption.",
+        "key_assumption": "Removes the requirement to sample multiple terminal action chunks to estimate predictive uncertainty, relying instead on the internal flow trajectory.",
+        "result": "Enables dynamic adjustment of action execution horizons by identifying when flow trajectories converge, reducing the need for redundant policy evaluations.",
+        "what_it_enables": "Real-time, uncertainty-aware closed-loop control for VLA models without the computational overhead of traditional ensemble-based or sampling-based uncertainty estimation.",
+        "open_source": null,
+        "tldr": "Extracts action uncertainty from flow-matching vector fields to adapt execution horizons without expensive multi-sample inference."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Adaptive Action Horizon Selection via Flow-Field Uncertainty",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "The Action Horizon Trade-off",
+            "body": "Robots using vision-language models must choose how many actions to execute at once. Long sequences are smooth but slow to react, while short sequences react quickly but can be jerky.",
+            "detail": "Current methods struggle to balance temporal consistency with the need for frequent updates based on new visual data.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "limitation",
+            "heading": "Inefficient Uncertainty Estimation",
+            "body": "Existing adaptive methods estimate uncertainty by sampling multiple action chunks, which is computationally expensive and slow for real-time robotics.",
+            "detail": "Sampling multiple trajectories requires repeated model evaluations, increasing memory and time costs during inference.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Flow-Field Uncertainty Analysis",
+            "body": "Instead of sampling, this method looks at the internal geometry of the flow-matching model to estimate how certain the robot is about its next moves.",
+            "detail": "The method uses the divergence of the learned vector field to calculate uncertainty directly from the model's internal state.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Divergence-based Adaptive Chunking",
+            "body": "The DUAC method calculates an uncertainty signal for each action in a chunk by checking if nearby trajectories converge toward the same outcome.",
+            "detail": "When trajectories converge, the prediction is considered certain; when they disperse, the model signals high uncertainty.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Efficient Adaptive Execution",
+            "body": "The model successfully adjusts the execution horizon based on uncertainty without the overhead of multiple sampling passes.",
+            "detail": "This allows the robot to maintain high performance while reducing the computational cost of inference.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Responsive and Reliable Robotics",
+            "body": "This approach enables robots to be both smooth and reactive, automatically shortening their action horizon when the environment becomes unpredictable.",
+            "detail": "By removing the need for sampling, this method makes sophisticated adaptive control feasible for real-world robotic systems.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Robots can now estimate their own prediction uncertainty by analyzing the internal flow-field of their models, allowing for smarter, more efficient action planning.",
+        "prerequisite_concepts": [
+          "Flow matching",
+          "Action chunking",
+          "Uncertainty estimation",
+          "Vision-language-action models"
+        ]
+      }
+    },
+    {
+      "id": "f4dbfc09",
+      "headline": "Multi-robot teams predict radio signal strength in unknown subterranean environments using geometry",
+      "tags": [
+        "Multi-Robot Exploration",
+        "Radio Propagation",
+        "Subterranean Robotics",
+        "Online Learning"
+      ],
+      "research_theme": "Multi-Robot Exploration",
+      "why_this_matters": "Communication-aware exploration is vital for multi-agent coordination in signal-restricted environments like subterranean tunnels.",
+      "source": "RSS",
+      "published": "2022-05-03",
+      "source_url": "http://arxiv.org/abs/2205.01267v1",
+      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Robots can now predict exactly where their radio signals will die in a pitch-black cave by learning how the cave's geometry shadows and reflects their own transmissions.",
+        "what_it_does": "A multi-robot team predicts Received Signal Strength (RSS) in real-time within communication-restricted subterranean environments to maintain connectivity during exploration.",
+        "key_idea": "The system uses a neural network to map sparse 3D geometric features\u2014specifically line-of-sight visibility, shadowing, reflection, and diffraction\u2014directly to signal attenuation values.",
+        "core_challenge": "Existing radio propagation models fail in subterranean environments because they rely on a priori maps or ignore complex environmental attenuation caused by rock walls and tunnels.",
+        "key_assumption": "Removes the requirement for pre-existing environmental maps by performing online learning of signal propagation characteristics as the robots explore.",
+        "result": "Outperforms conventional empirical signal models by adapting to local environmental features across multiple subterranean test sites, enabling more reliable multi-robot coordination.",
+        "what_it_enables": "Autonomous exploration missions in GPS-denied, communication-restricted environments where maintaining a network backbone is critical for mission success.",
+        "open_source": null,
+        "tldr": "Robots learn to predict radio connectivity in unknown caves by mapping 3D geometry to signal attenuation in real-time."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Predicting Radio Signals for Multi-Robot Underground Exploration",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Communication Gaps in Subterranean Environments",
+            "body": "Robots exploring underground areas often lose connection because radio signals are blocked or weakened by rock, walls, and complex terrain.",
+            "detail": "Without reliable communication, multi-robot teams struggle to coordinate tasks or send data back to human supervisors.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "Limitations of Existing Signal Models",
+            "body": "Standard signal prediction models rely on pre-existing maps or ignore how the environment physically changes radio waves.",
+            "detail": "In unknown, dynamic environments, these static models fail to account for signal reflection, diffraction, and shadowing caused by obstacles.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "PropEM-L Learning Approach",
+            "body": "The team created PropEM-L, a system that uses 3D geometric data to learn how the environment affects radio signal strength in real-time.",
+            "detail": "It uses a neural network to analyze the path between robots and radios, accounting for line-of-sight and physical obstructions.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "experiment",
+            "heading": "Testing in Underground Environments",
+            "body": "The researchers tested the system using a team of robots and stationary radios deployed in multiple communication-restricted underground sites.",
+            "detail": "The robots continuously updated their signal predictions as they moved through the unknown, complex spaces.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Improved Signal Prediction Accuracy",
+            "body": "PropEM-L outperformed conventional prediction methods by adapting its understanding of the environment as it explored.",
+            "detail": "The system successfully learned to predict signal attenuation without needing a map beforehand.",
+            "has_number": true,
+            "number_callout": "Significant improvement over conventional methods"
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Enabling Reliable Multi-Robot Missions",
+            "body": "This technology allows robots to plan their movements to stay connected, making autonomous exploration safer and more efficient.",
+            "detail": "It also provides human supervisors with better situational awareness by inferring the scale and properties of the environment.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "PropEM-L enables robots to predict radio signal strength in unknown environments by learning from 3D geometry, ensuring better connectivity for multi-robot teams.",
+        "prerequisite_concepts": [
+          "Radio propagation",
+          "Multi-robot systems",
+          "Neural networks",
+          "3D point clouds"
+        ]
+      }
+    },
+    {
+      "id": "bdad2019",
+      "headline": "SkilledVLA embeds classical control primitives directly into vision-language-action model output heads",
+      "tags": [
+        "Vision-Language-Action",
+        "Classical Control",
+        "Robot Manipulation",
+        "Hybrid Control"
+      ],
+      "research_theme": "VLA Foundation Models",
+      "why_this_matters": "Hybridizing VLAs with classical controllers provides a way to retain the reasoning capabilities of foundation models while ensuring the reliability of traditional robotics.",
+      "source": "ICRA",
+      "published": "2026-11-30",
+      "source_url": "http://arxiv.org/abs/2611.41634v1",
+      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "End-to-end models struggle with precision because they treat a delicate assembly task the same way they treat a coarse reaching motion, but this system forces the model to delegate specific tasks to specialized classical controllers.",
+        "what_it_does": "A robot executes complex manipulation tasks by dynamically switching between a learned VLA policy and a library of pre-engineered classical controllers for high-precision or high-speed maneuvers.",
+        "key_idea": "The VLA architecture is augmented with a classifier head to select a controller and a target head to parameterize that controller, effectively treating classical skills as discrete action primitives within the model's vocabulary.",
+        "core_challenge": "End-to-end learned policies lack the reactivity, force control, and verifiable safety guarantees inherent in classical robotics, especially when action chunking limits real-time feedback loops.",
+        "key_assumption": "Removes the assumption that a single monolithic neural network must perform every control step, instead assuming that complex tasks can be decomposed into a sequence of learned high-level reasoning and specialized low-level execution.",
+        "result": "Outperforms pure end-to-end VLA baselines on the CALVIN benchmark, specifically improving success rates in tasks requiring high-precision alignment and rapid reactive movement.",
+        "what_it_enables": "Deployment of foundation models in industrial settings where verifiable safety and high-speed precision are non-negotiable requirements.",
+        "open_source": null,
+        "tldr": "SkilledVLA lets neural policies delegate precise or high-speed motions to classical controllers to gain reliability and control."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Combining Vision-Language Models with Classical Robot Control Skills",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Limitations of End-to-End Learning",
+            "body": "Vision-Language-Action (VLA) models can learn many tasks, but they often lack the precision, speed, and reliability of traditional, hand-engineered robot controllers.",
+            "detail": "While VLAs generalize well to new scenes, they struggle with tasks requiring high-frequency feedback or strict physical constraints.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "The Classical Control Advantage",
+            "body": "Classical controllers provide high precision and verifiable safety, but they are rigid and require manual re-engineering whenever the task or environment changes.",
+            "detail": "Engineers have long relied on these for industrial tasks, but they cannot adapt to the diverse instructions that modern AI models handle.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "The SkilledVLA Hybrid Approach",
+            "body": "SkilledVLA integrates a library of classical skills directly into the VLA architecture, allowing the robot to choose between learned behavior and pre-defined control logic.",
+            "detail": "This allows the system to use a classical controller for specific, high-precision movements while relying on the VLA for high-level reasoning.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Dual-Head Controller Selection",
+            "body": "The model adds two outputs: a classifier to select the best controller for the current task and a target head to set parameters like goal poses.",
+            "detail": "The classifier decides whether to use the VLA's general policy or a specific classical skill, such as a precise 'move-to' motion.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Bridging Generalization and Precision",
+            "body": "This architecture enables robots to maintain the broad adaptability of AI models while gaining the reliable, high-speed performance of classical robotics.",
+            "detail": "By combining these, the system avoids the performance bottlenecks found in purely learned models, such as slow reaction times caused by action chunking.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "SkilledVLA improves robot performance by allowing AI models to trigger specialized, high-precision classical control algorithms when needed.",
+        "prerequisite_concepts": [
+          "Vision-Language-Action models",
+          "Classical control theory",
+          "Robot kinematics",
+          "Policy learning"
+        ]
+      }
+    }
+  ]
 }
