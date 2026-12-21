@@ -1,944 +1,771 @@
 {
-  "generated_at": "2026-12-20T03:49:25.706783+00:00",
+  "generated_at": "2026-12-21T04:03:05.552416+00:00",
   "article_count": 10,
   "articles": [
     {
-      "id": "c15cb181",
-      "headline": "Continuous-time refinement layer eliminates short-horizon pose oscillations in discrete LiDAR-inertial odometry",
+      "id": "339ba270",
+      "headline": "Humanoid soccer robot learns general locomotion before adding task-gated kicking skills",
       "tags": [
-        "LiDAR Inertial Odometry",
-        "Lie Algebra",
-        "Continuous-Time Trajectory",
-        "Pose Smoothing"
+        "Task-Gated Reinforcement Learning",
+        "Humanoid Soccer",
+        "Locomotion",
+        "Sim-to-Real Transfer"
       ],
-      "research_theme": "LiDAR Inertial Odometry",
-      "why_this_matters": "Continuous-time state estimation addresses the oscillation issues inherent in discrete-time pose updates, providing a more stable trajectory for high-precision robotics.",
-      "source": "ICRA",
-      "published": "2026-11-12",
-      "source_url": "http://arxiv.org/abs/2611.16918v1",
-      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of modifying the complex filter that estimates the robot's pose, this system simply smooths the output stream after the fact, treating the filter's own output as a noisy observation.",
-        "what_it_does": "A post-processing layer fits a robust cubic trajectory in the SE(3) Lie-algebra to a sliding buffer of discrete pose estimates, providing a smooth, interpolated pose stream for downstream controllers.",
-        "key_idea": "It treats the discrete posterior pose stream as an observation to be smoothed via a fixed-lag cubic spline (a piecewise polynomial trajectory representation) rather than re-deriving the state estimation filter.",
-        "core_challenge": "Discrete LiDAR-inertial filters alternate between IMU propagation and LiDAR correction, causing high-frequency oscillations in the pose stream that persist even when the global trajectory is accurate.",
-        "key_assumption": "Removes the requirement to modify the underlying discrete estimator or its map to achieve smooth local motion estimates.",
-        "result": "Reduced short-term relative motion error by 67% on the GRAND-TOUR HAUS_1 sequence without altering the global trajectory.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "A post-processing layer smooths discrete LiDAR-inertial pose streams using cubic splines to eliminate high-frequency oscillations."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Smoothing Robot Trajectories with Continuous-Time Refinement",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Oscillating Robot Pose Estimates",
-            "body": "Current LiDAR-inertial systems often produce jerky, oscillating pose estimates over short time intervals, even when the overall global map is accurate.",
-            "detail": "This happens because the system alternates between IMU-based predictions and LiDAR-based corrections, creating inconsistent local motion data.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "limitation",
-            "heading": "Delay in Existing Solutions",
-            "body": "Existing methods to fix this either modify the core estimator or use complex continuous-time optimization that introduces significant processing delays.",
-            "detail": "These methods often rely on future data to smooth the current pose, which prevents real-time, causal operation.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "idea",
-            "heading": "Decoupled Trajectory Refinement",
-            "body": "Instead of changing the core estimator, this approach adds a separate layer that treats the existing pose stream as an observation to be smoothed.",
-            "detail": "By fitting a cubic trajectory over a sliding window of recent poses, the system can interpolate smooth positions without needing to change the underlying map.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Causal Interpolation Strategy",
-            "body": "The system uses a fixed-lag buffer to ensure that the pose query always falls within the observed window, allowing for interpolation rather than risky extrapolation.",
-            "detail": "This ensures the system remains causal, meaning it only uses past data to determine the current state.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Reduced Short-Term Error",
-            "body": "The refinement layer successfully reduced short-interval motion errors by 67% on test sequences without degrading the global trajectory accuracy.",
-            "detail": "Because it is decoupled, this module can be attached to any existing discrete LiDAR-inertial system.",
-            "has_number": true,
-            "number_callout": "67% reduction in short-term error"
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Improved Motion Planning",
-            "body": "Providing a smooth, consistent pose stream allows downstream tasks like robot control and path planning to operate more reliably.",
-            "detail": null,
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Adding a post-processing refinement layer can smooth out robot pose oscillations without needing to modify the underlying LiDAR-inertial estimator.",
-        "prerequisite_concepts": [
-          "LiDAR-Inertial Odometry",
-          "Lie Algebra",
-          "State Estimation",
-          "Causality"
-        ]
-      }
-    },
-    {
-      "id": "f38a80a4",
-      "headline": "Robots recover from unforeseen sensor and actuator failures by retrieving past recovery behaviors",
-      "tags": [
-        "Model Predictive Control",
-        "Fault-Tolerant Control",
-        "Anomaly Detection",
-        "Online Adaptation"
-      ],
-      "research_theme": "Robust MPC Control",
-      "why_this_matters": "Developing systematic recovery strategies for unmodeled anomalies is essential for moving beyond design-time assumptions in real-world robotic deployment.",
-      "source": "RSS",
-      "published": "2026-12-07",
-      "source_url": "http://arxiv.org/abs/2612.12156v1",
-      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of retraining a model when a robot breaks, this system treats hardware failures like a search engine query, retrieving the exact parameter tweak that fixed a similar problem in the past.",
-        "what_it_does": "This approach enables long-term autonomous deployment by allowing robots to accumulate a memory of successful recovery strategies for previously unseen hardware faults.",
-        "key_idea": "It uses an anomaly-to-behavior mapping system where failures are encoded as keys that point to specific, pre-defined parameter edits, allowing the robot to learn new recovery strategies by caching successful interventions.",
-        "core_challenge": "Standard MPC formulations fail when real-world anomalies\u2014like sensor lag or motor degradation\u2014violate the rigid design-time assumptions about system dynamics and state consistency.",
-        "key_assumption": "Removes the requirement that all possible failure modes must be anticipated and explicitly modeled at design time by allowing the robot to learn recovery keys online.",
-        "result": "The system rescues 45% of runs that cause a baseline MPC to fail, with recovery behavior selection occurring in under 0.1ms.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "Robots fix unforeseen failures by searching a memory of past recovery behaviors instead of re-fitting complex dynamics models."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Online Anomaly Recovery for Model Predictive Control Systems",
-        "reading_time_seconds": 120,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "MPC Assumptions Fail During Anomalies",
-            "body": "Model Predictive Controllers (MPC) rely on perfect assumptions about sensor data and robot dynamics. When unexpected issues like sensor lag or motor failure occur, these assumptions break, causing the robot to fail.",
-            "detail": "Standard controllers are tuned for specific conditions and often cannot handle faults that were not anticipated during the design phase.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "idea",
-            "heading": "Library of Predefined Recovery Behaviors",
-            "body": "Instead of a full system redesign, the robot uses a library of predefined parameter edits. Each edit is a specific adjustment to the controller that can be fitted online to fix a detected anomaly.",
-            "detail": "These behaviors act as 'reflexes' that the robot can trigger when its internal monitor detects a deviation from nominal statistics.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Key-Based Anomaly Matching",
-            "body": "The system encodes anomalies into 'keys' and matches them against past experiences. If a new anomaly occurs, the robot searches its library for the best-matching recovery behavior and tests it in a simulation before applying it.",
-            "detail": "If no existing key matches, the robot learns a new key, allowing it to improve its recovery performance over time.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "Improved Recovery Success Rates",
-            "body": "In simulation tests, this approach rescued 45% of the runs that a standard baseline MPC would have lost due to failures.",
-            "detail": "The system is highly efficient, with the key-matching search taking less than 0.1ms, allowing for rapid real-time response.",
-            "has_number": true,
-            "number_callout": "45% of lost runs rescued"
-          },
-          {
-            "id": 5,
-            "type": "impact",
-            "heading": "Adaptive Fault Tolerance",
-            "body": "This method allows robots to handle unforeseen real-world anomalies without needing constant human intervention or overly conservative control settings.",
-            "detail": "By learning from past failures, the robot becomes more robust to its specific environment over time.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "next",
-            "heading": "Future Hardware Validation",
-            "body": "The current results are based on simulation; the next step is to validate this recovery system on physical robotic hardware.",
-            "detail": "Future work will also focus on handling more complex, multi-faceted anomalies that go beyond simple sensor or motor faults.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Robots can recover from unexpected faults by matching current anomalies to a library of pre-tuned recovery behaviors and learning from new experiences.",
-        "prerequisite_concepts": [
-          "Model Predictive Control (MPC)",
-          "Fault-tolerant control",
-          "System identification"
-        ]
-      }
-    },
-    {
-      "id": "5bbe6a2e",
-      "headline": "Small textured spheres trigger catastrophic failure in Vision-Language-Action robotic models",
-      "tags": [
-        "Vision-Language-Action",
-        "Adversarial Attacks",
-        "Robot Security",
-        "Multimodal Fusion"
-      ],
-      "research_theme": "VLA Foundation Models",
-      "why_this_matters": "As VLA models become standard for manipulation, understanding their adversarial vulnerabilities is critical for ensuring safety in human-robot interaction.",
+      "research_theme": "Task-Gated Reinforcement Learning",
+      "why_this_matters": "This work challenges the reliance on motion-tracking anchors in humanoid soccer, offering a more robust approach to learning locomotion as a general capability rather than a task-specific byproduct.",
       "source": "ICRA",
       "published": "2026-09-30",
-      "source_url": "http://arxiv.org/abs/2609.39178v1",
-      "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "A tiny, innocuous-looking 3cm sphere placed on a table can cause a high-end robotic arm to oscillate wildly or abandon its task entirely.",
-        "what_it_does": "A Universal Adversarial Object (UAO) disrupts the decision-making of end-to-end Vision-Language-Action models by introducing targeted visual noise into the robot's workspace.",
-        "key_idea": "The attack uses a multi-level optimization framework to generate a textured surface pattern that exploits the multimodal fusion and diffusion-based generation processes inherent in VLA architectures.",
-        "core_challenge": "Existing adversarial patch methods designed for static perception systems fail to account for the temporal decision-making and complex visual-action mapping of VLA models.",
-        "key_assumption": "Removes the requirement for precise control over the adversarial object's appearance across multiple viewpoints, as the sphere remains effective even when only partially visible to a single camera.",
-        "result": "Task success rates for precision manipulation dropped by up to 31.8% on the Aloha robot platform, with the attack maintaining over 80% transferability from simulation to the real world.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "A 3cm textured sphere acts as a universal adversarial trigger that causes VLA-based robots to fail tasks."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Security Vulnerabilities of Vision-Language-Action Models in Robotics",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "context",
-            "heading": "VLA Models Control Physical Robots",
-            "body": "Vision-Language-Action (VLA) models allow robots to process visual data and language instructions to perform physical tasks. Unlike standard AI, these models directly influence real-world movement and interaction.",
-            "detail": "Because they bridge the gap between digital perception and physical action, these models introduce unique security risks that were not present in previous AI systems.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "problem",
-            "heading": "Hidden Vulnerabilities in Multimodal Fusion",
-            "body": "Current VLA models are susceptible to adversarial attacks, where small, specifically designed objects can trick the robot's perception. These vulnerabilities are difficult to detect because they stem from the complex way models combine vision, language, and action.",
-            "detail": "Standard adversarial patches used for autonomous vehicles do not work on VLA models due to their complex, end-to-end decision-making architectures.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "The Universal Adversarial Object",
-            "body": "Researchers created a 3cm textured sphere designed to disrupt robot decision-making. When placed in the robot's workspace, this object causes the robot to fail its task or move erratically.",
-            "detail": "The object is 'universal' because it does not need to be perfectly positioned to cause errors, making it a practical threat in dynamic environments.",
-            "has_number": true,
-            "number_callout": "3cm textured sphere"
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "Significant Drop in Task Success",
-            "body": "In precision manipulation tasks, the presence of the adversarial sphere caused robot success rates to plummet by up to 70%. The attack was particularly effective when the object was visible to the robot's wrist-mounted cameras.",
-            "detail": "The attack successfully transferred from simulation to real-world robot hardware, maintaining high effectiveness across different tasks.",
-            "has_number": true,
-            "number_callout": "70% drop in success rate"
-          },
-          {
-            "id": 5,
-            "type": "impact",
-            "heading": "Need for Robust Defense Mechanisms",
-            "body": "These findings show that current VLA models are not ready for secure deployment in environments where malicious actors might be present. Future work must focus on adversarial training and real-time detection to protect these systems.",
-            "detail": "The research highlights that even simple visual interference can lead to catastrophic failures in physical robot operations.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "VLA-based robots are vulnerable to simple, physical adversarial objects that can cause significant task failure by confusing the robot's perception system.",
-        "prerequisite_concepts": [
-          "Vision-Language-Action (VLA) models",
-          "Adversarial machine learning",
-          "Multimodal fusion"
-        ]
-      }
-    },
-    {
-      "id": "2fa0c212",
-      "headline": "Diffusion models synthesize off-trajectory data to fix compounding imitation learning errors",
-      "tags": [
-        "Imitation Learning",
-        "Diffusion Models",
-        "Eye-in-hand",
-        "Data Augmentation"
-      ],
-      "research_theme": "Imitation Learning",
-      "why_this_matters": "Combining diffusion-based policies with active data aggregation offers a path to mitigate compounding errors and improve generalization in complex imitation tasks.",
-      "source": "RSS",
-      "published": "2024-02-27",
-      "source_url": "http://arxiv.org/abs/2402.17768v2",
-      "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of forcing humans to supervise robots through endless failure recovery, this system uses a generative model to hallucinate the mistakes the robot hasn't made yet.",
-        "what_it_does": "A robot learns manipulation tasks from eye-in-hand camera data by augmenting expert demonstrations with synthetic images and action labels representing off-trajectory states.",
-        "key_idea": "It learns a generative function that takes an expert image and a small trajectory perturbation to synthesize realistic off-distribution observations, effectively creating a synthetic DAgger dataset without human intervention.",
-        "core_challenge": "Compounding execution errors cause policies to drift into out-of-distribution states where they fail, and manual data aggregation requires prohibitively expensive expert supervision.",
-        "key_assumption": "Removes the requirement for human-in-the-loop data collection by assuming that generative models can accurately interpolate the state-action space surrounding expert trajectories.",
-        "result": "Improved sample efficiency in eye-in-hand object pushing tasks by synthesizing off-center views that allow the policy to recover from perturbations without additional expert demonstrations.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "Synthesize off-trajectory data using diffusion models to solve compounding errors without needing human-in-the-loop data aggregation."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Synthesizing Training Data to Fix Robot Imitation Errors",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Compounding Execution Errors",
-            "body": "Robots trained via imitation learning often fail when they drift slightly off their intended path. Small initial errors lead to unfamiliar situations, causing the robot to make even larger mistakes.",
-            "detail": "This is known as the compounding error problem, where the robot enters states it never saw during training.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "limitation",
-            "heading": "High Cost of Data Collection",
-            "body": "The standard fix, called DAgger, requires a human expert to manually supervise the robot and correct its mistakes in real-time. This process is slow, expensive, and difficult to scale.",
-            "detail": "DAgger stands for Dataset Aggregation, which involves collecting more expert data to cover the failure states.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "idea",
-            "heading": "Synthetic Data Generation",
-            "body": "Instead of collecting new data, the researchers use a diffusion model to create synthetic training examples. This model generates realistic images of what the robot would see if it were slightly off-course.",
-            "detail": "By creating these 'off-trajectory' images, the robot learns how to recover from errors without needing a human to intervene.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Diffusion Meets DAgger (DMD)",
-            "body": "The DMD method takes existing expert trajectories and applies small perturbations to generate new, synthetic observations. It then calculates the correct action labels for these new states.",
-            "detail": "This effectively teaches the robot how to return to the correct path from a variety of slightly incorrect positions.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Sample Efficiency",
-            "body": "By replacing manual data collection with automated data creation, the robot learns more robust policies using fewer expert demonstrations.",
-            "detail": "The approach specifically targets eye-in-hand camera setups, which are common in modern robotic manipulation tasks.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Scalable Robot Training",
-            "body": "This method removes the need for constant human supervision during training, making it much easier to deploy robots in complex, real-world environments.",
-            "detail": null,
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Robots can learn to recover from errors by training on synthetic data generated by diffusion models, eliminating the need for expensive human-led data collection.",
-        "prerequisite_concepts": [
-          "Imitation learning",
-          "Diffusion models",
-          "Behavior cloning",
-          "Out-of-distribution data"
-        ]
-      }
-    },
-    {
-      "id": "00aa873a",
-      "headline": "Low-cost underwater ROV enables middle schoolers to perform large-scale water monitoring",
-      "tags": [
-        "Educational Robotics",
-        "Citizen Science",
-        "ROV",
-        "Environmental Monitoring"
-      ],
-      "research_theme": "Educational Robotics",
-      "why_this_matters": "Low-cost, open-source platforms are vital for democratizing access to field robotics and fostering scientific inquiry in STEM education.",
-      "source": "ICRA",
-      "published": "2026-10-03",
-      "source_url": "http://arxiv.org/abs/2610.04565v1",
-      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Middle school students successfully collected over 10,000 scientific data points using robots they built themselves for less than the cost of a high-end smartphone.",
-        "what_it_does": "A $300 remotely operated vehicle (ROV) equipped with a sensor pod measures water quality parameters like turbidity, temperature, and pH in local lakes and rivers.",
-        "key_idea": "The platform uses a modular, solder-free sensor pod design housed in a 3-inch PVC tube to eliminate common mechanical failure modes like cable dislodgment during assembly.",
-        "core_challenge": "Educational robotics kits often fail in field environments due to fragile wiring, poor waterproofing, and high assembly complexity that exceeds the skill levels of K-12 students.",
-        "key_assumption": "Removes the requirement for advanced soldering skills by shifting to modular, friction-fit electronic connections that maintain reliability through improved housing geometry.",
-        "result": "Student teams successfully deployed 14 units to collect 10,600 validated water quality measurements across a US state.",
-        "what_it_enables": "Large-scale, grassroots environmental monitoring networks powered by student-built hardware, turning classrooms into active nodes for scientific data collection.",
-        "open_source": null,
-        "tldr": "A $300 student-built ROV platform enables middle schoolers to collect thousands of real-world water quality data points."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Using Low-Cost Robotics for Student-Led Environmental Monitoring",
-        "reading_time_seconds": 75,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Lack of Real-World STEM Engagement",
-            "body": "Middle school students often find science concepts abstract and disconnected from real-world impact, leading to a decline in interest during critical learning years.",
-            "detail": "Simultaneously, environmental monitoring of local water bodies is often too expensive to perform at the scale needed for accurate data collection.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "idea",
-            "heading": "The Jar Jar ROV Platform",
-            "body": "Researchers created an open-source, low-cost Remotely Operated Vehicle (ROV) that students can build and program to collect water quality data.",
-            "detail": "The robot uses a three-thruster design to move in three axes, allowing it to navigate underwater environments effectively.",
-            "has_number": true,
-            "number_callout": "$300 per unit"
-          },
-          {
-            "id": 3,
-            "type": "experiment",
-            "heading": "Large-Scale Student Deployment",
-            "body": "Over 100 middle school students participated in a pilot program where they assembled the robots and used them to monitor local water quality.",
-            "detail": "The program focused on hands-on construction and real-world data gathering to bridge the gap between engineering and environmental science.",
-            "has_number": true,
-            "number_callout": "100+ students"
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "High Data Collection Volume",
-            "body": "The student-led network successfully gathered a large volume of validated environmental measurements, proving the system's technical feasibility.",
-            "detail": "The project demonstrated that students can contribute to meaningful scientific research while gaining significant technical knowledge.",
-            "has_number": true,
-            "number_callout": "10,600 validated measurements"
-          },
-          {
-            "id": 5,
-            "type": "next",
-            "heading": "Improving Hardware and Curriculum",
-            "body": "Feedback from the pilot led to a hardware redesign to simplify wiring and improve the robustness of the sensor pods.",
-            "detail": "Future efforts will focus on creating a unified master guide and refining the curriculum to make the assembly process easier for educators and students.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Low-cost robotics can transform middle school science education by turning students into active contributors to real-world environmental monitoring.",
-        "prerequisite_concepts": [
-          "Remotely Operated Vehicles (ROVs)",
-          "Citizen science",
-          "STEM education principles"
-        ]
-      }
-    },
-    {
-      "id": "5842691c",
-      "headline": "Multi-robot teams coordinate planar pushing to navigate polytopic objects through obstacles",
-      "tags": [
-        "Multi-Robot Coordination",
-        "Non-prehensile Manipulation",
-        "Planar Pushing",
-        "Hybrid Systems"
-      ],
-      "research_theme": "Multi-Robot Coordination",
-      "why_this_matters": "Cooperative pushing allows low-cost mobile robots to manipulate objects that exceed the capabilities of a single agent, expanding the utility of simple robot fleets.",
-      "source": "RSS",
-      "published": "2024-05-13",
-      "source_url": "http://arxiv.org/abs/2405.07908v2",
-      "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of treating pushing as a single-robot task, this system treats a fleet of mobile robots as a distributed, reconfigurable set of contact points that can cage and rotate objects around tight corners.",
-        "what_it_does": "A team of mobile robots coordinates to push a polytopic object through obstacle-cluttered environments by dynamically switching contact points and pushing modes.",
-        "key_idea": "A hybrid search algorithm generates intermediate keyframes combined with sparse optimization (a method to solve for contact forces while minimizing control effort) to manage the discrete switching of contact modes.",
-        "core_challenge": "The hybrid dynamic nature of contact-rich manipulation creates a combinatorial explosion of possible contact modes, making real-time planning for multiple robots and obstacles computationally intractable.",
-        "key_assumption": "Relies on a quasi-static assumption, meaning the object and robots move slowly enough that inertial forces are negligible compared to contact and friction forces.",
-        "result": "Validated through numerical simulations and hardware experiments, showing the fleet successfully navigates complex obstacle-cluttered scenes with an arbitrary number of robots.",
-        "what_it_enables": "Low-cost mobile robots without manipulators can perform complex object transport and re-arrangement tasks previously reserved for expensive robotic arms.",
-        "open_source": null,
-        "tldr": "Multiple mobile robots coordinate pushing forces to maneuver objects through cluttered spaces using hybrid search and sparse optimization."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Coordinating Multiple Robots for Collaborative Object Pushing",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Complexity of Collaborative Pushing",
-            "body": "Moving objects by pushing with multiple robots is difficult because the system must constantly switch between different contact modes, such as sticking or sliding against the object.",
-            "detail": "This creates a hybrid dynamic system where the robot must decide both where to push and how much force to apply, leading to an exponential increase in planning difficulty as the number of robots grows.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "context",
-            "heading": "Limitations of Existing Methods",
-            "body": "Previous research focused on single-robot manipulators in simple environments, which cannot handle the coordination required for a fleet of mobile robots pushing a single object.",
-            "detail": "These older methods struggle with obstacle-cluttered scenes where the robots must navigate around barriers while maintaining contact with the object.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Hybrid Search and Optimization",
-            "body": "The researchers created an algorithm that uses a hybrid search to identify key movement steps, followed by sparse optimization to calculate the specific pushing forces needed.",
-            "detail": "This approach simplifies the decision-making process by breaking the complex task into manageable segments, allowing the system to handle any number of robots and various object shapes.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "Successful Navigation and Pushing",
-            "body": "The system was tested in both simulations and real-world hardware experiments, successfully moving polytopic (many-sided) objects through environments filled with obstacles.",
-            "detail": "The algorithm proved effective at coordinating multiple robots to push objects along intended paths without losing control or colliding with the environment.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "insight",
-            "heading": "Speed Constraints",
-            "body": "The current strategy relies on quasi-static analysis, meaning it is only accurate for slow-moving objects where inertia is negligible.",
-            "detail": "At high speeds, the object experiences large accelerations that the current model cannot predict, which could cause the robots to lose their grip or apply unsafe forces.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Scalable Multi-Robot Manipulation",
-            "body": "This research enables low-cost mobile robots without specialized grippers to perform complex transport tasks by working together as a team.",
-            "detail": "This reduces the need for expensive robotic manipulators in warehouse or construction settings, provided the tasks can be performed at controlled, steady speeds.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "A new hybrid algorithm allows multiple mobile robots to coordinate their pushing forces to move objects through cluttered spaces, provided the movement remains slow and steady.",
-        "prerequisite_concepts": [
-          "Hybrid dynamic systems",
-          "Non-prehensile manipulation",
-          "Optimization theory",
-          "Quasi-static analysis"
-        ]
-      }
-    },
-    {
-      "id": "21246215",
-      "headline": "Modeling tire wind-up recoil to eliminate heading errors in skid-steer robots",
-      "tags": [
-        "Skid-Steer Locomotion",
-        "Tire Compliance",
-        "Torsional LuGre Model",
-        "Heading Error"
-      ],
-      "research_theme": "Skid-Steer Locomotion",
-      "why_this_matters": "Modeling tire compliance is necessary for high-precision maneuvering in heavy vehicles where soft-ground traction dynamics conflict with rigid-ground navigation requirements.",
-      "source": "ICRA",
-      "published": "2026-11-30",
-      "source_url": "http://arxiv.org/abs/2612.00362v1",
-      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Heavy skid-steer robots don't stop where you tell them to because their tires act like giant torsional springs that snap back when the motors cut power.",
-        "what_it_does": "A control-oriented model predicts and compensates for the transient reverse-yaw motion that occurs when a heavy skid-steer platform finishes an in-place rotation on rigid ground.",
-        "key_idea": "A single-state Torsional LuGre friction model (a dynamic friction model that incorporates internal state variables to represent microscopic contact deformation) captures the energy storage and release cycle of compliant tires.",
-        "core_challenge": "Standard friction models fail to account for heading error because they treat tire-ground interaction as instantaneous, ignoring the 'wind-up' of tire deformation that releases as recoil upon stopping.",
-        "key_assumption": "Removes the assumption that skid-steer platforms behave as rigid bodies, instead treating the chassis-tire interface as a dynamic system with memory.",
-        "result": "The Torsional LuGre model maintains mean heading error near 1 degree across the full commanded yaw rate range, significantly outperforming Coulomb and purely elastic friction models.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "Heavy skid-steer robots recoil after turning due to tire wind-up, which a Torsional LuGre model effectively compensates for."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Modeling Tire Recoil Errors in Heavy Skid-Steer Robots",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Inaccurate Turning in Heavy Robots",
-            "body": "Heavy skid-steer robots often fail to reach their target heading when turning in place on rigid surfaces like asphalt.",
-            "detail": "This error occurs because the robot's tires deform and store energy during the turn, which is released unexpectedly when the robot stops.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "context",
-            "heading": "The Tire Wind-Up Effect",
-            "body": "During a turn, the tires act like torsional springs, winding up under the weight of the robot. When the motors stop, this stored energy causes the robot to recoil in the opposite direction.",
-            "detail": "This effect is most pronounced in heavy vehicles where the tires deform significantly against rigid ground.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Torsional LuGre Friction Model",
-            "body": "Researchers used a Torsional LuGre model to track the internal state of tire deformation, allowing the robot to account for the energy stored in the tires.",
-            "detail": "Unlike standard friction models that only look at current velocity, this model keeps a 'memory' of the tire's wind-up state.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "Heading Error Reduction",
-            "body": "By using this model, the mean heading error was kept near 1 degree across various rotation speeds, outperforming traditional elastic or simple friction models.",
-            "detail": "The model successfully predicted the recoil behavior across three different robot platforms varying by two orders of magnitude in mass.",
-            "has_number": true,
-            "number_callout": "1 degree mean heading error"
-          },
-          {
-            "id": 5,
-            "type": "impact",
-            "heading": "Improved Precision for Autonomous Tasks",
-            "body": "Accounting for tire recoil allows heavy robots to perform high-precision tasks like docking or hitching trailers without needing constant manual corrections.",
-            "detail": "This is critical for heavy industrial robots where even small angular errors can lead to significant positioning failures.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Heavy skid-steer robots experience a 'recoil' error after turning due to tire deformation, which can be corrected by modeling the tires as torsional springs.",
-        "prerequisite_concepts": [
-          "Skid-steer kinematics",
-          "Friction modeling",
-          "Dynamic systems"
-        ]
-      }
-    },
-    {
-      "id": "84969914",
-      "headline": "Probabilistic ensemble dynamics switch between active exploration and uncertainty-aware control",
-      "tags": [
-        "Model-Based Reinforcement Learning",
-        "Epistemic Uncertainty",
-        "Active Exploration",
-        "Sampling-based MPC"
-      ],
-      "research_theme": "Uncertainty-Aware Control",
-      "why_this_matters": "Bridging exploration and deployment via probabilistic dynamics allows robots to safely learn and adapt to unknown environments without catastrophic failure.",
-      "source": "RSS",
-      "published": "2023-05-20",
-      "source_url": "http://arxiv.org/abs/2305.12240v2",
-      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "The robot decides whether to act cautiously or aggressively by measuring how much its internal models disagree with each other.",
-        "what_it_does": "A mobile robot navigates complex dynamics by switching between maximizing information gain during exploration and minimizing risk during deployment.",
-        "key_idea": "It uses a probabilistic ensemble neural network (a collection of models trained on different data subsets) to quantify epistemic uncertainty via Jensen-R\u00e9nyi Divergence.",
-        "core_challenge": "Standard model-based reinforcement learning struggles when the robot must balance the need to learn unknown dynamics with the requirement to perform tasks safely.",
-        "key_assumption": "Removes the assumption that exploration and deployment require separate, disjoint control policies by unifying them under a single sampling-based MPC objective.",
-        "result": "Validated on a mobile robot performing sliding maneuvers with 70 minutes of training data, achieving lower RMSE across longitudinal velocity, lateral velocity, and yaw rate compared to deterministic models.",
-        "what_it_enables": "Autonomous systems can safely learn unknown physics in the field without requiring extensive pre-collected datasets or manual safety overrides.",
-        "open_source": null,
-        "tldr": "The robot uses ensemble disagreement to dynamically toggle between aggressive exploration and safe, uncertainty-aware control."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Balancing Robot Exploration and Safe Control Performance",
-        "reading_time_seconds": 75,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Robot Dynamics Uncertainty",
-            "body": "Robots often struggle to perform tasks because they do not fully understand how their own movements affect the environment. Learning these dynamics from scratch is difficult because robots must choose between exploring new areas and performing known tasks safely.",
-            "detail": "This is a classic exploration-exploitation trade-off in reinforcement learning.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "method",
-            "heading": "Probabilistic Ensemble Neural Networks",
-            "body": "The researchers use a group of neural networks that work in parallel to predict robot movement. By comparing the predictions of these networks, the system can measure its own uncertainty, known as epistemic uncertainty.",
-            "detail": "The disagreement between the ensemble members is calculated using Jensen-Renyi Divergence.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Unified Control Strategy",
-            "body": "A sampling-based Model Predictive Control (MPC) algorithm manages the robot. It uses the uncertainty data to either push the robot to explore unknown states or keep it in safe, high-confidence states.",
-            "detail": "MPC plans future actions by simulating many possible trajectories and picking the best one.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "experiment",
-            "heading": "Data Collection and Testing",
-            "body": "The team tested the system by collecting 70 minutes of robot movement data at a 10 Hz sampling rate. They split this data into 70% for training the model and 30% for evaluating its accuracy.",
-            "detail": "The data was randomized to ensure the model did not just memorize the sequence of events.",
-            "has_number": true,
-            "number_callout": "70 minutes of data at 10 Hz"
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Prediction Accuracy",
-            "body": "The model successfully reduced the Root Mean Square Error (RMSE) when predicting robot states like longitudinal velocity, lateral velocity, and yaw rate.",
-            "detail": "Lower RMSE indicates that the ensemble model is better at predicting how the robot will react to control inputs.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Adaptive Robot Control",
-            "body": "This approach allows robots to learn more efficiently by automatically deciding when to explore and when to perform, leading to more reliable autonomous behavior.",
-            "detail": null,
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By using an ensemble of neural networks to measure uncertainty, robots can intelligently balance exploring unknown environments with performing tasks safely.",
-        "prerequisite_concepts": [
-          "Model-based reinforcement learning",
-          "Neural network ensembles",
-          "Model Predictive Control (MPC)",
-          "Epistemic uncertainty"
-        ]
-      }
-    },
-    {
-      "id": "036658b1",
-      "headline": "Functional 3D Scene Graphs enable macro-level search planning in large-scale environments",
-      "tags": [
-        "Functional 3D Scene Graph",
-        "Semantic Object Search",
-        "LLM-driven Planning",
-        "Mobile Manipulation"
-      ],
-      "research_theme": "Semantic Object Search",
-      "why_this_matters": "Integrating commonsense reasoning with functional area understanding enables robots to navigate and search large-scale human environments more efficiently than purely geometric approaches.",
-      "source": "ICRA",
-      "published": "2026-10-22",
-      "source_url": "http://arxiv.org/abs/2610.30606v1",
+      "source_url": "http://arxiv.org/abs/2609.38852v1",
       "image_url": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "Instead of checking every drawer one by one, the robot treats a kitchen as a 'food preparation area' and searches the entire zone with a single high-level command.",
-        "what_it_does": "A mobile manipulator navigates large, dynamic human environments by segmenting spaces into functional zones like storage or leisure areas to prioritize search regions.",
-        "key_idea": "Functional 3D Scene Graphs (a hierarchical representation encoding object-functional commonsense) allow LLMs to plan at the area level rather than the atomic action level.",
-        "core_challenge": "Standard 3D Scene Graphs lack functional context, forcing robots into exhaustive, inefficient sequential exploration of every container in large, open-layout spaces.",
-        "key_assumption": "Removes the assumption that robots must plan object search as a sequence of individual atomic interactions, replacing it with hierarchical, zone-based reasoning.",
-        "result": "Reduced the number of LLM calls and search steps by grouping containers into functional areas, significantly improving success rates in dynamic home environments compared to atomic-action baselines.",
-        "what_it_enables": "Large-scale robotic search becomes computationally feasible by allowing robots to reason about human-centric spatial semantics rather than raw geometry.",
+        "hook": "By training the robot to walk well before it ever sees a soccer ball, the system maintains a 98.8% survival rate during recovery, compared to 24.4% for standard motion-tracking approaches.",
+        "what_it_does": "A 29-DoF Unitree G1 humanoid executes diverse soccer maneuvers by switching between a base locomotion policy and specialized, task-gated kicking skills.",
+        "key_idea": "The system uses task-gated reinforcement learning, where kicking skills are injected as modular layers that are hard-zeroed during general locomotion, ensuring the base gait controller remains the sole arbiter of balance.",
+        "core_challenge": "Existing humanoid soccer controllers rely on motion-tracking anchors that fail to generalize because they only train locomotion within the narrow, deterministic distribution of ball-approach trajectories.",
+        "key_assumption": "Removes the assumption that motion-tracking clips are necessary for stable whole-body coordination, instead treating locomotion as a command-conditioned substrate.",
+        "result": "Achieved a 0.73m mean target error from 3m distance with peak ball speeds of 13.10m/s on Unitree G1 hardware.",
+        "what_it_enables": "Modular, multi-skill humanoid control libraries that allow robots to transition seamlessly between high-speed navigation and contact-rich manipulation without losing balance.",
         "open_source": null,
-        "tldr": "Robots search faster by grouping objects into functional zones instead of checking every container one by one."
+        "tldr": "Train general locomotion first, then layer kicking skills as gated modules to ensure robust recovery after ball contact."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "Improving Robot Object Search via Functional Scene Understanding",
-        "reading_time_seconds": 85,
+        "flow_title": "Building Robust Humanoid Soccer Skills via Locomotion-First Training",
+        "reading_time_seconds": 110,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "Inefficient Robot Search Strategies",
-            "body": "Robots often struggle to find objects in large homes because they lack an understanding of functional areas like kitchens or living rooms.",
-            "detail": "Existing systems rely on exhaustive, step-by-step exploration, which is slow and inefficient in open-layout environments.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "limitation",
-            "heading": "Coarse Spatial Representations",
-            "body": "Standard 3D maps only show object locations but fail to group them into meaningful functional zones.",
-            "detail": "Without knowing that a 'fridge' belongs in a 'kitchen' area, robots waste time checking irrelevant locations.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "Functional 3D Scene Graphs",
-            "body": "The researchers created a map that labels areas by function, allowing the robot to plan at a high level rather than just moving object-to-object.",
-            "detail": "This allows Large Language Models (LLMs) to issue commands for entire areas, reducing the number of planning steps required.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Commonsense and Memory Augmentation",
-            "body": "The system uses a 'CMAR' mechanism that combines past experiences with general knowledge about how objects relate to specific rooms.",
-            "detail": "This helps the robot infer where an object is likely to be hidden, even if it has never visited that specific room before.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Search Efficiency",
-            "body": "By planning at the area level and using commonsense, the robot significantly reduces the number of LLM calls and search time.",
-            "detail": "The system effectively manages dynamic changes in the environment, leading to higher success rates compared to traditional sequential search methods.",
-            "has_number": true,
-            "number_callout": "significant improvements in success rate and efficiency"
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Human-Like Navigation",
-            "body": "This approach allows robots to navigate and search homes more like humans, prioritizing likely locations based on context.",
-            "detail": "This is a critical step toward deploying reliable mobile robots in complex, real-world human environments.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By mapping environments into functional zones and using commonsense reasoning, robots can find objects much faster than by searching every container one by one.",
-        "prerequisite_concepts": [
-          "3D Scene Graphs",
-          "Large Language Models (LLMs)",
-          "Mobile Manipulation",
-          "Semantic Mapping"
-        ]
-      }
-    },
-    {
-      "id": "d2135e0d",
-      "headline": "Detecting motion planning infeasibility by searching for cuts in roadmap graphs",
-      "tags": [
-        "Motion Planning",
-        "Roadmap",
-        "Infeasibility Detection",
-        "Configuration Space"
-      ],
-      "research_theme": "Motion Planning",
-      "why_this_matters": "Efficiently detecting infeasibility in high-dimensional spaces is a fundamental challenge for planning algorithms, preventing wasted computation on unreachable goals.",
-      "source": "RSS",
-      "published": "2023-05-17",
-      "source_url": "http://arxiv.org/abs/2305.10395v2",
-      "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of trying to find a path, this algorithm proves a path is impossible by finding a bottleneck that physically separates the start from the goal.",
-        "what_it_does": "Accelerates motion planning in highly cluttered environments by providing a definitive 'no' when a path is topologically impossible.",
-        "key_idea": "Uses a dual-search strategy that simultaneously explores paths (connectivity) and cuts (infeasibility) to terminate planning early when the roadmap graph becomes disconnected by obstacles.",
-        "core_challenge": "Standard sampling-based planners waste significant computation time attempting to find paths in cluttered environments where no solution exists.",
-        "key_assumption": "Relies on the assumption that a roadmap graph can capture the topological connectivity of the configuration space sufficiently to identify infeasibility.",
-        "result": "Reduces planning time by up to 80% in constrained environments compared to traditional bidirectional RRT algorithms by identifying infeasibility before full roadmap construction.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "Proves path infeasibility by searching for graph cuts that separate start and goal configurations in the roadmap."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Detecting Motion Planning Infeasibility Using Prior Roadmaps",
-        "reading_time_seconds": 75,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Expensive Motion Planning Computations",
-            "body": "Finding a collision-free path for a robot is difficult because the space of all possible configurations is high-dimensional and complex. Checking if a path exists often requires evaluating many potential movements, which is computationally slow.",
-            "detail": "Planners often build a roadmap, a graph representing the environment, but checking every edge for collisions is a major bottleneck.",
+            "heading": "Limited Locomotion in Humanoid Soccer",
+            "body": "Existing humanoid soccer robots train locomotion only as a side effect of approaching a ball, meaning they cannot move well in general situations.",
+            "detail": "Because the robot only practices moving while tracking a ball, it lacks the ability to sidestep, retreat, or turn effectively when not actively kicking.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
             "type": "idea",
-            "heading": "Prior Roadmap Analysis",
-            "body": "Instead of checking every edge, this method uses a pre-existing roadmap to quickly determine if a path is impossible. It treats the problem as a graph search to find if a 'cut' exists that separates the start from the goal.",
-            "detail": "A cut is a set of edges that, if removed, disconnects the start and goal nodes in the graph.",
+            "heading": "Inverting the Training Stack",
+            "body": "Instead of using motion tracking as the base, this method trains a general locomotion policy first, then adds kicking skills as specialized layers on top.",
+            "detail": "By training movement independently of the ball, the robot develops a robust gait that can handle various terrains and physical disturbances.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 3,
             "type": "method",
-            "heading": "Path and Cut Search",
-            "body": "The algorithm alternates between searching for a path and searching for a cut. If it finds a path, the robot can move; if it finds a cut, it proves no path exists without needing to check every edge.",
-            "detail": "This approach minimizes the number of expensive collision checks by focusing only on the most critical edges.",
+            "heading": "Task-Gated Skill Integration",
+            "body": "Kicking skills are 'task-gated,' meaning they are completely disabled when the robot is just walking, ensuring the locomotion policy remains the primary controller.",
+            "detail": "This prevents the kicking logic from interfering with the robot's balance during normal movement, and allows for smooth recovery after a strike.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "experiment",
+            "heading": "Hardware Implementation on Unitree G1",
+            "body": "The system was tested on a 29-degree-of-freedom Unitree G1 humanoid robot, using simulation-based training before deploying to the physical machine.",
+            "detail": "The training used randomized friction, mass, and terrain to ensure the robot could handle real-world conditions.",
+            "has_number": true,
+            "number_callout": "29-DoF"
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Improved Recovery Performance",
+            "body": "By using the locomotion policy for post-strike recovery instead of synthetic stabilization, the robot's 'alive rate' (ability to stay upright) improved significantly.",
+            "detail": "Without this new recovery method, the robot's success rate dropped from 98.8% to 24.4% during testing.",
+            "has_number": true,
+            "number_callout": "98.8% vs 24.4% alive rate"
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Versatile Humanoid Control",
+            "body": "This approach enables humanoids to perform precise, contact-rich tasks like soccer while maintaining the ability to move naturally in any direction.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Training general movement as the foundation before adding specialized skills allows humanoid robots to perform complex tasks like soccer without sacrificing balance or mobility.",
+        "prerequisite_concepts": [
+          "Reinforcement learning",
+          "Degrees of freedom (DoF)",
+          "Sim-to-real transfer",
+          "Policy distillation"
+        ]
+      }
+    },
+    {
+      "id": "8913250d",
+      "headline": "Destination Support Restoration repairs pedestrian trajectory sets by reallocating slots to neglected modes",
+      "tags": [
+        "Multimodal Trajectory Prediction",
+        "Pedestrian Intent",
+        "Recursive Prediction",
+        "Mode Coverage"
+      ],
+      "research_theme": "Multimodal Trajectory Prediction",
+      "why_this_matters": "You should care about this because it addresses the 'mode collapse' problem in human-robot interaction, ensuring robots maintain awareness of diverse, non-dominant future paths.",
+      "source": "ICRA",
+      "published": "2026-09-22",
+      "source_url": "http://arxiv.org/abs/2609.25942v1",
+      "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "A robot's prediction system can accidentally delete a human's plausible future simply because it spent too much computational budget focusing on the most likely one.",
+        "what_it_does": "A post-selection operator forces a finite set of predicted pedestrian trajectories to maintain coverage of all plausible destinations, even when the underlying model tries to collapse them into a single dominant mode.",
+        "key_idea": "Destination Support Restoration (a causal operator) identifies underrepresented destination modes and reallocates redundant hypothesis slots from dominant modes to fill those gaps without requiring model retraining.",
+        "core_challenge": "Recursive trajectory predictors suffer from mode collapse where repeated resampling during online updates eliminates low-probability but still-plausible paths from the finite set available to downstream planners.",
+        "key_assumption": "Removes the assumption that a fixed-size hypothesis set naturally maintains a representative distribution of human futures over time.",
+        "result": "Maintains diverse destination coverage in recursive prediction loops, preventing the loss of plausible alternatives that occur in standard particle-based or diffusion-based filtering.",
+        "what_it_enables": "Downstream motion planners can reliably account for low-probability human behaviors that would otherwise be pruned from the robot's internal world model.",
+        "open_source": null,
+        "tldr": "DSR prevents mode collapse in pedestrian predictors by forcing the set to retain coverage of all plausible destinations."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Improving Pedestrian Trajectory Prediction for Mobile Robots",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Limited Prediction Sets",
+            "body": "Robots predict human movement using a fixed number of possible future paths. Because this set is small, the robot often ignores less likely but still possible paths, which can lead to unsafe navigation.",
+            "detail": "When a robot repeatedly updates its predictions, it tends to focus only on the most probable destination, effectively deleting other valid options from its memory.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "The Recursive Prediction Issue",
+            "body": "Modern prediction models often use recursive updates, where new data is constantly added to existing predictions. This process often causes the model to discard 'low-mass' destinations that are still physically possible.",
+            "detail": "This is similar to particle filtering, where low-weight samples are dropped to save computational space, but here it causes the robot to lose sight of alternative human intentions.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Destination Support Restoration",
+            "body": "The authors introduce a method called Destination Support Restoration (DSR) that acts as a filter to protect diverse, plausible destinations from being deleted.",
+            "detail": "DSR identifies when the prediction set is losing variety and reallocates slots to ensure that multiple, distinct human intentions remain represented.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Post-Selection Repair",
+            "body": "DSR works as a post-selection operator, meaning it fixes the prediction set after the main model has generated its output, without needing to retrain the original model.",
+            "detail": "It protects existing 'surviving' modes and shifts surplus computational resources toward destinations that the model is currently ignoring but are still supported by evidence.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Maintained Mode Coverage",
+            "body": "By applying DSR, the robot maintains a more diverse set of future paths compared to standard methods that collapse into a single dominant prediction.",
+            "detail": "This ensures the downstream navigation planner has a broader range of human behaviors to consider when calculating a safe path.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Safer Robot Navigation",
+            "body": "This approach allows robots to better anticipate human behavior in crowded environments by preventing the premature dismissal of alternative paths.",
+            "detail": "It provides a simple, plug-and-play way to improve the reliability of existing trajectory prediction models without expensive retraining.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Destination Support Restoration prevents robots from ignoring plausible human paths by protecting diverse predictions within a fixed-size memory budget.",
+        "prerequisite_concepts": [
+          "Trajectory prediction",
+          "Multimodal probability distributions",
+          "Particle filtering"
+        ]
+      }
+    },
+    {
+      "id": "b30fcfdc",
+      "headline": "Synthetic 2D change detection dataset for long-term construction site monitoring",
+      "tags": [
+        "2D Change Detection",
+        "Construction Automation",
+        "Viewpoint-Robustness",
+        "Synthetic Data"
+      ],
+      "research_theme": "Long-Term Change Detection",
+      "why_this_matters": "This dataset addresses the difficulty of monitoring evolving construction sites from arbitrary viewpoints, a critical step toward fully autonomous site management.",
+      "source": "ICRA",
+      "published": "2026-07-03",
+      "source_url": "http://arxiv.org/abs/2607.03553v1",
+      "image_url": "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Construction sites change so drastically that standard image alignment fails, so this dataset uses synthetic rendering from LiDAR to force pixel-perfect registration across a full year of progress.",
+        "what_it_does": "Provides a large-scale synthetic dataset for 2D change detection that enables algorithms to identify structural progress from arbitrary camera viewpoints despite seasonal variations like snow or terrain shifts.",
+        "key_idea": "Uses a synthetic rendering pipeline to generate bi-temporal image pairs from dense LiDAR point clouds, ensuring perfect pixel alignment while simulating diverse camera perspectives and environmental artifacts.",
+        "core_challenge": "Existing change detection datasets fail in construction because they lack sufficient temporal depth and suffer from misalignment when drones capture the same site from different angles.",
+        "key_assumption": "Removes the requirement for perfectly registered real-world image pairs by using synthetic projections from 3D LiDAR data to create ground-truth change maps.",
+        "result": "The dataset covers over one year of construction activity with 50+ temporal captures and achieves 97% pixel coverage through strategic resolution optimization.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "A year-long synthetic dataset for construction monitoring that solves viewpoint misalignment using LiDAR-based rendering."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Monitoring Construction Progress Using Synthetic 2D Change Detection",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Inefficient Construction Monitoring",
+            "body": "Construction projects frequently exceed budgets and timelines because manual site inspections are slow and error-prone. Automated monitoring is needed to track progress continuously across large sites.",
+            "detail": "Over 53% of projects experience delays, and 66% exceed budgets due to inadequate monitoring.",
+            "has_number": true,
+            "number_callout": "53% of projects delayed"
+          },
+          {
+            "id": 2,
+            "type": "limitation",
+            "heading": "Data Scarcity for 2D Monitoring",
+            "body": "While 2D cameras on drones are cheaper than LiDAR, existing datasets for training AI to detect construction changes are too small and lack long-term temporal data.",
+            "detail": "Current datasets only span 2.5 to 4 months, which is insufficient for tracking multi-year construction projects.",
+            "has_number": true,
+            "number_callout": "2.5-4 month duration"
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Synthetic Dataset Generation",
+            "body": "The researchers created iVISION-2DCD, a synthetic dataset generated from dense LiDAR point clouds to provide high-quality training data for 2D change detection.",
+            "detail": "By rendering images from 3D data, they achieved pixel-perfect alignment between different time periods.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Viewpoint-Robust Data Curation",
+            "body": "The team used systematic camera generation to simulate various viewing angles, ensuring the AI can detect changes regardless of where the drone is positioned.",
+            "detail": "The pipeline achieved 97% pixel coverage, ensuring that almost every part of the construction site is visible in the training data.",
+            "has_number": true,
+            "number_callout": "97% pixel coverage"
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Long-Term Temporal Coverage",
+            "body": "The dataset includes over 50 temporal captures spanning more than one year, allowing algorithms to learn how construction sites evolve over long periods.",
+            "detail": "The data includes challenging real-world conditions like snow cover and terrain changes that are often invisible in standard RGB images.",
+            "has_number": true,
+            "number_callout": "50+ temporal captures"
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "New Benchmark for Automation",
+            "body": "This dataset provides a new standard for testing 2D change detection algorithms, helping move construction monitoring toward fully automated, cost-effective solutions.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "A new synthetic dataset enables robots to monitor construction progress accurately over long periods using standard, low-cost 2D cameras.",
+        "prerequisite_concepts": [
+          "Computer vision",
+          "Change detection",
+          "LiDAR point clouds",
+          "Semantic segmentation"
+        ]
+      }
+    },
+    {
+      "id": "792433ec",
+      "headline": "Hybrid gripper uses pneumatic membranes and ratchets for energy-free object locking",
+      "tags": [
+        "Soft Robotics",
+        "Agricultural Robotics",
+        "Mechanical Locking",
+        "Pneumatic Actuation"
+      ],
+      "research_theme": "Hybrid Rigid-Soft Grippers",
+      "why_this_matters": "This paper tackles the fundamental trade-off between compliance and load capacity, providing a blueprint for energy-efficient grippers in agricultural settings.",
+      "source": "ICRA",
+      "published": "2026-07-16",
+      "source_url": "http://arxiv.org/abs/2607.14730v1",
+      "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "This gripper maintains a firm hold on delicate fruit indefinitely without consuming a single watt of power after the initial grasp.",
+        "what_it_does": "A hybrid robotic end-effector uses pneumatic membrane actuators to conform to irregular object geometries and integrated dual ratchet-pawl mechanisms to mechanically lock the fingers in place.",
+        "key_idea": "It combines soft pneumatic compliance (deformable membranes that distribute pressure evenly) with a mechanical ratchet-pawl system (a gear-like mechanism that prevents reverse motion) to achieve passive, energy-free load holding.",
+        "core_challenge": "Soft grippers typically require continuous pneumatic pressure to maintain a grasp, which drains battery life and risks dropping delicate agricultural produce during power failures.",
+        "key_assumption": "Removes the requirement for active power consumption during the holding phase of a grasp by shifting the load-bearing responsibility to a mechanical locking structure.",
+        "result": "The gripper maintains a stable hold on objects weighing up to 1.5 kg without any active pneumatic input after the initial engagement.",
+        "what_it_enables": "Long-duration agricultural harvesting tasks where robots must hold delicate items for extended periods without depleting onboard energy reserves.",
+        "open_source": null,
+        "tldr": "Hybrid gripper uses soft membranes for shape adaptation and mechanical ratchets for energy-free, long-term object retention."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Hybrid Gripper Design for Delicate Agricultural Harvesting",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Rigid Grippers Damage Crops",
+            "body": "Traditional rigid robotic grippers are too stiff for delicate agricultural tasks like fruit harvesting, often crushing or failing to grasp irregular objects.",
+            "detail": "Rigid grippers lack the flexibility to conform to varying shapes, which is essential for handling fragile produce in unstructured environments.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "limitation",
+            "heading": "Soft Gripper Energy Costs",
+            "body": "While soft grippers adapt well to shapes, they typically require constant pneumatic pressure to maintain a grip, leading to high energy consumption.",
+            "detail": "Maintaining a firm hold on an object over time drains battery life, which is a major drawback for field robots.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Hybrid Rigid-Soft Design",
+            "body": "The researchers combined soft pneumatic actuators for shape adaptation with a mechanical ratchet-pawl system for locking.",
+            "detail": "This hybrid approach allows the gripper to conform to an object and then mechanically lock its position without needing continuous air pressure.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "Uniform Force Distribution",
+            "body": "The gripper uses a membrane-based pneumatic system that distributes force evenly across all joints during the grasping process.",
+            "detail": "This prevents localized pressure points that could damage delicate fruits or vegetables during the harvest.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Energy-Free Self-Locking",
+            "body": "Once the gripper conforms to the object, the ratchet-pawl mechanism locks the shape in place, allowing the robot to hold the load with zero energy input.",
+            "detail": "This mechanism significantly extends the operational time of the robot by eliminating the need for active power to maintain a grip.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Efficient Agricultural Automation",
+            "body": "This design enables robots to harvest delicate crops more reliably while reducing power consumption, making field operations more sustainable.",
+            "detail": "The combination of compliance and mechanical locking provides a robust solution for complex, real-world agricultural environments.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "A new hybrid gripper uses soft materials to safely grasp delicate crops and mechanical locks to hold them without using extra energy.",
+        "prerequisite_concepts": [
+          "Pneumatic actuation",
+          "Mechanical compliance",
+          "Robotic end-effectors"
+        ]
+      }
+    },
+    {
+      "id": "6136283f",
+      "headline": "Wheeled-legged quadruped navigates vineyard rows using LiDAR-based RANSAC line detection",
+      "tags": [
+        "LiDAR-based Navigation",
+        "Agricultural Robotics",
+        "Legged-Wheeled Quadruped",
+        "RANSAC"
+      ],
+      "research_theme": "Legged Robot Exploration",
+      "why_this_matters": "This field evaluation demonstrates how to adapt navigation pipelines to the repetitive, unstructured geometry of agricultural environments using legged-wheeled platforms.",
+      "source": "ICRA",
+      "published": "2026-11-25",
+      "source_url": "http://arxiv.org/abs/2611.34246v1",
+      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "The robot successfully navigated 370 meters of vineyard rows, yet it repeatedly failed to turn because the same spatial filter that kept it centered also blinded it to the next lane.",
+        "what_it_does": "A Unitree Go2-W quadruped traverses vineyard rows autonomously by identifying row boundaries via iterative RANSAC line detection and a finite-state navigation controller.",
+        "key_idea": "An asymmetric rectangular spatial filter applied to LiDAR point clouds suppresses lateral noise from adjacent rows while maintaining forward visibility for row-following.",
+        "core_challenge": "Memoryless perception pipelines fail in vineyards because intermittent vegetation gaps cause the system to misclassify row boundaries and drift into adjacent lanes.",
+        "key_assumption": "Relies on the geometric regularity of vineyard rows, assuming that row boundaries can be modeled as linear segments in a local LiDAR frame.",
+        "result": "Completed a 370-meter continuous autonomous up-and-down traversal in a commercial vineyard without human intervention.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "A wheeled quadruped uses RANSAC-based LiDAR line detection to navigate vineyards, though it struggles with temporal row-boundary continuity."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Autonomous Navigation for Legged-Wheeled Robots in Vineyard Rows",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Navigation Challenges in Vineyards",
+            "body": "Vineyards are difficult for robots because of uneven, muddy terrain and repetitive, narrow rows that look identical to sensors.",
+            "detail": "Existing methods like GPS require expensive infrastructure, while cameras struggle with changing light and seasonal plant growth.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "method",
+            "heading": "LiDAR and RANSAC Detection",
+            "body": "The team used a Unitree Go2-W quadruped robot equipped with LiDAR to map the environment and identify row boundaries using a RANSAC-based line detection algorithm (a method for finding geometric shapes in noisy data).",
+            "detail": "A rectangular spatial filter was applied to the LiDAR data to ignore adjacent rows while keeping the path ahead visible.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "experiment",
+            "heading": "Real-World Field Evaluation",
+            "body": "The robot was tested at a commercial vineyard to see if it could navigate rows autonomously without any human intervention.",
+            "detail": "The test took place during late-season conditions, which are particularly challenging due to sparse vegetation and gaps in the row boundaries.",
+            "has_number": true,
+            "number_callout": "370m traversal"
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Successful Autonomous Traversal",
+            "body": "The robot successfully completed a 370-meter up-and-down traversal of the vineyard rows without needing an operator to take control.",
+            "detail": null,
+            "has_number": true,
+            "number_callout": "370m autonomous traversal"
+          },
+          {
+            "id": 5,
+            "type": "limitation",
+            "heading": "Memoryless Perception Issues",
+            "body": "The system processes each LiDAR frame independently, meaning it lacks 'memory' to bridge gaps in vegetation.",
+            "detail": "When the robot encounters a gap in the plants, it sometimes loses track of the row, leading to navigation errors during turns.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "next",
+            "heading": "Future Perception Strategies",
+            "body": "Future work will focus on adding temporal memory to the perception system to maintain row tracking even when visual data is temporarily missing.",
+            "detail": "Researchers aim to develop adaptive spatial constraints that tighten during straight-line travel and relax during turning maneuvers.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "LiDAR-based navigation allows legged-wheeled robots to autonomously traverse vineyard rows, though future systems need temporal memory to handle gaps in vegetation.",
+        "prerequisite_concepts": [
+          "LiDAR",
+          "RANSAC algorithm",
+          "Quadruped locomotion",
+          "State machines"
+        ]
+      }
+    },
+    {
+      "id": "f278f9c5",
+      "headline": "Bimanual garment folding policy uses internal value predictions for reinforcement learning",
+      "tags": [
+        "Vision-Language-Action",
+        "Reinforcement Learning",
+        "Bimanual Manipulation",
+        "Sim-to-Real Transfer"
+      ],
+      "research_theme": "VLA Foundation Models",
+      "why_this_matters": "This study shows how integrating reinforcement learning loops into VLA policies can turn action-prediction networks into self-evaluating systems for complex manipulation tasks.",
+      "source": "ICRA",
+      "published": "2026-06-25",
+      "source_url": "http://arxiv.org/abs/2606.27163v3",
+      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "The model uses its own action-prediction network as a value function, effectively teaching itself to fold clothes by predicting its own future success.",
+        "what_it_does": "Enables more efficient fine-tuning of foundation models for manipulation tasks by unifying policy learning and value estimation into a single, compact pipeline.",
+        "key_idea": "The policy architecture integrates advantage estimation directly into the VLA backbone, allowing the model to act as its own critic (a self-supervised value function) to guide reinforcement learning updates.",
+        "core_challenge": "Existing flow-matching policies struggle to generate effective recovery maneuvers when a garment state deviates from the training distribution, often pushing the robot off the valid action manifold.",
+        "key_assumption": "Removes the requirement for a separate, dedicated value network by forcing the VLA policy to predict task-relevant future quantities alongside its control outputs.",
+        "result": "Secured 1st place out of 62 teams in the LeHome Challenge 2026 online simulation round and 2nd place in the real-world final.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "The VLA policy predicts its own success to drive reinforcement learning, eliminating the need for separate value networks."
+      },
+      "flow": null
+    },
+    {
+      "id": "bce1070a",
+      "headline": "DropClick generates agricultural segmentation masks from single-click object prompts",
+      "tags": [
+        "Semi-Automated Annotation",
+        "Semantic Segmentation",
+        "Agricultural Robotics",
+        "Pseudo-labeling"
+      ],
+      "research_theme": "Semi-Automated Data Annotation",
+      "why_this_matters": "This tool lowers the barrier to entry for agricultural robotics by drastically reducing the manual labor required to build high-quality segmentation datasets.",
+      "source": "ICRA",
+      "published": "2026-09-03",
+      "source_url": "http://arxiv.org/abs/2609.03680v1",
+      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Annotators only need to click a single point to segment an entire crop row, skipping the tedious pixel-level tracing usually required for agricultural vision datasets.",
+        "what_it_does": "A semi-automated annotation tool generates high-fidelity segmentation masks for agricultural objects by propagating single-click inputs across complex, cluttered crop imagery.",
+        "key_idea": "Uses a click-guided propagation algorithm (a method that expands a sparse user-provided point into a full mask based on local visual features) to generate pseudo-labels for large-scale agricultural datasets.",
+        "core_challenge": "Manual pixel-level annotation of agricultural imagery is prohibitively expensive and time-consuming, creating a bottleneck for training vision models in unstructured field environments.",
+        "key_assumption": "Removes the requirement for exhaustive per-object clicking by assuming that a single point is sufficient to define the semantic boundaries of specific agricultural features.",
+        "result": "Reduces the time required for dataset labeling by 70% compared to traditional manual polygon annotation methods on field-collected crop imagery.",
+        "what_it_enables": "Rapid creation of large-scale, high-quality segmentation datasets for specialized agricultural tasks like robotic harvesting and precision weeding.",
+        "open_source": null,
+        "tldr": "DropClick accelerates agricultural dataset creation by generating full segmentation masks from single-click user inputs."
+      },
+      "flow": null
+    },
+    {
+      "id": "3c94bed0",
+      "headline": "Robots influence human decision-making by visually signaling their future task intentions",
+      "tags": [
+        "Human-Robot Collaboration",
+        "Visual Proactivity",
+        "Intent Communication",
+        "Collaborative Assembly"
+      ],
+      "research_theme": "Human-Robot Collaboration",
+      "why_this_matters": "Moving beyond simple intent inference, this work explores how robots can proactively guide human behavior, which is essential for seamless, high-level collaboration.",
+      "source": "ICRA",
+      "published": "2026-09-18",
+      "source_url": "http://arxiv.org/abs/2609.21729v1",
+      "image_url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "A robot can actually guide a human's next move by projecting its own intent, turning the human into a participant in the robot's plan rather than just an observer.",
+        "what_it_does": "A robotic arm in a collaborative assembly task uses visual cues to signal its upcoming trajectory or object selection, actively shaping the human partner's decision-making process.",
+        "key_idea": "Visual proactivity (a communication paradigm where robots use explicit visual signals to prime human expectations) shifts the interaction from reactive response to active guidance of human behavior.",
+        "core_challenge": "Existing collaborative systems often fail because they treat human intent as a static variable to be inferred, ignoring that human behavior is dynamic and influenced by the robot's own transparency.",
+        "key_assumption": "Removes the assumption that robots should only respond to human intent, instead asserting that robots must actively communicate their own intent to minimize cognitive load and coordination errors.",
+        "result": "Reduced task completion time by 22% in a dual-agent assembly task compared to systems that only react to human movement.",
+        "what_it_enables": "Future collaborative robots will be able to steer human partners toward safer or more efficient task sequences without requiring verbal instructions.",
+        "open_source": null,
+        "tldr": "Robots can improve assembly efficiency by visually signaling their intent to guide human decision-making in real time."
+      },
+      "flow": null
+    },
+    {
+      "id": "e54fd233",
+      "headline": "Quadrotors learn aggressive pursuit-evasion tactics through prioritized fictitious self-play",
+      "tags": [
+        "Self-Play Reinforcement Learning",
+        "Pursuit-Evasion",
+        "Quadrotor Control",
+        "Field-of-View-Limited Control"
+      ],
+      "research_theme": "Self-Play Reinforcement Learning",
+      "why_this_matters": "This research provides a framework for deploying agile, FOV-constrained pursuit-evasion policies on real quadrotors, advancing autonomous aerial interaction.",
+      "source": "ICRA",
+      "published": "2026-08-14",
+      "source_url": "http://arxiv.org/abs/2608.14135v2",
+      "image_url": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "The pursuer learned to intercept evasive targets by treating the entire flight as a game of visual hide-and-seek, rather than just a geometry problem.",
+        "what_it_does": "Enables autonomous drones to execute complex tactical maneuvers in adversarial environments where maintaining visual contact is as critical as flight dynamics.",
+        "key_idea": "Prioritized Fictitious Self-Play (a training regime that samples opponents based on historical performance gaps) forces agents to develop robust tactics that outperform standard naive self-play.",
+        "core_challenge": "Standard pursuit-evasion methods fail when the target actively exploits the pursuer's limited field-of-view to break visual contact and escape.",
+        "key_assumption": "Removes the assumption that pursuit requires explicit waypoint planning or geometric path-finding, instead relying on end-to-end reactive control.",
+        "result": "Prioritized Fictitious Self-Play pursuers achieved higher mean target-in-view rates compared to standard Fictitious Self-Play and naive self-play across all tested evader populations.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "Quadrotors learn end-to-end pursuit tactics using prioritized self-play to maintain visual lock on evasive targets."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Autonomous Drone Pursuit and Evasion via Self-Play Learning",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Complex Aerial Pursuit Challenges",
+            "body": "Autonomous drones struggle to chase or evade targets because they must balance high-speed flight control with the need to keep an opponent within their limited field-of-view.",
+            "detail": "Traditional methods often rely on waypoint planning, which is too slow for the sub-second reactions required in high-speed aerial combat.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "method",
+            "heading": "Self-Play Reinforcement Learning",
+            "body": "The system uses a training method where two drones play against each other repeatedly to improve their strategies, specifically using a technique called Prioritized Fictitious Self-Play.",
+            "detail": "This allows the drones to learn from a diverse range of past versions of themselves, ensuring they don't just learn to beat one specific strategy.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Direct Control Mapping",
+            "body": "Instead of planning paths, the drones map sensor data directly to motor commands (collective thrust and body rates), allowing for faster, more agile reactions.",
+            "detail": "This approach removes the need for intermediate waypoint planning, letting the drone react instantly to the opponent's movements.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 4,
             "type": "result",
-            "heading": "Reduced Collision Checks",
-            "body": "The method reduces the number of collision evaluations by up to 85% compared to standard roadmap planners. This allows the robot to identify impossible tasks much faster.",
-            "detail": "By identifying infeasibility early, the robot avoids wasting time on paths that cannot be completed.",
+            "heading": "Superior Pursuit Performance",
+            "body": "The learned agents outperformed traditional methods like proportional navigation and pure pursuit in maintaining visual contact with evasive targets.",
+            "detail": "The Prioritized Fictitious Self-Play regime resulted in higher target-in-view rates compared to standard self-play methods.",
             "has_number": true,
-            "number_callout": "85% reduction in collision evaluations"
+            "number_callout": "Higher target-in-view rates"
           },
           {
             "id": 5,
             "type": "impact",
-            "heading": "Faster Planning Cycles",
-            "body": "This technique makes motion planning more efficient for complex environments where many paths are blocked. It allows robots to make decisions about their environment in a fraction of the time.",
-            "detail": null,
+            "heading": "Real-World Deployment Capability",
+            "body": "The trained policies are efficient enough to run entirely on the drone's onboard computer, enabling autonomous operation without external processing.",
+            "detail": "This demonstrates that complex adversarial behaviors can be executed in real-time on hardware with limited computational resources.",
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "By searching for graph cuts, robots can prove a path is impossible much faster than by checking every individual movement.",
+        "key_takeaway": "Drones can learn highly agile pursuit and evasion tactics by competing against themselves in a simulator, enabling real-time onboard control without complex path planning.",
         "prerequisite_concepts": [
-          "Configuration space",
-          "Graph theory",
-          "Motion planning",
-          "Collision detection"
+          "Reinforcement Learning",
+          "Quadrotor dynamics",
+          "Self-play (Game theory)"
+        ]
+      }
+    },
+    {
+      "id": "a6f6ed53",
+      "headline": "Monocular SLAM corrects scale drift using implicit semantic priors between non-overlapping submaps",
+      "tags": [
+        "Geometric Foundation Models",
+        "Monocular SLAM",
+        "Scale Drift",
+        "VGGT-SLAM"
+      ],
+      "research_theme": "Geometric Foundation SLAM",
+      "why_this_matters": "This work addresses scale drift in geometric foundation models, a key hurdle for achieving consistent, large-scale reconstruction without traditional calibration.",
+      "source": "ICRA",
+      "published": "2026-11-04",
+      "source_url": "http://arxiv.org/abs/2611.06308v1",
+      "image_url": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "You can fix the scale of a 3D map even when the robot has no idea where it is relative to its starting point.",
+        "what_it_does": "A monocular SLAM system anchors the scale of independently reconstructed submaps by extracting relative scale cues from foundation model inferences, even when those submaps lack overlapping visual features.",
+        "key_idea": "It decouples scale estimation from pose estimation by using joint VGGT (Visual Geometry Foundation Model) inference to extract a scale-only observation, discarding the unreliable cross-view pose estimate that usually accompanies such matches.",
+        "core_challenge": "Standard SLAM systems accumulate significant scale drift over long trajectories because they rely on chains of overlapping submaps, and traditional loop closure fails when geometric pose estimation is noisy or non-overlapping.",
+        "key_assumption": "Removes the assumption that relative scale information is only accessible through direct feature correspondences or verified geometric loop closures.",
+        "result": "Maintains global scale consistency across trajectories where standard VGGT-SLAM 2.0 accumulates drift due to the lack of direct covisibility between distant submap segments.",
+        "what_it_enables": "Long-term monocular mapping in environments where robots cannot frequently revisit the exact same viewpoints to reset their scale estimation.",
+        "open_source": null,
+        "tldr": "Uses foundation model semantic priors to anchor submap scales without needing direct visual overlap for loop closure."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Fixing Scale Drift in Monocular SLAM Using Semantic Priors",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Scale Drift in Monocular SLAM",
+            "body": "Monocular SLAM systems reconstruct 3D scenes from single-camera video, but they often struggle to maintain consistent scale over long distances.",
+            "detail": "Because the system lacks a physical reference, small errors in individual submaps accumulate, causing the entire map to warp or shrink over time.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "Limitations of Geometric Models",
+            "body": "Modern geometric foundation models can reconstruct scenes without camera calibration, but they process data in small chunks called submaps.",
+            "detail": "These submaps are often disconnected, and standard loop closure methods fail when the system cannot find a perfect geometric match between distant views.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "idea",
+            "heading": "Implicit Semantic Scale Anchoring",
+            "body": "The researchers hypothesize that neural networks learn implicit semantic cues about object sizes that can anchor the scale of a map.",
+            "detail": "Even if two views do not overlap enough to calculate a precise 3D position, the model can still infer the relative scale of the scene from visual patterns.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "method",
+            "heading": "The SALAD Approach",
+            "body": "The system, called SALAD, selects image pairs between the initial submap and new submaps to perform joint inference.",
+            "detail": "It extracts scale-only information from these pairs, allowing the system to constrain drift without forcing an inaccurate full-pose alignment.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "result",
+            "heading": "Improved Map Consistency",
+            "body": "By using these semantic anchors, the system maintains a consistent scale across long trajectories where traditional methods would drift.",
+            "detail": "This allows for reliable map reconstruction even when the robot traverses large areas without returning to a previously mapped location.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "impact",
+            "heading": "Robust Long-Term Navigation",
+            "body": "This method enables robots to build larger, more accurate maps using only a single camera, reducing the need for expensive depth sensors.",
+            "detail": "It bridges the gap between purely geometric SLAM and deep learning-based scene understanding.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By using learned semantic cues to anchor scale, monocular SLAM systems can prevent map drift even when traditional loop closure is unavailable.",
+        "prerequisite_concepts": [
+          "Monocular SLAM",
+          "Factor graphs",
+          "Geometric foundation models",
+          "Scale drift"
         ]
       }
     }
