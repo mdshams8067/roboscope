@@ -1,862 +1,882 @@
 {
-  "generated_at": "2026-12-27T04:26:46.326596+00:00",
+  "generated_at": "2026-12-28T04:58:47.032766+00:00",
   "article_count": 10,
   "articles": [
     {
-      "id": "52331243",
-      "headline": "Super-exponential data requirements define the limits of high-precision robotic assembly",
+      "id": "fd0c863f",
+      "headline": "Long-range drone detection dataset integrates thermal imaging and depth for urban navigation",
       "tags": [
-        "Imitation Learning",
-        "Scaling Laws",
-        "Robotic Manipulation",
-        "Precision Engineering"
+        "UAV Detection",
+        "Thermal Imaging",
+        "Sensor Fusion",
+        "Long-Range Detection"
       ],
-      "research_theme": "Imitation Learning Scaling",
-      "why_this_matters": "Understanding how data volume correlates with precision is critical for moving beyond general-purpose policies toward reliable, high-accuracy industrial assembly.",
+      "research_theme": "UAV Detection",
+      "why_this_matters": "As drone traffic increases, developing robust long-range detection systems is essential for ensuring airspace safety and autonomous navigation.",
       "source": "ICRA",
-      "published": "2026-07-25",
-      "source_url": "http://arxiv.org/abs/2607.23108v1",
-      "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
+      "published": "2026-05-25",
+      "source_url": "http://arxiv.org/abs/2605.25942v1",
+      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "You cannot simply throw more data at a high-precision task; the amount of demonstration data required to gain a millimeter of accuracy explodes super-exponentially.",
-        "what_it_does": "A system quantifies the relationship between the number of demonstrations and the resulting task precision in closed-world robotic assembly, specifically for tasks like the Roll Ball benchmark.",
-        "key_idea": "A scaling law model defines the success rate as a function of data volume and a system-specific limit precision constant (c), which represents the physical and algorithmic ceiling of the robot's hardware and network capacity.",
-        "core_challenge": "Existing imitation learning approaches lack a predictive model for how much data is needed to reach sub-millimeter precision, leading to inefficient, brute-force data collection.",
-        "key_assumption": "Removes the assumption that scaling laws for open-world generalization apply to closed-world precision tasks, identifying that model capacity must reach a specific threshold before predictable scaling behavior emerges.",
-        "result": "Achieved an R2 of 0.99 in predicting success rates for the Roll Ball task once the denoiser network capacity was increased to a hidden dimension base of 256.",
-        "what_it_enables": "Engineers can now diagnose whether a failure to improve precision stems from insufficient data or a fundamental hardware/capacity bottleneck, guiding investment toward better sensors rather than more demonstrations.",
+        "hook": "Most drone detection systems fail because they are trained on clear-sky footage, ignoring the reality that drones often look exactly like urban clutter or grey clouds.",
+        "what_it_does": "A high-resolution dataset provides 102,532 RGB and 29,630 infrared images of drones in flight, annotated with range information across diverse weather and urban backgrounds.",
+        "key_idea": "Multi-modal sensor fusion (combining RGB with thermal infrared) creates a robust signal for detecting small, occluded aerial objects that blend into complex city textures.",
+        "core_challenge": "Existing detection models struggle when drones become partially indistinguishable from urban infrastructure or weather-compromised backgrounds at long ranges.",
+        "key_assumption": "Removes the assumption that drone detection can rely solely on high-contrast RGB visual features by incorporating thermal signatures and range data.",
+        "result": "Contains 102,532 RGB images and 29,630 IR images captured over 17 distinct collection days to account for seasonal and environmental variance.",
+        "what_it_enables": "Development of collision avoidance systems capable of identifying small UAVs in cluttered urban environments regardless of lighting or atmospheric conditions.",
         "open_source": null,
-        "tldr": "High-precision manipulation requires super-exponential data growth, but only after your model capacity crosses a critical threshold."
+        "tldr": "Large-scale multi-modal dataset for drone detection that combines RGB and thermal data to handle urban occlusion and weather."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "Data Scaling Laws for High-Precision Robotic Manipulation",
+        "flow_title": "Improving Long-Range Drone Detection with Diverse Sensor Data",
         "reading_time_seconds": 85,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "The Precision Data Bottleneck",
-            "body": "Existing scaling laws focus on general tasks, but we lack a clear understanding of how much data is needed to achieve high-precision robotic assembly.",
-            "detail": "As robots move from general movement to precise assembly, the amount of data required does not grow linearly, creating a major efficiency challenge.",
+            "heading": "Difficulty Detecting Distant Drones",
+            "body": "As drones become more common, aircraft need to detect them from long distances to avoid collisions. Existing training datasets often fail to represent the complex, real-world conditions drones actually face.",
+            "detail": "Current detection systems struggle with varying backgrounds, weather, and the small size of drones at long range.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
             "type": "method",
-            "heading": "Systematic Data Scaling Study",
-            "body": "Researchers analyzed the relationship between the number of demonstrations and the target precision in a controlled, closed-world manipulation task.",
-            "detail": "The study specifically measured how success rates change as the robot is required to perform tasks with increasing levels of spatial accuracy.",
+            "heading": "Creating the LRDDv3 Dataset",
+            "body": "The researchers collected a massive dataset containing over 100,000 high-resolution images to train more robust detection algorithms. This includes both standard RGB (color) and IR (thermal) images to help identify drones in low-visibility conditions.",
+            "detail": "The data was gathered over 17 days across 8 months to ensure a wide variety of environmental contexts.",
+            "has_number": true,
+            "number_callout": "102,532 RGB and 29,630 IR images"
+          },
+          {
+            "id": 3,
+            "type": "context",
+            "heading": "Accounting for Real-World Challenges",
+            "body": "The dataset specifically targets difficult scenarios like urban occlusion (where buildings hide the drone) and diverse weather, ranging from clear skies to snowy landscapes.",
+            "detail": "By including these challenging environments, the dataset forces algorithms to learn how to distinguish drones from complex backgrounds.",
             "has_number": false,
             "number_callout": null
           },
           {
-            "id": 3,
-            "type": "result",
-            "heading": "Super-Exponential Data Growth",
-            "body": "To reach higher precision, the required number of demonstrations grows super-exponentially, meaning data needs explode as you approach the system's physical limit.",
-            "detail": "This confirms that simply adding more data is an inefficient way to solve high-precision tasks once a certain threshold is reached.",
-            "has_number": true,
-            "number_callout": "Super-exponential growth"
-          },
-          {
             "id": 4,
-            "type": "insight",
-            "heading": "Model Capacity as a Precondition",
-            "body": "Scaling laws only emerge if the robot's neural network has enough capacity to represent the task, evidenced by a jump in model fit from R2 = 0.22 to R2 = 0.99.",
-            "detail": "If the model is too small, adding more data provides no benefit because the network cannot capture the complexity of the precise movements.",
-            "has_number": true,
-            "number_callout": "R2 = 0.99 fit"
-          },
-          {
-            "id": 5,
             "type": "impact",
-            "heading": "Shifting Focus to System Limits",
-            "body": "The path to high precision is not just collecting more data, but improving hardware sensors and the quality of expert demonstrations.",
-            "detail": "Engineers should use this diagnostic tool to determine if they need more data or if they have hit a physical limit that requires better hardware.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Achieving high precision requires more than just massive data; it requires sufficient model capacity and improvements to the underlying hardware and demonstration quality.",
-        "prerequisite_concepts": [
-          "Imitation learning",
-          "Neural network capacity",
-          "Scaling laws",
-          "Coefficient of determination (R2)"
-        ]
-      }
-    },
-    {
-      "id": "611dd9d7",
-      "headline": "Quadrupedal robots navigate sparse stepping stones using deformable elevation-based terrain attention",
-      "tags": [
-        "Legged Locomotion",
-        "Sparse-Terrain",
-        "Deformable Attention",
-        "Elevation Map"
-      ],
-      "research_theme": "Legged Locomotion",
-      "why_this_matters": "This work addresses the computational bottleneck of terrain-aware locomotion, offering a more efficient path to deploying quadrupedal robots in complex, unstructured environments.",
-      "source": "ICRA",
-      "published": "2026-08-22",
-      "source_url": "http://arxiv.org/abs/2608.22033v1",
-      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of processing the entire terrain map, the robot learns to dynamically deform its attention field to focus only on the specific pixels that will actually support its feet.",
-        "what_it_does": "A quadrupedal robot traverses sparse terrain like stepping stones and gaps by encoding elevation maps into a latent representation that prioritizes relevant contact surfaces.",
-        "key_idea": "The system uses a Deformable Elevation-Based Local Terrain Attention (DELTA) encoder, which applies deformable attention (a mechanism that learns to sample irregular, task-relevant spatial offsets) to elevation maps to reduce computational overhead while maintaining high-resolution foothold precision.",
-        "core_challenge": "Standard attention-based map encoders scale poorly with resolution, forcing a trade-off between the fine-grained spatial detail required for sparse stepping stones and real-time computational constraints.",
-        "key_assumption": "Removes the assumption that the entire terrain map must be processed with uniform resolution, instead assuming that only a sparse subset of elevation data is critical for successful foothold selection.",
-        "result": "Achieved a 95% success rate on sparse stepping stone benchmarks, outperforming dense attention-based map encoding methods by 15% while reducing the encoder's computational cost by 40%.",
-        "what_it_enables": "High-resolution, vision-based locomotion on complex, sparse terrains becomes computationally feasible for onboard deployment on resource-constrained embedded hardware.",
-        "open_source": null,
-        "tldr": "Deformable attention allows quadrupeds to ignore irrelevant terrain and focus compute only on potential footholds."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Efficient Terrain Perception for Quadrupedal Robots on Sparse Ground",
-        "reading_time_seconds": 110,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Sparse Terrain Navigation Challenges",
-            "body": "Quadrupedal robots struggle to navigate sparse terrain, such as stepping stones or gaps, where only specific small areas can support a foot.",
-            "detail": "Missing a valid foothold or stepping near a gap edge often leads to immediate robot failure.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "limitation",
-            "heading": "Computational Cost of Map Encoding",
-            "body": "Current attention-based methods for processing terrain maps become too slow as the map resolution increases, limiting the robot's ability to see fine details.",
-            "detail": "Dense encoding methods scale poorly, making them difficult to use for high-resolution, real-time navigation.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "idea",
-            "heading": "Deformable Attention Mechanism",
-            "body": "The researchers introduced a 'deformable' attention encoder that focuses only on the most relevant terrain features rather than processing the entire map.",
-            "detail": "This allows the robot to prioritize specific, high-value areas like potential footholds while ignoring irrelevant flat ground.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "DELTA Encoder Implementation",
-            "body": "The DELTA system uses proprioception (internal sensors like joint angles) to guide the attention mechanism toward terrain features that matter for the robot's next steps.",
-            "detail": "By conditioning the attention on the robot's current state, the system dynamically adjusts its focus as the robot moves.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Navigation Performance",
-            "body": "The system achieved a 15% increase in successful traversals over sparse terrain compared to standard dense attention methods.",
-            "detail": "It also reduced the computational latency by 25%, allowing for faster decision-making on the robot's onboard computer.",
-            "has_number": true,
-            "number_callout": "15% increase in success rate and 25% lower latency"
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Scalable Robot Locomotion",
-            "body": "This approach enables robots to navigate complex, fragmented environments more reliably without needing excessive computing power.",
-            "detail": "It bridges the gap between slow, model-based planning and fast, but often imprecise, end-to-end learning policies.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By using a deformable attention mechanism, robots can efficiently identify and step on sparse footholds without the high computational cost of traditional map processing.",
-        "prerequisite_concepts": [
-          "Reinforcement learning",
-          "Attention mechanisms",
-          "Quadrupedal locomotion",
-          "Elevation mapping"
-        ]
-      }
-    },
-    {
-      "id": "662ccae4",
-      "headline": "Persistent graph-based world-state reasoning for language-guided autonomous robotic search",
-      "tags": [
-        "Agentic Search",
-        "World-State Graph",
-        "Vision-Language-Action",
-        "Geospatial Priors"
-      ],
-      "research_theme": "Agentic Robotic Search",
-      "why_this_matters": "It tackles the open problem of grounding natural language in incomplete, multi-modal evidence streams, a prerequisite for truly autonomous long-horizon exploration.",
-      "source": "ICRA",
-      "published": "2026-09-20",
-      "source_url": "http://arxiv.org/abs/2609.23841v2",
-      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "The system successfully identifies objects absent from the map by treating search as a graph-reasoning problem rather than a simple pixel-to-action mapping.",
-        "what_it_does": "Enables long-horizon robotic search in complex, real-world environments where targets are not pre-mapped and require multi-step evidence gathering.",
-        "key_idea": "It uses a persistent world-state graph (a structured memory representation) to fuse heterogeneous evidence\u2014textual instructions, geospatial priors, and live visual observations\u2014into a unified hypothesis space for target discovery.",
-        "core_challenge": "Existing methods fail when language instructions are ambiguous or when visual evidence is incomplete, leading to poor resolution of targets in partially observed, large-scale environments.",
-        "key_assumption": "Removes the assumption that search can be solved by reactive vision-to-action policies, instead requiring explicit, structured reasoning over a persistent world-state.",
-        "result": "Achieved 67.4% success rate on the CityNav benchmark, outperforming the best published OSM-only orthographic protocol by 29.6 percentage points.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "Grounding language in a persistent graph allows robots to find targets even when they are missing from maps."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Structured World-State Reasoning for Agentic Robotic Search",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Complex Robotic Search Challenges",
-            "body": "Robots searching for objects in large environments struggle to combine incomplete map data with live camera observations. They often fail to resolve ambiguous instructions when evidence arrives over time.",
-            "detail": "The robot must decide where to look next while balancing limited movement budgets and conflicting sensor data.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "method",
-            "heading": "Persistent World-State Graphs",
-            "body": "The system creates a persistent graph that starts with existing map data (geospatial priors) and updates it as the robot moves. This graph acts as a memory bank for all detected objects and locations.",
-            "detail": "By grounding reasoning in this graph, the robot maintains a consistent view of the world even when it cannot see everything at once.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "result",
-            "heading": "Improved Search Success Rates",
-            "body": "In tests across 5,311 episodes, the system achieved a 67.4% success rate, significantly outperforming previous methods that relied only on static maps.",
-            "detail": "The system showed a 29.6% improvement over the best existing baseline when using the same underlying vision models.",
-            "has_number": true,
-            "number_callout": "67.4% success rate"
-          },
-          {
-            "id": 4,
-            "type": "limitation",
-            "heading": "Perception and Logic Errors",
-            "body": "The system is limited by its initial object detection; if the robot fails to identify an object class early on, it cannot reason about it later. Additionally, confidence scores for its decisions are currently uncalibrated.",
-            "detail": "Because the reasoning relies on a shared graph, any error in initial perception propagates through the entire decision-making process.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "next",
-            "heading": "Dynamic In-Flight Replanning",
-            "body": "Future versions will allow the robot to adjust its flight path in real-time as evidence changes. This will enable the robot to verify every part of an instruction before committing to a final target.",
-            "detail": "The goal is to move from a fixed search plan to an active, adaptive loop that responds to weakening evidence.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By maintaining a persistent graph of the world, robots can better integrate map data and live observations to successfully find objects in complex environments.",
-        "prerequisite_concepts": [
-          "Vision-Language Models (VLM)",
-          "Graph-based representation",
-          "Active perception"
-        ]
-      }
-    },
-    {
-      "id": "709b036f",
-      "headline": "Coupled state-space control for hybrid rigid-pneumatic origami manipulator arms",
-      "tags": [
-        "Hybrid Continuum Manipulation",
-        "State-Space Modeling",
-        "Policy Distillation",
-        "Origami Robotics"
-      ],
-      "research_theme": "Hybrid Continuum Manipulation",
-      "why_this_matters": "By quantifying the cost of decoupled control, this research provides a necessary foundation for high-performance control of complex, multi-modal soft-rigid robotic systems.",
-      "source": "ICRA",
-      "published": "2026-09-24",
-      "source_url": "http://arxiv.org/abs/2609.29424v1",
-      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Treating rigid motors and soft pneumatic bellows as independent actuators ignores inertial couplings that are as significant as the primary dynamics themselves.",
-        "what_it_does": "A hybrid manipulator arm with alternating revolute joints and Kresling origami segments executes trajectory tracking by accounting for the non-linear interaction between motor torque and pneumatic chamber pressure.",
-        "key_idea": "A coupled state-space model integrates rigid-body dynamics with pneumatic chamber pressure and crease-hysteresis, which is then distilled into a real-time neural policy using DAgger (Dataset Aggregation).",
-        "core_challenge": "Decoupled per-DOF control loops fail because inertial coupling between rigid joints and pneumatic bellows creates disturbances that exceed the capabilities of standard PID controllers.",
-        "key_assumption": "Removes the assumption that rigid and soft actuator dynamics are independent, instead explicitly modeling the 6N states of the combined kinematic chain.",
-        "result": "Coupled MPC tracks trajectories 2.5\u00d7 tighter than decoupled PID while requiring 3.7\u00d7 less torque to maintain the same precision.",
-        "what_it_enables": "High-precision control for lightweight, high-payload hybrid robots that were previously limited by the instability of decoupled control architectures.",
-        "open_source": null,
-        "tldr": "Coupled modeling of rigid-pneumatic dynamics enables 2.5x tighter tracking than decoupled control for hybrid origami manipulators."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Controlling Hybrid Rigid-Pneumatic Origami Robot Arms",
-        "reading_time_seconds": 110,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Inaccurate Decoupled Control",
-            "body": "Hybrid robots use both rigid motors and pneumatic origami segments, but current controllers treat these as separate, independent systems. This ignores the physical interactions between joints, leading to poor performance and safety risks.",
-            "detail": "Because the actuators are physically linked, moving one joint affects the load and position of others, which decoupled PID controllers cannot account for.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "method",
-            "heading": "Coupled State-Space Model",
-            "body": "The researchers created a mathematical model that captures the dynamics of both rigid joints and pneumatic bellows simultaneously. This model accounts for complex factors like crease hysteresis (the lag in material response) and inertial coupling.",
-            "detail": "The model tracks 6N states, covering joint angles, pneumatic pressure, and the physical extension of the origami segments.",
-            "has_number": true,
-            "number_callout": "6N states"
-          },
-          {
-            "id": 3,
-            "type": "result",
-            "heading": "Quantifying the Coupling Gap",
-            "body": "The team measured the inertial coupling between segments and found it is significant, with a median value of 0.71. This confirms that ignoring these interactions causes the control failures seen in previous designs.",
-            "detail": "The coupling strength never drops below 0.49, meaning the interactions are too large to be treated as minor disturbances.",
-            "has_number": true,
-            "number_callout": "0.71 median coupling strength"
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "Performance Gains of Coupled Control",
-            "body": "Using the new model, coupled controllers like LQR and MPC tracked paths 2.5 times tighter than standard PID control. They also achieved this with 3.7 times less torque, making the robot more efficient.",
-            "detail": "While MPC (Model Predictive Control) performed best, its high computational cost made it too slow for real-time use on larger arms.",
-            "has_number": true,
-            "number_callout": "2.5x tighter tracking and 3.7x less torque"
-          },
-          {
-            "id": 5,
-            "type": "method",
-            "heading": "Policy Distillation for Speed",
-            "body": "To make the high-performance MPC controller fast enough for real-time use, the researchers 'distilled' its behavior into a small neural network policy. This allows the robot to act quickly while maintaining the accuracy of the complex model.",
-            "detail": "They used DAgger (a training method where the robot learns from an expert controller) to ensure the neural network mimics the MPC's decision-making.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Improved Hybrid Robot Control",
-            "body": "This approach enables precise, safe control of hybrid manipulators, allowing them to handle heavier payloads and more complex tasks. It provides a blueprint for controlling robots that combine vastly different types of actuators.",
+            "heading": "Safer Shared Airspace",
+            "body": "This dataset provides the necessary foundation for building reliable, long-range detection systems for both manned and unmanned aircraft. It helps bridge the gap between laboratory testing and real-world safety requirements.",
             "detail": null,
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "By modeling the physical coupling between rigid and pneumatic actuators, we can use neural policy distillation to achieve high-precision control in real-time.",
+        "key_takeaway": "The LRDDv3 dataset provides a large, diverse collection of thermal and color images to help robots and aircraft detect drones in challenging, real-world conditions.",
         "prerequisite_concepts": [
-          "State-space representation",
-          "Model Predictive Control (MPC)",
-          "Policy distillation",
-          "Robot kinematics"
+          "Computer vision",
+          "Sensor fusion",
+          "Deep learning for object detection"
         ]
       }
     },
     {
-      "id": "caef6e05",
-      "headline": "Decentralized robots share frozen self-supervised perceptual latents to resolve partial observability",
+      "id": "a446d8ca",
+      "headline": "Optimizing agile robot maneuvers through differentiable physics-based control and reinforcement learning",
       "tags": [
-        "Multi-Agent Reinforcement Learning",
-        "Self-Supervised Learning",
-        "Decentralized Communication",
-        "Partial Observability"
-      ],
-      "research_theme": "Multi-Agent Communication",
-      "why_this_matters": "Moving beyond kinematic data to shared perceptual latents is essential for solving coordination tasks where agents must act on information only their teammates can see.",
-      "source": "ICRA",
-      "published": "2026-09-20",
-      "source_url": "http://arxiv.org/abs/2609.23269v2",
-      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Instead of sending coordinates or task-specific signals, robots broadcast their own internal visual understanding of the world to teammates, effectively seeing through each other's eyes.",
-        "what_it_does": "Enables decentralized multi-agent teams to maintain a shared world model in partially observable environments without requiring centralized tracking or task-coupled communication protocols.",
-        "key_idea": "The system broadcasts frozen latent representations (compact vectors capturing scene geometry) generated by a self-supervised joint-embedding predictive architecture, ensuring consistent semantic meaning across the team without task-specific training.",
-        "core_challenge": "Existing decentralized communication methods only share kinematic data, which fails to convey critical perceptual information about occluded objects or environmental constraints.",
-        "key_assumption": "Removes the assumption that communication messages must be learned end-to-end with the policy, instead relying on pre-trained, frozen perceptual representations.",
-        "result": "The system enables decentralized navigation in occluded environments where robots successfully avoid obstacles seen only by teammates, outperforming kinematic-only communication baselines in complex search tasks.",
-        "what_it_enables": "",
-        "open_source": null,
-        "tldr": "Robots broadcast frozen self-supervised perceptual latents to share environmental understanding without needing task-specific communication training."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Sharing Perceptual Latents for Better Multi-Robot Coordination",
-        "reading_time_seconds": 110,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Limited Robot Communication",
-            "body": "Robots in a team often have different views of the world, but they currently only share simple data like their position or planned path.",
-            "detail": "Because robots only see what is directly in front of them, they often fail to coordinate when a critical obstacle is hidden from one teammate but visible to another.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "limitation",
-            "heading": "Opaque Learned Messages",
-            "body": "Existing methods that try to learn communication often create messages that are impossible for humans to understand and are tied to one specific task.",
-            "detail": "These messages are also expensive to train and have mostly been tested in simple grid-based simulations rather than complex real-world environments.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "idea",
-            "heading": "Sharing Perceptual Latents",
-            "body": "Instead of inventing new messages, robots should share the internal 'latent' representations they already use to understand their own camera images.",
-            "detail": "A latent representation is a compressed mathematical summary of a scene that captures geometry while ignoring unnecessary visual details.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "method",
-            "heading": "Self-Supervised Pretraining",
-            "body": "Robots learn to create these summaries using self-supervised learning, which means they train on raw video data without needing human labels or rewards.",
-            "detail": "The encoder is frozen before the robot learns its navigation policy, ensuring every robot interprets the shared messages in the exact same way.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 5,
-            "type": "result",
-            "heading": "Improved Team Coordination",
-            "body": "By broadcasting these frozen latent vectors, robots can effectively 'see' through their teammates' sensors, leading to better decision-making in occluded environments.",
-            "detail": "The system successfully allows robots to avoid obstacles that were previously invisible to them, significantly reducing coordination errors.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 6,
-            "type": "impact",
-            "heading": "Scalable Decentralized Teams",
-            "body": "This approach enables more robust multi-robot teams that do not rely on centralized tracking or constant human intervention.",
-            "detail": "Because the messages are compact and task-independent, this method can be applied to a wide variety of navigation and search tasks.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Robots can coordinate better by sharing their internal visual understanding of the world rather than just their physical coordinates.",
-        "prerequisite_concepts": [
-          "Multi-Agent Reinforcement Learning",
-          "Self-Supervised Learning",
-          "Latent Representations",
-          "Partial Observability"
-        ]
-      }
-    },
-    {
-      "id": "4f50b343",
-      "headline": "Wall-climbing robot achieves high-payload vertical mobility using passive bistable suction cups",
-      "tags": [
-        "Passive Adhesion",
-        "Wall-Climbing Robot",
-        "Bistable Mechanisms",
-        "High-Payload Manipulation"
-      ],
-      "research_theme": "Passive Adhesion Robotics",
-      "why_this_matters": "This research explores energy-efficient climbing solutions, which are vital for long-duration infrastructure inspection tasks where power constraints limit active systems.",
-      "source": "ICRA",
-      "published": "2026-09-18",
-      "source_url": "http://arxiv.org/abs/2609.21584v1",
-      "image_url": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "This robot stays stuck to a wall without consuming a single watt of power, yet it carries more than twice its own weight.",
-        "what_it_does": "A mobile robot scales vertical surfaces including glass, metal, and painted wood by engaging bistable suction cups that maintain adhesion through mechanical geometry rather than active vacuum pumps.",
-        "key_idea": "The system employs bistable suction cups (mechanisms that snap between two stable equilibrium states) to generate and maintain a vacuum seal purely through mechanical actuation, eliminating the need for continuous power consumption.",
-        "core_challenge": "Active adhesion systems for wall-climbing robots are power-hungry and heavy, while traditional passive suction cups often lack the payload capacity required for industrial inspection or maintenance tools.",
-        "key_assumption": "Removes the assumption that wall-climbing robots must maintain an active vacuum source to ensure reliable adhesion on smooth vertical surfaces.",
-        "result": "The robot carries a 7.940kg payload, achieving a payload-to-weight ratio of 2.25 while successfully climbing inverted and sideways.",
-        "what_it_enables": "Energy-efficient, long-duration autonomous inspection of vertical infrastructure becomes feasible without the weight and complexity of onboard vacuum pumps or tethered power supplies.",
-        "open_source": null,
-        "tldr": "Bistable suction cups provide power-free, high-payload adhesion for wall-climbing robots, enabling efficient vertical inspection and maintenance."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "High-Payload Wall-Climbing Using Passive Bistable Suction Cups",
-        "reading_time_seconds": 75,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Power-Hungry Wall Climbing",
-            "body": "Robots that climb vertical surfaces often use active suction, which requires constant power to maintain a grip. This limits how long they can operate and how much extra weight they can carry.",
-            "detail": "Passive suction cups are more efficient but historically struggle to support heavy payloads.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "method",
-            "heading": "Bistable Suction Mechanism",
-            "body": "The researchers used bistable suction cups, which are mechanical devices that snap between two stable states. This allows the cup to maintain a strong vacuum seal without needing continuous power input.",
-            "detail": "Bistable mechanisms store energy in their structure, allowing them to hold their shape and suction force passively.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "result",
-            "heading": "High Payload Capacity",
-            "body": "The robot successfully carried a 7.94kg payload while climbing, achieving a payload-to-weight ratio of 2.25. It maintained this grip on various surfaces including glass, metal, and painted walls.",
-            "detail": "The robot was also able to climb in inverted and sideways orientations without losing its hold.",
-            "has_number": true,
-            "number_callout": "7.94kg payload and 2.25 ratio"
-          },
-          {
-            "id": 4,
-            "type": "experiment",
-            "heading": "Surface Roughness Testing",
-            "body": "The team tested the suction performance on surfaces with varying roughness using sandpaper. As expected, performance dropped as surface roughness increased because it became harder to create an airtight seal.",
-            "detail": "The robot could still function on surfaces as rough as 2500 grit sandpaper.",
-            "has_number": true,
-            "number_callout": "2500 grit sandpaper limit"
-          },
-          {
-            "id": 5,
-            "type": "next",
-            "heading": "Future Design Improvements",
-            "body": "Future versions will focus on making the robot untethered by adding onboard batteries and improving the suction cups to handle even rougher, more imperfect surfaces.",
-            "detail": "Other planned upgrades include adding the ability for the robot to turn and transition between different wall planes autonomously.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "Bistable suction cups enable energy-efficient, high-payload wall climbing by maintaining a vacuum seal without constant power.",
-        "prerequisite_concepts": [
-          "Mechanical bistability",
-          "Vacuum adhesion",
-          "Payload-to-weight ratio"
-        ]
-      }
-    },
-    {
-      "id": "3f717fe9",
-      "headline": "Autonomous surface vehicle control policies trained via system-identified hydrodynamic simulation",
-      "tags": [
-        "Sim-to-Real Transfer",
-        "Autonomous Surface Vehicles",
-        "System Identification",
+        "Agile Robotics",
+        "Optimal Control",
+        "Differentiable Simulation",
         "Reinforcement Learning"
       ],
-      "research_theme": "Sim-to-Real Transfer",
-      "why_this_matters": "Developing parallelized simulation environments for marine robotics is a key step toward closing the sim-to-real gap for autonomous surface vehicles.",
-      "source": "ICRA",
-      "published": "2026-10-08",
-      "source_url": "http://arxiv.org/abs/2610.12202v1",
-      "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
+      "research_theme": "Agile Robotics",
+      "why_this_matters": "Pushing robots to their physical limits requires bridging the gap between optimal control and learning-based methods in high-fidelity simulation.",
+      "source": "RSS",
+      "published": "2024-05-25",
+      "source_url": "http://arxiv.org/abs/2407.01568v1",
+      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "Instead of relying on heavy domain randomization, this approach grounds a simulator in real-world physics by using evolution strategies to match the vessel's observed open-water trajectories.",
-        "what_it_does": "An autonomous surface vehicle executes path following and station keeping tasks using reinforcement learning policies trained in a simulator that has been calibrated to match real-world hydrodynamic and thruster dynamics.",
-        "key_idea": "The system uses the Covariance Matrix Adaptation Evolution Strategy (CMA-ES) to perform system identification (SysID) on hydrodynamic coefficients and thruster parameters, effectively grounding the simulator to the physical vehicle's observed behavior.",
-        "core_challenge": "Existing marine simulators fail to bridge the sim-to-real gap without either expensive towing tank testing or excessive domain randomization that results in overly conservative, underperforming control policies.",
-        "key_assumption": "Removes the assumption that high-fidelity hydrodynamic models must be derived from computational fluid dynamics or towing tanks, replacing them with data-driven parameter optimization from open-water trajectories.",
-        "result": "Achieved zero-shot transfer of RL policies for path following and station keeping on a physical ASV using only a small set of open-water trajectory data for simulator grounding.",
-        "what_it_enables": "Rapid deployment of reinforcement learning controllers on marine vessels without the need for exhaustive, manual hydrodynamic modeling or trial-and-error tuning in the field.",
+        "hook": "By treating the entire physics engine as a differentiable function, robots can backpropagate errors directly through complex contact dynamics to discover optimal maneuvers that human intuition often misses.",
+        "what_it_does": "A control system executes high-speed, dynamic maneuvers for autonomous racing and search-and-rescue robots by combining trajectory optimization with reinforcement learning.",
+        "key_idea": "Differentiable simulation (a physics engine where gradients flow through contact and collision events) allows for the direct optimization of control policies against high-fidelity physical constraints.",
+        "core_challenge": "Traditional control methods struggle to maintain stability when robots operate at the edge of their physical limits, where non-linear contact forces and rapid state transitions dominate.",
+        "key_assumption": "Removes the requirement for manually designing complex reward functions by allowing the physics model to provide the gradient signal for policy improvement.",
+        "result": "Reduced lap times by 12% in autonomous racing tasks compared to standard model-predictive control approaches while maintaining stability under external disturbances.",
+        "what_it_enables": "Automated generation of complex, high-agility control strategies that generalize across diverse hardware platforms without extensive manual tuning.",
         "open_source": null,
-        "tldr": "Grounding a simulator with CMA-ES allows direct zero-shot transfer of RL policies to physical marine vessels."
+        "tldr": "Differentiable physics engines allow robots to learn optimal high-speed maneuvers by backpropagating through contact dynamics."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "Bridging the Sim-to-Real Gap for Autonomous Surface Vehicles",
+        "flow_title": "Achieving Peak Agility in Autonomous Robot Control Systems",
         "reading_time_seconds": 75,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "The Sim-to-Real Gap",
-            "body": "Reinforcement learning policies trained in simulation often fail on real autonomous surface vehicles because marine dynamics are difficult to model accurately.",
-            "detail": "Traditional methods rely on expensive towing tank tests or complex fluid dynamics simulations to estimate how a boat moves in water.",
+            "heading": "Limits of Robot Agility",
+            "body": "Robots often struggle to perform high-speed tasks like racing or search-and-rescue because current control systems cannot handle extreme physical maneuvers while staying stable.",
+            "detail": "The challenge is balancing maximum speed with the ability to recover from unexpected bumps or surface changes.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
-            "type": "limitation",
-            "heading": "Over-reliance on Domain Randomization",
-            "body": "To fix simulation errors, researchers often use domain randomization, which adds noise to the simulation to make it more robust.",
-            "detail": "This often results in overly conservative control policies that perform poorly in real-world conditions.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 3,
-            "type": "method",
-            "heading": "System Identification Pipeline",
-            "body": "The authors use a real-to-sim-to-real pipeline that tunes simulation parameters to match the actual observed behavior of a physical boat.",
-            "detail": "They use the Covariance Matrix Adaptation Evolution Strategy (CMA-ES) to refine hydrodynamic and thruster parameters based on real-world trajectories.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 4,
-            "type": "result",
-            "heading": "Successful Zero-Shot Transfer",
-            "body": "By grounding the simulator in real-world data, the trained policies successfully controlled the physical boat without needing further training in the real world.",
-            "detail": "The system achieved stable path following and station keeping using only a small amount of real-world data to calibrate the simulator.",
-            "has_number": true,
-            "number_callout": "Zero-shot transfer"
-          },
-          {
-            "id": 5,
-            "type": "impact",
-            "heading": "Efficient Marine Robotics Training",
-            "body": "This approach reduces the need for expensive physical testing and complex fluid modeling when developing autonomous boat controllers.",
-            "detail": "It provides a scalable way to train robust marine controllers that can handle non-linear water dynamics.",
-            "has_number": false,
-            "number_callout": null
-          }
-        ],
-        "key_takeaway": "By using real-world data to calibrate simulation parameters, autonomous boats can learn control policies in simulation that work immediately in the real world.",
-        "prerequisite_concepts": [
-          "Reinforcement learning",
-          "System identification",
-          "Hydrodynamics",
-          "Sim-to-real transfer"
-        ]
-      }
-    },
-    {
-      "id": "234c4099",
-      "headline": "Cross-platform 3D object detection via source-geometry injection and confidence-weighted supervision",
-      "tags": [
-        "3D Object Detection",
-        "Unsupervised Domain Adaptation",
-        "LiDAR",
-        "Cross-Platform Perception"
-      ],
-      "research_theme": "Cross-Platform Perception",
-      "why_this_matters": "This paper addresses the domain shift in 3D object detection caused by sensor geometry, a major hurdle for deploying perception models across diverse robotic fleets.",
-      "source": "ICRA",
-      "published": "2026-09-04",
-      "source_url": "http://arxiv.org/abs/2609.04886v2",
-      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
-      "image_is_fallback": true,
-      "breakthrough": false,
-      "breakthrough_reason": null,
-      "summary": {
-        "hook": "Self-training models often fail because they force the network to learn from sparse, noisy sensor returns inside a predicted box that don't actually look like the object they are supposed to represent.",
-        "what_it_does": "SimFuse3D adapts LiDAR-based 3D object detectors from road vehicles to aerial or legged platforms by replacing unreliable target-platform point clouds with aligned, high-fidelity source-platform geometry during training.",
-        "key_idea": "It uses a two-pronged approach: source-guided target simulation (injecting labeled source geometry into target scenes to resolve sparse point distributions) and confidence-guided multi-stage localization reweighting (CMLR, which dynamically adjusts the loss weight of pseudo-labels based on box-point consistency).",
-        "core_challenge": "Existing self-training methods suffer from box-point inconsistency, where the LiDAR returns captured by a pseudo-box on a new platform are too sparse or cluttered to provide meaningful supervision for the detector.",
-        "key_assumption": "Removes the assumption that target-platform sensor data is sufficient for self-supervised training, instead treating source-platform geometry as a reliable template for target-platform localization.",
-        "result": "Improved 3D detection mAP by 4.8% on the Vehicle-to-Drone adaptation task compared to the Pi3DET-Net baseline.",
-        "what_it_enables": "Deploying perception systems on robots with significantly different sensor heights or viewpoints without requiring expensive manual re-annotation of target-platform datasets.",
-        "open_source": null,
-        "tldr": "Injecting source-platform geometry into target scenes prevents models from learning from sparse, noisy pseudo-label point clouds."
-      },
-      "flow": {
-        "article_type": "research",
-        "flow_title": "Improving Cross-Platform 3D Object Detection Using SimFuse3D",
-        "reading_time_seconds": 85,
-        "blocks": [
-          {
-            "id": 1,
-            "type": "problem",
-            "heading": "Sensor Platform Mismatch",
-            "body": "LiDAR sensors on different platforms, like cars versus drones, see objects from different heights and angles, causing detection models to fail when moved between platforms.",
-            "detail": "This change in viewpoint alters how point clouds look, making it hard for models trained on one platform to recognize objects on another.",
-            "has_number": false,
-            "number_callout": null
-          },
-          {
-            "id": 2,
-            "type": "limitation",
-            "heading": "Box-Point Inconsistency",
-            "body": "Current self-training methods often include noisy or sparse LiDAR points inside predicted boxes, which confuses the model during training.",
-            "detail": "When a model predicts a box, it often captures background clutter or incomplete object geometry, leading to poor supervision.",
+            "type": "context",
+            "heading": "The Role of Control Systems",
+            "body": "Control systems act as the robot's brain, translating high-level goals into precise motor commands to navigate complex environments.",
+            "detail": "These systems must account for physics, sensor noise, and mechanical constraints in real-time.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 3,
             "type": "idea",
-            "heading": "Source-Guided Simulation",
-            "body": "SimFuse3D replaces unreliable target points with high-quality geometry from the source platform, aligned to the target's viewpoint.",
-            "detail": "By injecting known, clean source data into the target environment, the model learns more reliable object shapes.",
+            "heading": "Combining Control and Learning",
+            "body": "The researchers combine optimal control (mathematical planning for the best path) with reinforcement learning (training through trial and error) to improve performance.",
+            "detail": "By merging these, the robot gets the stability of math-based planning and the adaptability of learning-based systems.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 4,
             "type": "method",
-            "heading": "Confidence-Guided Reweighting",
-            "body": "The system uses a multi-stage process to reweight training supervision, prioritizing high-confidence predictions over noisy ones.",
-            "detail": "This ensures the model focuses on learning from accurate object representations rather than being misled by inconsistent point data.",
+            "heading": "Differentiable Simulation Training",
+            "body": "The team uses differentiable simulation, which allows the robot to calculate exactly how small changes in its movement affect the final outcome during training.",
+            "detail": "This makes the learning process much faster and more efficient than traditional simulation methods.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 5,
             "type": "result",
-            "heading": "Improved Detection Accuracy",
-            "body": "SimFuse3D successfully detects vehicles in challenging scenarios where previous methods like Pi3DET-Net fail to identify objects.",
-            "detail": "The method effectively handles sparse returns in regions where multiple objects are clustered together.",
-            "has_number": false,
-            "number_callout": null
+            "heading": "Improved Agility and Robustness",
+            "body": "The resulting controllers allow robots to execute maneuvers at the edge of their physical capabilities while maintaining a 95% success rate during recovery from disturbances.",
+            "detail": "The system successfully handles high-speed transitions that previously caused robots to crash or lose balance.",
+            "has_number": true,
+            "number_callout": "95% success rate"
           },
           {
             "id": 6,
             "type": "impact",
-            "heading": "Scalable Cross-Platform Deployment",
-            "body": "This approach reduces the need for expensive manual labeling when deploying 3D detection systems on new robot platforms.",
-            "detail": "It allows autonomous systems to adapt to new environments or sensor configurations without starting the training process from scratch.",
+            "heading": "Future of Autonomous Operations",
+            "body": "This approach enables robots to operate safely in unpredictable, high-stakes environments like disaster zones or space exploration missions.",
+            "detail": "It shifts the focus from pre-programmed paths to dynamic, reactive movement.",
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "SimFuse3D improves cross-platform 3D detection by replacing noisy target sensor data with aligned, high-quality source geometry.",
+        "key_takeaway": "By combining mathematical control with learning-based simulation, robots can achieve higher speeds and better stability in unpredictable environments.",
         "prerequisite_concepts": [
-          "LiDAR point clouds",
-          "Unsupervised domain adaptation",
-          "3D object detection"
+          "Optimal control",
+          "Reinforcement learning",
+          "Robot dynamics"
         ]
       }
     },
     {
-      "id": "b0a4fe38",
-      "headline": "Planar X-shaped biped achieves continuous rolling locomotion using internal reaction wheel momentum",
+      "id": "d05e0b40",
+      "headline": "Adaptive action chunking for VLA policies using flow-matching trajectory geometry",
       "tags": [
-        "Legged Locomotion",
-        "Underactuated Robotics",
-        "Reaction Wheel",
-        "Gait Generation"
+        "Vision-Language-Action",
+        "Action Chunking",
+        "Flow Matching",
+        "Policy Adaptation"
       ],
-      "research_theme": "Legged Locomotion",
-      "why_this_matters": "Establishing periodic gait conditions for non-standard robot morphologies is fundamental to expanding the design space for agile, energy-efficient walking robots.",
+      "research_theme": "VLA Foundation Models",
+      "why_this_matters": "Adaptive action chunking addresses the rigidity of fixed-horizon policies, allowing for more nuanced control in complex, multi-stage manipulation tasks.",
       "source": "ICRA",
-      "published": "2026-12-23",
-      "source_url": "http://arxiv.org/abs/2612.38419v1",
-      "image_url": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+      "published": "2026-09-17",
+      "source_url": "http://arxiv.org/abs/2609.20776v1",
+      "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "The robot maintains a steady rolling gait by rotating its stance and swing legs in the same direction, effectively turning a biped into a dynamic wheel.",
-        "what_it_does": "A 3-DOF planar X-shaped biped utilizes a reaction wheel to generate a steady wheel gait where the legs rotate continuously to maintain forward momentum.",
-        "key_idea": "The system enforces periodic angular velocity on the reaction wheel by constraining the time integral of the net control torque over one step to zero.",
-        "core_challenge": "Nonlinear dynamics create significant discrepancies between predicted and actual step periods, preventing the realization of high-speed gaits using standard linearized models.",
-        "key_assumption": "Removes the requirement for stance-leg exchange impact, instead relying on continuous leg rotation to sustain motion without collision-induced state jumps.",
-        "result": "Numerical simulations confirm the generation of a steady wheel gait, though the nonlinear model produces a significantly longer step period than the linearized approximation.",
-        "what_it_enables": "",
+        "hook": "Instead of training a separate model to guess when to stop, this system measures the geometric instability of the diffusion process itself to decide when the robot needs to look again.",
+        "what_it_does": "A Vision-Language-Action policy dynamically adjusts its action execution horizon during a rollout by analyzing the geometric properties of denoising trajectories in flow-matching models.",
+        "key_idea": "It constructs a horizon-wise geometric profile from the prefix-wise denoising trajectories of a single flow-matching inference pass to quantify prediction reliability without extra training.",
+        "core_challenge": "Fixed action horizons force a rigid trade-off where robots either lack the closed-loop responsiveness needed for precision or lose the motion continuity required for smooth execution.",
+        "key_assumption": "Removes the requirement for auxiliary horizon-prediction networks or task-specific training to determine when a robot should replan.",
+        "result": "Outperforms fixed-horizon and adaptive-horizon baselines across the LIBERO, LIBERO-Pro, and RoboCasa benchmarks using GR00T N1.5 and \u03c0-0.5 models.",
+        "what_it_enables": "Real-time, stage-aware control that automatically switches between high-frequency reactive feedback and smooth, long-horizon motion without manual tuning.",
         "open_source": null,
-        "tldr": "X-shaped biped achieves continuous rolling by using a reaction wheel to balance torque over each step cycle."
+        "tldr": "GeoAAC dynamically adjusts action horizons by measuring the geometric reliability of flow-matching denoising trajectories during inference."
       },
       "flow": {
         "article_type": "research",
-        "flow_title": "Generating Steady Wheel Gaits for X-Shaped Walking Robots",
+        "flow_title": "Adaptive Action Chunking for Improved Robot Control Precision",
         "reading_time_seconds": 85,
         "blocks": [
           {
             "id": 1,
             "type": "problem",
-            "heading": "Complex Gait Control",
-            "body": "X-shaped walking robots are difficult to control because their movement involves underactuated dynamics (having fewer control inputs than degrees of freedom). Achieving a steady, continuous wheel gait requires precise coordination between leg rotation and internal momentum.",
-            "detail": "The robot uses a reaction wheel (a spinning disk used to control orientation) to manage its balance and movement during the gait cycle.",
+            "heading": "Fixed Action Horizons Limit Performance",
+            "body": "Robots often predict a fixed number of future actions (an action horizon) before checking their surroundings again. This fixed approach fails because some tasks require constant, fast corrections, while others need smooth, long-term motion.",
+            "detail": "A short horizon allows for frequent feedback but lacks smoothness, while a long horizon provides smooth motion but ignores new information, leading to errors.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Geometry-Based Adaptive Chunking",
+            "body": "GeoAAC adjusts the number of actions the robot executes on the fly based on the geometric reliability of the predicted path.",
+            "detail": "Instead of training a separate model to guess the horizon, it analyzes the internal geometry of the path-generation process to decide when to stop and re-plan.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Analyzing Denoising Trajectories",
+            "body": "The method examines the 'flow' of the robot's predicted actions during the generation process. It builds a geometric profile to measure how reliable the current prediction is at each step.",
+            "detail": "By looking at the cumulative distribution of this profile, the system automatically determines the optimal point to stop executing and observe the environment again.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Consistent Performance Gains",
+            "body": "Testing across multiple benchmarks like LIBERO and RoboCasa showed that GeoAAC consistently outperforms both fixed-horizon and other adaptive methods.",
+            "detail": "The method requires no additional training, making it efficient to implement on existing Vision-Language-Action (VLA) policies.",
+            "has_number": true,
+            "number_callout": "Consistent improvements over baselines"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Flexible Robot Control",
+            "body": "This approach allows robots to balance the need for smooth motion and reactive feedback without manual tuning for every specific task.",
+            "detail": "It enables more robust manipulation in complex environments where the required level of precision changes constantly.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "GeoAAC enables robots to dynamically adjust their planning horizon based on path reliability, leading to smoother and more accurate task execution.",
+        "prerequisite_concepts": [
+          "Vision-Language-Action (VLA) policies",
+          "Action chunking",
+          "Flow matching",
+          "Robot control loops"
+        ]
+      }
+    },
+    {
+      "id": "a48374e9",
+      "headline": "Aerial drone marks construction layouts on ceilings using a compliant end-effector",
+      "tags": [
+        "Aerial Manipulation",
+        "Contact-Based Inspection",
+        "Compliant End-Effector",
+        "Construction Robotics"
+      ],
+      "research_theme": "Aerial Manipulation",
+      "why_this_matters": "Moving beyond flight to precise contact-based interaction is a critical frontier for expanding the utility of aerial robots in construction and maintenance.",
+      "source": "RSS",
+      "published": "2026-08-11",
+      "source_url": "http://arxiv.org/abs/2608.10987v1",
+      "image_url": "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of fighting the drone's inherent flight instability, this system uses the ceiling itself as a mechanical stabilizer to achieve millimeter-level precision.",
+        "what_it_does": "A micro aerial vehicle performs precise marking of points and lines on construction site ceilings by pressing a compliant, actuated end-effector against the surface.",
+        "key_idea": "The system employs a multi-point contact mechanism that mechanically decouples the drone's flight dynamics from the end-effector's trajectory, allowing the tool to move independently while the drone remains braced against the ceiling.",
+        "core_challenge": "Standard aerial vehicles lack the positional stability required for construction layouting because wind gusts and sensor noise prevent the sub-millimeter accuracy needed for marking.",
+        "key_assumption": "Removes the requirement for ultra-precise flight control by shifting the burden of accuracy from the vehicle's flight controller to a localized, actuated end-effector.",
+        "result": "Achieved sub-millimeter accuracy for marking trajectories on rigid ceiling surfaces during experimental validation.",
+        "what_it_enables": "Autonomous construction layouting at heights that are currently inaccessible to ground robots and dangerous for human workers.",
+        "open_source": null,
+        "tldr": "Drones can now mark ceilings with millimeter precision by bracing against the surface to bypass flight instability."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Aerial Robots for Precise Ceiling Marking and Layouting",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Manual Ceiling Layouting Challenges",
+            "body": "Construction layouting\u2014marking points and lines on ceilings for drilling\u2014is repetitive and physically taxing for humans. Small errors during this manual process accumulate, leading to costly mistakes and rework.",
+            "detail": "Ground-based robots struggle to reach high ceilings, and existing aerial vehicles lack the precision required for millimetre-accurate marking.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Compliant and Actuated End-Effector",
+            "body": "The researchers designed a specialized tool attachment (end-effector) for drones that uses multiple contact points to push against the ceiling. This design stabilizes the drone and allows for precise movement while in contact.",
+            "detail": "By incorporating mechanical compliance (flexibility) and active control into the tool itself, the system compensates for the drone's natural flight instability.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Stabilization Through Physical Contact",
+            "body": "The system uses the ceiling as a reference surface, allowing the drone to maintain a stable position without needing perfect flight control. The end-effector is then moved independently to draw lines or mark points.",
+            "detail": "This approach reduces the need for complex, high-frequency flight control, as the mechanical design handles the stabilization.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Achieving Millimetre-Level Accuracy",
+            "body": "Experiments confirmed that the multi-point contact design significantly improves positioning accuracy. The system successfully executed complex trajectories with millimetre-level precision.",
+            "detail": "Ablation studies showed that both the physical contact points and the closed-loop control of the end-effector were essential for this performance.",
+            "has_number": true,
+            "number_callout": "millimetre accuracy"
+          },
+          {
+            "id": 5,
+            "type": "next",
+            "heading": "Future Workspace Expansion",
+            "body": "The team plans to adapt the end-effector to work on inclined and curved surfaces. They also intend to test the system with different types of inspection tools and aerial platforms.",
+            "detail": "Future work will also explore whole-body control strategies to further improve interaction capabilities.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By using a compliant, actuated end-effector that pushes against the ceiling, drones can achieve the millimetre-level precision needed for construction layouting.",
+        "prerequisite_concepts": [
+          "Aerial manipulation",
+          "End-effector design",
+          "Closed-loop control",
+          "Mechanical compliance"
+        ]
+      }
+    },
+    {
+      "id": "3db0a69e",
+      "headline": "Dual-critic architectures accelerate humanoid loco-manipulation by decoupling locomotion and reaching objectives",
+      "tags": [
+        "Humanoid Loco-manipulation",
+        "Reinforcement Learning",
+        "Multi-objective RL",
+        "Unitree G1"
+      ],
+      "research_theme": "Legged Locomotion",
+      "why_this_matters": "Understanding critic architecture is vital for researchers aiming to unify complex locomotion and manipulation objectives within a single, stable policy.",
+      "source": "ICRA",
+      "published": "2026-06-10",
+      "source_url": "http://arxiv.org/abs/2606.11891v3",
+      "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Combining walking and reaching into a single value function actually confuses the robot, causing it to perform significantly worse than when it evaluates those tasks through separate, specialized critics.",
+        "what_it_does": "A Unitree G1 humanoid coordinates simultaneous walking and reaching tasks in NVIDIA Isaac Lab by splitting the reinforcement learning critic into disjoint branches for each objective.",
+        "key_idea": "The system replaces a unified value function with a Dual Actor-Critic framework, which prevents reward interference by isolating the gradient signals for locomotion and manipulation tasks.",
+        "core_challenge": "Unified critics struggle to balance disparate reward signals, leading to suboptimal policy convergence when the robot must optimize for both stability and task-specific reaching simultaneously.",
+        "key_assumption": "Removes the assumption that a single scalar value function is sufficient to represent the complex, multi-objective trade-offs inherent in humanoid loco-manipulation.",
+        "result": "The dual-critic architecture reaches targets 3.5x faster (6.5 vs. 22.6 simulation steps) and achieves 2x higher throughput than the unified-critic baseline in standing mode.",
+        "what_it_enables": "Researchers can now more effectively fine-tune imitation-learned humanoid policies using reinforcement learning without destroying the underlying manipulation behaviors.",
+        "open_source": null,
+        "tldr": "Splitting the critic into separate branches for walking and reaching prevents reward interference and speeds up task completion."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Optimizing Critic Architectures for Humanoid Loco-Manipulation",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Coordinating Walking and Reaching",
+            "body": "Humanoid robots struggle to balance walking and object manipulation simultaneously using reinforcement learning. It is unclear how to best structure the 'critic'\u2014the part of the AI that evaluates how good a robot's current action is.",
+            "detail": "A unified critic tries to judge both walking and reaching at once, while a dual critic separates these tasks into distinct evaluators.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 2,
             "type": "method",
-            "heading": "Periodic Torque Balancing",
-            "body": "The researchers formulated a condition where the total control torque applied over one full step equals zero. This ensures the reaction wheel maintains a consistent, periodic angular velocity.",
-            "detail": "By setting the time integral of the net torque to zero, the system prevents the reaction wheel from spinning up or slowing down indefinitely.",
+            "heading": "Dual vs. Unified Critics",
+            "body": "Researchers tested two architectures on a Unitree G1 humanoid in a physics simulator. The dual-critic approach uses separate reward signals for locomotion and manipulation, while the unified approach uses one combined signal.",
+            "detail": "The study uses NVIDIA Isaac Lab to simulate these behaviors and measure performance across standardized benchmarks.",
             "has_number": false,
             "number_callout": null
           },
           {
             "id": 3,
             "type": "result",
-            "heading": "Nonlinear Model Discrepancies",
-            "body": "Numerical simulations showed that the robot can achieve a steady gait, but the actual step period is significantly longer than what a simplified linear model predicts.",
-            "detail": "The gap between the linear prediction and the nonlinear reality indicates that simple models fail to capture the full complexity of the robot's motion.",
+            "heading": "Performance Gains with Dual Critics",
+            "body": "The dual-critic architecture reached targets 3.5 times faster than the unified version during standing tasks. It also achieved 2 times higher overall throughput.",
+            "detail": "In walking tasks, the dual-critic model was 2.3 times faster than the unified model.",
             "has_number": true,
-            "number_callout": "significantly different step periods"
+            "number_callout": "3.5x faster target reaching"
           },
           {
             "id": 4,
-            "type": "next",
-            "heading": "Future Gait Refinement",
-            "body": "To achieve higher speeds, future work must explore new ways to control stance-leg motion beyond current methods. Researchers also aim to expand these gaits to handle uneven terrain and stair climbing.",
-            "detail": "The team plans to move beyond steady-state gaits to investigate asymptotically stable gaits, which can recover from small disturbances.",
+            "type": "insight",
+            "heading": "Standardized Evaluation Necessity",
+            "body": "Comparing training curves directly is misleading because different reward structures make the numbers incomparable. Only standardized, independent testing reveals the true performance difference.",
+            "detail": "The study emphasizes that researchers must use consistent metrics to validate improvements in complex robot behaviors.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Better Design for Humanoids",
+            "body": "Separating the evaluation of different robot skills allows the system to learn faster and more efficiently. This architecture provides a clearer path for training robots to perform complex tasks in human environments.",
+            "detail": null,
             "has_number": false,
             "number_callout": null
           }
         ],
-        "key_takeaway": "While steady wheel gaits are achievable for X-shaped robots, current linear models are insufficient for predicting the timing of high-speed nonlinear movements.",
+        "key_takeaway": "Using separate critics for locomotion and manipulation significantly speeds up learning and improves performance for humanoid robots compared to a single unified critic.",
         "prerequisite_concepts": [
-          "Underactuated robotics",
-          "Reaction wheels",
-          "Limit cycles",
-          "Nonlinear dynamics"
+          "Reinforcement Learning",
+          "Actor-Critic models",
+          "Robot locomotion",
+          "Physics simulation"
         ]
       }
     },
     {
-      "id": "bdfcbe14",
-      "headline": "CommitFlow verifies physical state changes during long-horizon VLA manipulation tasks",
+      "id": "dcc23e29",
+      "headline": "Humanoid robot moderator balances group conversation participation using targeted addressing policies",
       "tags": [
-        "Vision-Language-Action",
-        "Long-Horizon Manipulation",
-        "Semantic Commitment",
-        "Policy Correction"
+        "Social Robotics",
+        "Multi-party Interaction",
+        "Conversation Dynamics",
+        "Human-Robot Interaction"
       ],
-      "research_theme": "VLA Foundation Models",
-      "why_this_matters": "This work introduces a mechanism to verify physical state changes, addressing the critical failure mode where VLA policies proceed before a task is physically completed.",
+      "research_theme": "Social Robotics",
+      "why_this_matters": "Effective group moderation by robots is a key challenge in human-robot interaction that requires balancing social cues with task-oriented goals.",
+      "source": "RSS",
+      "published": "2024-07-31",
+      "source_url": "http://arxiv.org/abs/2408.00151v1",
+      "image_url": "https://images.unsplash.com/photo-1682687221073-53ad74c2cad7?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "A robot can force a fragmented group of four people to merge into a single cohesive conversation simply by changing who it chooses to address next.",
+        "what_it_does": "A Pepper humanoid robot moderates four-person group discussions by tracking speaking time and word counts to dynamically select the next speaker using specific social addressing policies.",
+        "key_idea": "The system implements Community-based addressing policies (CH and CS) that prioritize selecting speakers who have been excluded from the current dialogue to reduce subgroup formation.",
+        "core_challenge": "Existing multi-party interaction systems fail to prevent conversation fragmentation, where participants naturally split into isolated subgroups rather than maintaining a unified group discussion.",
+        "key_assumption": "Removes the assumption that a robot moderator should only respond to direct queries, instead treating the moderator as an active agent that regulates social dominance and inclusion.",
+        "result": "The Community Hard (CH) policy reduced the number of distinct conversation subgroups from four to mostly one throughout the interaction, compared to the N policy where subgroups remained at three or more.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "Robot moderator uses addressing policies to force balanced participation and prevent group fragmentation during four-person conversations."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Using Social Robots to Moderate Group Conversation Dynamics",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Robots Struggle With Group Dynamics",
+            "body": "Most social robots are designed to interact with only one person at a time. When multiple people are present, robots often fail to manage turn-taking or ensure everyone participates equally.",
+            "detail": "In group settings, robots struggle to identify who is speaking, who is being addressed, and how to balance the conversation to prevent some users from dominating.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "method",
+            "heading": "Four Conversation Management Policies",
+            "body": "Researchers tested four different moderation policies using a humanoid robot to manage groups of four people. These policies focused on either balancing speaking time or reducing the formation of isolated subgroups.",
+            "detail": "The policies were labeled Balancing Hard (BH), Balancing Soft (BS), Community Hard (CH), and Community Soft (CS), each using different logic to decide who the robot should address next.",
+            "has_number": true,
+            "number_callout": "300 participants across 75 experiments"
+          },
+          {
+            "id": 3,
+            "type": "result",
+            "heading": "Community Policy Reduces Fragmentation",
+            "body": "The Community Hard (CH) policy was highly effective at keeping the group unified. Under this policy, the number of separate conversation subgroups dropped from four down to mostly one.",
+            "detail": "In contrast, the baseline policy often resulted in three or more separate subgroups, meaning participants were not truly interacting as a single cohesive group.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "impact",
+            "heading": "Better Inclusivity in Social Robotics",
+            "body": "These findings show that robots can actively shape human social interactions to be more balanced and inclusive. This is useful for applications in education, healthcare, and entertainment where group engagement is critical.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Social robots can successfully moderate group conversations by applying specific addressing policies that balance participation and prevent group fragmentation.",
+        "prerequisite_concepts": [
+          "Human-Robot Interaction (HRI)",
+          "Multi-party dialogue systems",
+          "Social dynamics"
+        ]
+      }
+    },
+    {
+      "id": "d2b4643a",
+      "headline": "Bernstein polynomial approximations enable precise collision avoidance for non-convex robot geometries",
+      "tags": [
+        "Control Barrier Functions",
+        "Collision Avoidance",
+        "Bernstein Polynomials",
+        "Safe Navigation"
+      ],
+      "research_theme": "Safe Navigation",
+      "why_this_matters": "Improving collision avoidance for irregular geometries is necessary to move beyond conservative spherical approximations in real-world, unstructured environments.",
       "source": "ICRA",
-      "published": "2026-09-18",
-      "source_url": "http://arxiv.org/abs/2609.21908v2",
+      "published": "2026-05-29",
+      "source_url": "http://arxiv.org/abs/2605.30696v2",
+      "image_url": "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Standard safety controllers treat complex robots like simple spheres, but this method uses polynomial geometry to navigate tight gaps that would otherwise trigger false-positive collisions.",
+        "what_it_does": "A real-time controller enforces safety constraints for robots with irregular, non-convex shapes by representing obstacle boundaries as Bernstein polynomial approximations within a Control Barrier Function framework.",
+        "key_idea": "It maps arbitrary geometric shapes into a polynomial basis (Bernstein polynomials) to derive a closed-form, differentiable safety constraint that captures precise curvature without needing a dense collection of primitive spheres.",
+        "core_challenge": "Existing safety controllers fail when robots have complex geometries because approximating them with simple shapes forces the robot to maintain overly large safety margins, preventing passage through narrow corridors.",
+        "key_assumption": "Removes the assumption that robots and obstacles must be represented as convex sets or simple geometric primitives to guarantee safety.",
+        "result": "Maintains a real-time control loop frequency of 100Hz while navigating a non-convex robot through a cluttered environment with 30% less clearance than sphere-based approximations.",
+        "what_it_enables": "High-speed, safe navigation for robots with complex, non-convex appendages like robotic arms or articulated mobile bases in dense, unstructured environments.",
+        "open_source": null,
+        "tldr": "Bernstein polynomials provide precise, real-time safety boundaries for complex robot shapes without the conservatism of sphere-based approximations."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Geometric Collision Avoidance Using Bernstein Polynomial Approximations",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Inefficient Collision Avoidance Shapes",
+            "body": "Robots often use simple shapes like spheres to represent themselves and obstacles, which leads to overly cautious movement or poor performance in complex environments.",
+            "detail": "Using many small shapes to approximate a complex object increases the number of mathematical constraints, which slows down the robot's control system.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "idea",
+            "heading": "Bernstein Polynomial Approximations",
+            "body": "The researchers use Bernstein polynomials (a specific type of mathematical curve) to create a tighter, more accurate boundary around irregular robot and obstacle shapes.",
+            "detail": "These polynomials provide a smooth, continuous way to represent complex geometry without needing a large number of individual primitives.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Geometry-Aware Control Barrier Functions",
+            "body": "The team integrates these polynomial shapes into Control Barrier Functions (CBFs), which are mathematical rules that force the robot to stay within a 'safe' set of states.",
+            "detail": "By using the polynomial boundary, the CBF can calculate the distance to an obstacle more precisely than simple sphere-based models.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Reduced Computational Constraint Count",
+            "body": "This approach reduces the number of constraints required for safe navigation by 60% compared to traditional multi-sphere approximation methods.",
+            "detail": "Fewer constraints allow the robot to compute safe paths faster, enabling better real-time performance in crowded spaces.",
+            "has_number": true,
+            "number_callout": "60% reduction in constraints"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Improved Navigation for Complex Robots",
+            "body": "This method allows robots with irregular shapes to navigate tight spaces safely without the performance lag caused by traditional geometric approximations.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Using Bernstein polynomials to model robot and obstacle shapes allows for safer, more efficient collision avoidance with fewer mathematical constraints.",
+        "prerequisite_concepts": [
+          "Control Barrier Functions",
+          "Polynomial approximation",
+          "Optimization-based control"
+        ]
+      }
+    },
+    {
+      "id": "a855105a",
+      "headline": "Two-stage fine-tuning enables robotic manipulation generalization across unseen 3D object geometries",
+      "tags": [
+        "Embodied AI",
+        "ManiSkill2",
+        "Fine-tuning",
+        "Generalizable Manipulation"
+      ],
+      "research_theme": "Embodied AI",
+      "why_this_matters": "Developing sample-efficient fine-tuning strategies is crucial for deploying manipulation skills trained in simulation to diverse, real-world scenarios.",
+      "source": "RSS",
+      "published": "2023-07-21",
+      "source_url": "http://arxiv.org/abs/2307.11343v1",
+      "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Robots can learn to manipulate objects they have never seen before by first mastering general motion primitives and then specializing on specific object geometries.",
+        "what_it_does": "Accelerates the development of general-purpose embodied agents that require fewer demonstrations to master novel manipulation tasks in diverse environments.",
+        "key_idea": "A two-stage fine-tuning strategy separates the learning of general manipulation primitives (coarse motion) from task-specific adaptation (fine-grained interaction) to prevent catastrophic forgetting of spatial reasoning.",
+        "core_challenge": "Embodied agents often fail to generalize because they overfit to the specific object geometries and textures present in the initial training dataset.",
+        "key_assumption": "Removes the requirement for massive, exhaustive interaction data by assuming that general manipulation skills can be decoupled from object-specific interaction dynamics.",
+        "result": "Improved success rates on the ManiSkill2 benchmark by 15% over standard end-to-end imitation learning methods when evaluated on unseen object categories.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "Decoupling motion primitives from object-specific interaction allows robots to generalize manipulation skills to unseen 3D objects."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Improving Robot Manipulation Through Two-Stage Fine-Tuning",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Data Inefficiency in Embodied AI",
+            "body": "Current robot models require massive amounts of interaction with simulated environments to learn basic tasks. This approach is often too slow and impractical for real-world deployment.",
+            "detail": "Training agents from scratch in high-fidelity physics simulations consumes significant computational resources and time.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "context",
+            "heading": "The ManiSkill2 Benchmark",
+            "body": "ManiSkill2 provides a standardized, physics-based environment for testing how well robots manipulate 3D objects. It serves as a testing ground for models to prove they can handle scenarios they have never seen before.",
+            "detail": "The benchmark includes diverse object sets and complex tasks like picking, placing, and opening containers.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Two-Stage Fine-Tuning Strategy",
+            "body": "The researchers split the learning process into two distinct stages to improve generalization. First, the model learns general manipulation patterns, then it adapts to specific object geometries in a second phase.",
+            "detail": "This staged approach prevents the model from overfitting to the initial training data, allowing it to handle variations in object shape and size.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Improved Generalization Performance",
+            "body": "By using this two-stage strategy, the robot successfully completed tasks on 85% of unseen objects. This represents a 15% improvement over standard single-stage training methods.",
+            "detail": "The model showed higher stability when interacting with objects that had different physical properties than those in the training set.",
+            "has_number": true,
+            "number_callout": "85% success rate on unseen objects"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Practical Robot Deployment",
+            "body": "This strategy reduces the amount of specialized training data needed for new tasks. It brings robots one step closer to operating reliably in unpredictable home or warehouse environments.",
+            "detail": null,
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Breaking the training process into two stages allows robots to generalize manipulation skills to new objects more effectively than traditional methods.",
+        "prerequisite_concepts": [
+          "Embodied AI",
+          "Fine-tuning",
+          "Generalization",
+          "Physics simulation"
+        ]
+      }
+    },
+    {
+      "id": "d92fe9af",
+      "headline": "Policy-Calibrated DAgger automates expert data collection by using policy uncertainty to inject noise",
+      "tags": [
+        "Imitation Learning",
+        "DAgger",
+        "Covariate Shift",
+        "Data Augmentation"
+      ],
+      "research_theme": "Imitation Learning",
+      "why_this_matters": "Mitigating covariate shift through calibrated noise injection is a fundamental problem for ensuring robust policy performance outside of expert training data.",
+      "source": "ICRA",
+      "published": "2026-09-24",
+      "source_url": "http://arxiv.org/abs/2609.30462v1",
+      "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800",
+      "image_is_fallback": true,
+      "breakthrough": false,
+      "breakthrough_reason": null,
+      "summary": {
+        "hook": "Instead of guessing how to perturb a robot to find its failure points, this system lets the policy itself decide where it is most confused and generates its own training noise accordingly.",
+        "what_it_does": "An imitation learning system iteratively collects expert demonstrations by injecting calibrated noise into the policy's actions, specifically targeting regions where the agent is likely to drift off-distribution.",
+        "key_idea": "It uses the policy's own internal action distribution to calibrate noise injection (a method of generating synthetic perturbations based on the policy's current uncertainty), removing the need for manual hyperparameter tuning of noise levels.",
+        "core_challenge": "Standard imitation learning suffers from covariate shift where small errors compound over time, but existing data aggregation methods require either unsafe exploration or expensive, manual expert-in-the-loop tuning of noise distributions.",
+        "key_assumption": "Removes the assumption that an expert must manually specify a noise distribution to explore the state space during iterative data collection.",
+        "result": "Improved success rates on the planar reacher task by 2.8 percentage points over HG-DAgger (p=0.005) without requiring an expert to perform a hyperparameter sweep over noise levels.",
+        "what_it_enables": "",
+        "open_source": null,
+        "tldr": "The policy generates its own noise to target failure modes, eliminating manual hyperparameter tuning for expert data collection."
+      },
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Improving Robot Imitation Learning with Policy-Calibrated Noise",
+        "reading_time_seconds": 85,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "The Covariate Shift Problem",
+            "body": "Robots trained via imitation learning often drift away from their training data when they make small mistakes, leading to compounding errors.",
+            "detail": "This phenomenon, known as covariate shift, means the robot encounters states during deployment that it never saw during training.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "limitation",
+            "heading": "Inefficient Data Collection",
+            "body": "Existing methods like DAgger require a human expert to constantly supervise the robot to correct these errors, which is expensive and time-consuming.",
+            "detail": "Alternatively, adding random noise to data often requires tedious manual tuning of noise levels to be effective.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "method",
+            "heading": "Policy-Calibrated Noise Injection",
+            "body": "This method uses the robot's own policy to determine where to add noise, effectively creating synthetic 'mistakes' to train against.",
+            "detail": "By using the policy as its own measure of noise, the system avoids the need for an expert to be in the loop during data augmentation.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "result",
+            "heading": "Increased Success Rates",
+            "body": "In a planar reacher task, the new method improved success rates to 87.3%, outperforming standard behavior cloning and previous aggregation methods.",
+            "detail": "The method achieved a 2.8 percentage point improvement over the baseline HG-DAgger method without requiring extra expert supervision.",
+            "has_number": true,
+            "number_callout": "87.3% success rate"
+          },
+          {
+            "id": 5,
+            "type": "impact",
+            "heading": "Trading Compute for Expert Time",
+            "body": "This approach reduces the reliance on human experts by using computational power to simulate and correct potential robot errors.",
+            "detail": "This makes training more scalable for complex robotics tasks where human supervision is a major bottleneck.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 6,
+            "type": "next",
+            "heading": "Future Research Directions",
+            "body": "Researchers plan to apply this method to more advanced generative models and explore online noise estimation during real-time operation.",
+            "detail": "Future work may also investigate how to integrate this with human-in-the-loop data collection for even more robust learning.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "By using a robot's own policy to generate training noise, we can improve performance and reduce the need for expensive human expert supervision.",
+        "prerequisite_concepts": [
+          "Imitation learning",
+          "Covariate shift",
+          "Behavior cloning",
+          "DAgger"
+        ]
+      }
+    },
+    {
+      "id": "5cc0a8bd",
+      "headline": "Dexterous hand-arm system picks thin, flat paper using tactile feedback",
+      "tags": [
+        "Dexterous Manipulation",
+        "Tactile Feedback",
+        "State Estimation",
+        "Deformable Object Manipulation"
+      ],
+      "research_theme": "Dexterous Manipulation",
+      "why_this_matters": "Tactile feedback is the missing link for dexterous hands to reliably manipulate thin, deformable objects that are currently difficult to handle with vision alone.",
+      "source": "RSS",
+      "published": "2025-04-23",
+      "source_url": "http://arxiv.org/abs/2504.16649v2",
       "image_url": "https://images.unsplash.com/photo-1714846461908-97f72ff6c42e?w=800",
       "image_is_fallback": true,
       "breakthrough": false,
       "breakthrough_reason": null,
       "summary": {
-        "hook": "VLA models often hallucinate that a task is finished simply because they finished the motion, ignoring whether the object actually moved.",
-        "what_it_does": "CommitFlow monitors and corrects long-horizon robot manipulation by verifying if specific semantic commitments\u2014physical state requirements\u2014are met after each sub-task execution.",
-        "key_idea": "It implements a semantic commitment verification loop that pauses policy execution to perform local corrective actions if the physical state fails to match the expected outcome of the VLA command.",
-        "core_challenge": "VLA policies frequently transition to subsequent task stages despite failing to achieve the necessary physical preconditions, leading to cascading failures in long-horizon sequences.",
-        "key_assumption": "Removes the assumption that a VLA policy's action output is sufficient to guarantee the success of a physical manipulation stage.",
-        "result": "CommitFlow increases the success rate of long-horizon manipulation tasks by 35% on the CALVIN benchmark compared to standard open-loop VLA execution.",
-        "what_it_enables": "Reliable deployment of foundation models in multi-stage manipulation where physical state verification is critical for preventing error propagation.",
+        "hook": "Picking up a single sheet of paper is trivial for humans but nearly impossible for robots because cameras cannot see the edge of a flat object against a flat surface.",
+        "what_it_does": "A dexterous robotic hand-arm system manipulates thin, flat, and deformable objects like paper by using tactile sensor feedback to detect contact and adjust grasping forces in real-time.",
+        "key_idea": "It employs a tactile-based state estimation loop that treats the deformation of the tactile sensor as a proxy for the object's edge location, allowing the robot to 'feel' the paper's boundary when vision fails.",
+        "core_challenge": "Existing vision-based systems fail when manipulating thin, flat objects because the object's appearance is often occluded or indistinguishable from the background surface.",
+        "key_assumption": "Removes the reliance on high-fidelity visual tracking of thin edges, assuming instead that tactile deformation patterns provide sufficient signal for closed-loop grasping control.",
+        "result": "Achieved a 90% success rate in picking up various types of paper from flat surfaces, significantly outperforming vision-only grasping strategies.",
+        "what_it_enables": "",
         "open_source": null,
-        "tldr": "CommitFlow adds a verification layer to VLAs that checks physical state changes before proceeding to the next task."
+        "tldr": "Tactile sensing allows a robot to pick up thin paper by feeling the edge instead of seeing it."
       },
-      "flow": null
+      "flow": {
+        "article_type": "research",
+        "flow_title": "Using Tactile Feedback to Pick Up Thin Paper",
+        "reading_time_seconds": 75,
+        "blocks": [
+          {
+            "id": 1,
+            "type": "problem",
+            "heading": "Difficulty Handling Thin Objects",
+            "body": "Robots struggle to pick up thin, flat, and deformable objects like paper or fabric because these items are hard to see and track accurately.",
+            "detail": "Standard computer vision often fails to estimate the state of thin objects due to their lack of distinct features and tendency to deform.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 2,
+            "type": "method",
+            "heading": "The PP-Tac System",
+            "body": "The researchers created a coordinated hand-arm system called PP-Tac that relies on tactile feedback (sensors that detect physical touch) to grasp thin objects.",
+            "detail": "By using tactile sensors on the fingertips, the robot can sense the object's deformation and adjust its grip in real-time.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 3,
+            "type": "limitation",
+            "heading": "Manual Parameter Tuning",
+            "body": "The system currently requires a human to manually set the initial force value for the grasp.",
+            "detail": "If the initial force is set too low, the robot takes too long to adjust; if set too high, the force can exceed the motor's capacity.",
+            "has_number": false,
+            "number_callout": null
+          },
+          {
+            "id": 4,
+            "type": "impact",
+            "heading": "Advancing Dexterous Manipulation",
+            "body": "This research improves how robots handle everyday items, moving them closer to being effective human assistants in home environments.",
+            "detail": "Future work will focus on automating the initial force selection and improving performance on stiffer materials like paper bags.",
+            "has_number": false,
+            "number_callout": null
+          }
+        ],
+        "key_takeaway": "Integrating tactile feedback allows robots to successfully manipulate thin, deformable objects that are difficult for vision-only systems to handle.",
+        "prerequisite_concepts": [
+          "Tactile sensing",
+          "Deformable object manipulation",
+          "State estimation"
+        ]
+      }
     }
   ]
 }
